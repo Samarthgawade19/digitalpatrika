@@ -1,0 +1,10 @@
+<?php
+
+return [
+    'periods' => [
+        'morning' => 'Morning',
+        'afternoon' => 'Afternoon',
+        'evening' => 'Evening',
+        'night' => 'Night',
+    ],
+];
