@@ -1,0 +1,169 @@
+/*
+ * राजेशाही (Premium royal) template.
+ * Jewel-tone background, gold leaf accents, palace arch, framed panels.
+ */
+@import './_shared.css';
+
+.tpl-rajeshahi {
+    --display: 'Rozha One', 'Tiro Devanagari Marathi', serif;
+    --heading: 'Gotu', 'Tiro Devanagari Marathi', serif;
+    --serif: 'Tiro Devanagari Marathi', 'Noto Serif Devanagari', serif;
+    --gold-gradient: linear-gradient(180deg, var(--accent-light) 0%, var(--accent) 55%, #a8812f 100%);
+    background-color: var(--bg);
+    /* subtle star / jaali texture */
+    background-image:
+        radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1.4px),
+        radial-gradient(ellipse at top, rgba(217, 180, 90, .14), transparent 60%);
+    background-size: 26px 26px, 100% 900px;
+    background-repeat: repeat, no-repeat;
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.85;
+}
+
+/* ---------- Hero with palace arch ---------- */
+.rj-hero {
+    min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 48px 20px 56px; text-align: center;
+}
+.rj-hero-shade { position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, .75)); }
+.rj-arch { position: relative; z-index: 1; width: min(88vw, 420px); aspect-ratio: 300 / 420; color: var(--accent); }
+.rj-arch-frame { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 10px rgba(217, 180, 90, .25)); }
+.rj-arch-inner {
+    position: absolute; inset: 18% 10% 8%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.rj-shri { font-family: var(--heading); color: var(--accent-light); font-size: 18px; }
+.rj-headline { font-family: var(--heading); color: var(--accent); font-size: 18px; margin: 6px 0 10px; }
+.rj-names {
+    font-family: var(--display); font-weight: 400; line-height: 1.2;
+    font-size: clamp(42px, 12vw, 64px);
+    display: flex; flex-direction: column; align-items: center;
+    background: var(--gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .45));
+}
+.rj-and { font-family: var(--heading); font-size: .36em; margin: 4px 0; }
+.rj-tagline { margin-top: 10px; font-size: 16px; color: var(--text); opacity: .9; }
+.rj-ribbon {
+    position: relative; z-index: 1; margin-top: 26px; padding: 10px 28px; color: #2a1a08; font-family: var(--heading);
+    background: var(--gold-gradient);
+    clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+    font-size: 15px;
+}
+
+/* ---------- Sections ---------- */
+.tpl-rajeshahi .inv-section { padding: 56px 20px; text-align: center; max-width: 980px; margin: 0 auto; }
+.tpl-rajeshahi .inv-section + .inv-section::before, .rj-hero + .inv-section::before {
+    content: ''; display: block; width: 220px; height: 24px; margin: -28px auto 40px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 24' fill='none' stroke='%23d9b45a' stroke-width='1.2'%3E%3Cpath d='M0 12 H78'/%3E%3Cpath d='M142 12 H220'/%3E%3Cpath d='M84 12 l8 -8 8 8 -8 8z' fill='%23d9b45a'/%3E%3Cpath d='M120 12 l8 -8 8 8 -8 8z' fill='%23d9b45a'/%3E%3Cpath d='M110 2 l6 10 -6 10 -6 -10z'/%3E%3Ccircle cx='110' cy='12' r='2.5' fill='%23d9b45a'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.tpl-rajeshahi .inv-heading {
+    font-family: var(--heading); font-weight: 400; font-size: clamp(28px, 7vw, 40px); line-height: 1.4; margin-bottom: 30px;
+    background: var(--gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.rj-divider { color: var(--accent); width: 220px; margin: 0 auto 18px; }
+.rj-panel {
+    position: relative; background: var(--panel); padding: 30px 22px;
+    border: 1px solid var(--accent); outline: 1px solid rgba(217, 180, 90, .45); outline-offset: -8px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .35);
+}
+.tpl-rajeshahi .inv-btn, .rj-link, .tpl-rajeshahi .inv-link {
+    display: inline-block; margin-top: 18px; padding: 10px 26px; text-decoration: none; font-family: var(--heading);
+    color: #2a1a08; background: var(--gold-gradient); border-radius: 2px;
+}
+
+/* Couple */
+.rj-couple-grid { display: grid; gap: 22px; }
+@media (min-width: 720px) { .rj-couple-grid { grid-template-columns: 1fr 1fr; } }
+.rj-medallion {
+    width: 128px; height: 128px; margin: 0 auto 14px; border-radius: 50%; overflow: hidden;
+    display: grid; place-items: center; background: var(--primary);
+    border: 2px solid var(--accent); box-shadow: 0 0 0 6px var(--panel), 0 0 0 7px rgba(217, 180, 90, .5);
+    font-family: var(--display); font-size: 54px; color: var(--accent-light);
+}
+.rj-medallion img { width: 100%; height: 100%; object-fit: cover; }
+.rj-role { color: var(--accent); font-family: var(--heading); font-size: 14px; }
+.rj-person-name { font-family: var(--display); font-weight: 400; font-size: 30px; color: var(--accent-light); line-height: 1.35; }
+.rj-about { opacity: .85; font-size: 15px; }
+.rj-couple-photo { margin: 28px auto 0; max-width: 420px; padding: 10px; border: 1px solid var(--accent); }
+.rj-couple-photo img { width: 100%; }
+
+/* Introduction / message */
+.tpl-rajeshahi .inv-shloka, .tpl-rajeshahi .inv-intro { max-width: 680px; margin: 0 auto; }
+.tpl-rajeshahi .inv-shloka { color: var(--accent-light); font-size: 19px; margin-bottom: 18px; }
+.tpl-rajeshahi .inv-message { max-width: 700px; margin: 0 auto; font-size: 19px; }
+.tpl-rajeshahi .inv-closing-label { margin-top: 26px; color: var(--accent); font-family: var(--heading); font-size: 15px; }
+.tpl-rajeshahi .inv-closing { font-family: var(--display); font-size: 26px; color: var(--accent-light); }
+
+/* Wedding date (shared view) */
+.tpl-rajeshahi .inv-date-big { font-family: var(--display); font-size: clamp(30px, 8vw, 44px); color: var(--accent-light); }
+.tpl-rajeshahi .inv-date-time { font-family: var(--heading); color: var(--accent); }
+.tpl-rajeshahi .inv-date-venue { opacity: .85; }
+
+/* Countdown: gold diamonds (diamond drawn behind upright text) */
+.tpl-rajeshahi .inv-countdown-grid { gap: 6px; padding: 10px 0; flex-wrap: nowrap; }
+.tpl-rajeshahi .inv-countdown-unit { position: relative; width: 78px; height: 78px; }
+.tpl-rajeshahi .inv-countdown-unit::before {
+    content: ''; position: absolute; inset: 12px; transform: rotate(45deg);
+    border: 1.5px solid var(--accent); outline: 1px solid rgba(217, 180, 90, .4); outline-offset: 4px;
+    background: var(--panel);
+}
+.tpl-rajeshahi .inv-countdown-unit > * { position: relative; }
+.tpl-rajeshahi .inv-countdown-num { font-family: var(--heading); font-size: 24px; color: var(--accent-light); line-height: 1.1; }
+.tpl-rajeshahi .inv-countdown-label { font-family: var(--heading); font-size: 11px; color: var(--accent); line-height: 1.3; }
+@media (min-width: 640px) {
+    .tpl-rajeshahi .inv-countdown-grid { gap: 22px; }
+    .tpl-rajeshahi .inv-countdown-unit { width: 104px; height: 104px; }
+    .tpl-rajeshahi .inv-countdown-unit::before { inset: 16px; }
+    .tpl-rajeshahi .inv-countdown-num { font-size: 32px; }
+    .tpl-rajeshahi .inv-countdown-label { font-size: 13px; }
+}
+.tpl-rajeshahi .inv-countdown-done { color: var(--accent-light); font-family: var(--heading); }
+
+/* Events: arch-topped cards */
+.rj-events { display: grid; gap: 22px; }
+@media (min-width: 720px) { .rj-events { grid-template-columns: repeat(2, 1fr); } }
+.rj-event {
+    background: var(--panel); padding: 40px 22px 30px;
+    border: 1px solid var(--accent); border-radius: 160px 160px 6px 6px;
+    outline: 1px solid rgba(217, 180, 90, .4); outline-offset: -8px;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.rj-event-icon { color: var(--accent); margin-bottom: 8px; }
+.rj-event-title { font-family: var(--display); font-weight: 400; font-size: 26px; color: var(--accent-light); line-height: 1.4; }
+.rj-event-date { font-family: var(--heading); color: var(--accent); }
+.rj-event-venue { font-weight: 600; }
+.rj-event-desc { font-size: 15px; opacity: .85; }
+
+/* Gallery: gold-framed grid */
+.tpl-rajeshahi .inv-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 720px) { .tpl-rajeshahi .inv-gallery { grid-template-columns: repeat(3, 1fr); } }
+.tpl-rajeshahi .inv-gallery-item { aspect-ratio: 4 / 5; padding: 5px; border: 1px solid var(--accent); background: var(--panel); }
+
+/* Venue / map / video / family */
+.tpl-rajeshahi .inv-venue-name { font-family: var(--display); font-size: 26px; color: var(--accent-light); }
+.tpl-rajeshahi .inv-venue-address { opacity: .85; }
+.tpl-rajeshahi .inv-s-map { padding-top: 0; }
+.tpl-rajeshahi .inv-map, .tpl-rajeshahi .inv-video { border: 1px solid var(--accent); padding: 0; }
+.tpl-rajeshahi .inv-family { display: grid; gap: 22px; }
+@media (min-width: 720px) { .tpl-rajeshahi .inv-family { grid-template-columns: 1fr 1fr; } }
+.tpl-rajeshahi .inv-family-side {
+    background: var(--panel); padding: 28px 20px; border: 1px solid var(--accent);
+    outline: 1px solid rgba(217, 180, 90, .4); outline-offset: -8px;
+}
+.tpl-rajeshahi .inv-family-title { font-family: var(--heading); font-weight: 400; color: var(--accent); font-size: 22px; margin-bottom: 12px; }
+.tpl-rajeshahi .inv-family-list { list-style: none; padding: 0; margin: 0; }
+.tpl-rajeshahi .inv-family-list li { margin-bottom: 12px; }
+.tpl-rajeshahi .inv-family-relation { display: block; font-size: 13px; color: var(--accent); }
+.tpl-rajeshahi .inv-family-names { color: var(--accent-light); }
+
+/* Footer */
+.rj-footer { text-align: center; padding: 30px 20px calc(90px + env(safe-area-inset-bottom)); }
+.rj-footer-names { font-family: var(--display); font-size: 30px; color: var(--accent-light); }
+.rj-footer-names span { color: var(--accent); font-size: .6em; vertical-align: middle; }
+.rj-footer-date { font-family: var(--heading); color: var(--accent); font-size: 15px; }
+.rj-footer-brand { margin-top: 14px; font-size: 13px; }
+.rj-footer-brand a { color: var(--accent); text-decoration: none; }
+
+.tpl-rajeshahi .inv-music-btn { background: var(--gold-gradient); color: #2a1a08; }
