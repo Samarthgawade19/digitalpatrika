@@ -183,12 +183,17 @@ class Invitation extends Model
     }
 
     /** "Nandini Weds Mahendra" style English title (falls back to Marathi names). */
+    /**
+     * "Nandini Weds Mahendra" when both English names exist; otherwise the
+     * Marathi names joined naturally, e.g. "प्रिया आणि राहुल".
+     */
     public function coupleTitle(): string
     {
-        $bride = $this->bride_name ?: $this->bride_name_mr;
-        $groom = $this->groom_name ?: $this->groom_name_mr;
+        if ($this->bride_name && $this->groom_name) {
+            return $this->bride_name.' '.__('invitation.weds').' '.$this->groom_name;
+        }
 
-        return trim(($bride ?? '').' '.__('invitation.weds').' '.($groom ?? ''));
+        return trim(($this->brideDisplayName() ?? '').' '.__('invitation.and', [], 'mr').' '.($this->groomDisplayName() ?? ''));
     }
 
     public function brideDisplayName(): ?string
