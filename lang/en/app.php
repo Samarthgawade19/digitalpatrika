@@ -61,7 +61,6 @@ return [
         'recent' => 'Recent invitations',
         'empty_title' => 'No invitations yet',
         'empty_body' => 'Create your first Marathi digital invitation now.',
-        'coming_next' => 'Invitation creation will be available in the next phase.',
         'updated' => 'Last updated',
         'template' => 'Template',
         'status' => 'Status',

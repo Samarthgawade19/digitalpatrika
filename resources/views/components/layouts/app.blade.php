@@ -12,6 +12,7 @@
                 <a href="{{ route('dashboard') }}" class="font-display text-xl text-brand-800">{{ __('app.brand') }}</a>
                 <nav class="hidden gap-5 text-sm md:flex">
                     <a href="{{ route('dashboard') }}" @class(['font-semibold text-brand-700' => request()->routeIs('dashboard'), 'hover:text-brand-700'])>{{ __('app.nav.dashboard') }}</a>
+                    <a href="{{ route('invitations.index') }}" @class(['font-semibold text-brand-700' => request()->routeIs('invitations.*'), 'hover:text-brand-700'])>{{ __('app.nav.my_invitations') }}</a>
                     <a href="{{ route('profile.edit') }}" @class(['font-semibold text-brand-700' => request()->routeIs('profile.*'), 'hover:text-brand-700'])>{{ __('app.nav.profile') }}</a>
                     @if ($user->isAdmin())
                         <a href="{{ route('admin.dashboard') }}" class="hover:text-brand-700">{{ __('app.nav.admin') }}</a>
@@ -33,6 +34,7 @@
         </div>
         <nav id="app-mobile-nav" x-show="open" x-cloak class="space-y-3 border-t border-gray-100 px-4 py-4 text-sm md:hidden">
             <a href="{{ route('dashboard') }}" class="block">{{ __('app.nav.dashboard') }}</a>
+            <a href="{{ route('invitations.index') }}" class="block">{{ __('app.nav.my_invitations') }}</a>
             <a href="{{ route('profile.edit') }}" class="block">{{ __('app.nav.profile') }}</a>
             @if ($user->isAdmin())
                 <a href="{{ route('admin.dashboard') }}" class="block">{{ __('app.nav.admin') }}</a>

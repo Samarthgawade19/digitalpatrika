@@ -10,9 +10,10 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             PlanSeeder::class,
+            TemplateSeeder::class,
             AdminUserSeeder::class,
             DemoCustomerSeeder::class,
-            // Phase 3 adds: TemplateSeeder, DemoInvitationSeeder
+            DemoInvitationSeeder::class,
         ]);
     }
 }

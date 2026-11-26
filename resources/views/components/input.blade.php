@@ -7,15 +7,14 @@
     @endif
     <input id="{{ $id }}" name="{{ $name }}" type="{{ $type }}"
         @if ($type !== 'password') value="{{ old($name, $value) }}" @endif
-        @if ($error) aria-invalid="true" aria-describedby="{{ $id }}-error" @endif
+        aria-describedby="{{ $id }}-error"
+        @if ($error) aria-invalid="true" @endif
         {{ $attributes->except('id')->class([
-            'block w-full rounded-lg border-gray-300 shadow-sm focus:border-brand-500 focus:ring-brand-500',
-            'border-red-400' => $error,
+            'block w-full rounded-lg border-gray-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 aria-[invalid=true]:border-red-400',
         ]) }}>
-    @if ($hint && ! $error)
+    @if ($hint)
         <p class="mt-1 text-xs text-gray-500">{{ $hint }}</p>
     @endif
-    @if ($error)
-        <p id="{{ $id }}-error" class="mt-1 text-sm text-red-600">{{ $error }}</p>
-    @endif
+    {{-- Always present so client-side autosave can show server validation errors here. --}}
+    <p id="{{ $id }}-error" data-error-for="{{ $name }}" class="mt-1 text-sm text-red-600" @if (! $error) hidden @endif>{{ $error }}</p>
 </div>

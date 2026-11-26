@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Http\Controllers\Customer;
+
+use App\Enums\BuilderStep;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Invitation\UpdateCoupleRequest;
+use App\Http\Requests\Invitation\UpdateDetailsRequest;
+use App\Http\Requests\Invitation\UpdateSlugRequest;
+use App\Http\Requests\Invitation\UpdateTemplateRequest;
+use App\Models\Invitation;
+use App\Models\Template;
+use App\Services\InvitationService;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+
+/**
+ * Step-by-step invitation builder. Every save endpoint works both as a normal
+ * form submit (redirect) and as a JSON autosave target.
+ */
+class InvitationBuilderController extends Controller
+{
+    public function __construct(private InvitationService $invitations) {}
+
+    public function show(Invitation $invitation, BuilderStep $step): View|RedirectResponse
+    {
+        $this->invitations->markStepReached($invitation, $step);
+        $invitation->load('template');
+
+        return view('customer.invitations.builder', [
+            'invitation' => $invitation,
+            'step' => $step,
+            'steps' => BuilderStep::cases(),
+            'templates' => $step === BuilderStep::Template ? Template::active()->get() : collect(),
+            'publishProblems' => $step === BuilderStep::Publish ? $this->invitations->publishProblems($invitation) : [],
+        ]);
+    }
+
+    public function updateTemplate(UpdateTemplateRequest $request, Invitation $invitation): JsonResponse|RedirectResponse
+    {
+        $this->invitations->changeTemplate($invitation, $request->template());
+
+        return $this->saved($request, $invitation, BuilderStep::Template);
+    }
+
+    public function updateCouple(UpdateCoupleRequest $request, Invitation $invitation): JsonResponse|RedirectResponse
+    {
+        $this->invitations->update($invitation, $request->validated());
+
+        return $this->saved($request, $invitation, BuilderStep::Couple);
+    }
+
+    public function updateDetails(UpdateDetailsRequest $request, Invitation $invitation): JsonResponse|RedirectResponse
+    {
+        $this->invitations->update($invitation, $request->invitationData($invitation->timezone));
+
+        return $this->saved($request, $invitation, BuilderStep::Details);
+    }
+
+    public function updateSlug(UpdateSlugRequest $request, Invitation $invitation): JsonResponse|RedirectResponse
+    {
+        $this->invitations->changeSlug($invitation, $request->validated('slug'));
+
+        return $this->saved($request, $invitation, BuilderStep::Publish);
+    }
+
+    private function saved(Request $request, Invitation $invitation, BuilderStep $step): JsonResponse|RedirectResponse
+    {
+        if ($request->expectsJson()) {
+            return response()->json([
+                'saved' => true,
+                'saved_at' => now()->toIso8601String(),
+                'message' => __('builder.autosaved'),
+                'slug' => $invitation->slug,
+            ]);
+        }
+
+        $target = $request->boolean('next') ? ($step->nextAvailable() ?? $step) : $step;
+
+        return redirect()
+            ->route('invitations.builder', [$invitation, $target])
+            ->with('success', __('builder.saved'));
+    }
+}
