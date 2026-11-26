@@ -2,32 +2,46 @@
 
 namespace App\Services;
 
+use App\Enums\FamilySide;
 use App\Enums\SectionType;
 use App\Models\Invitation;
 use App\Support\MarathiDate;
-use Illuminate\Support\Facades\View;
+use App\Support\SafeUrl;
+use App\Support\VideoEmbed;
+use App\Templates\TemplateRegistry;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 /**
  * Turns invitation data + its selected template into the public page.
  *
- *   Invitation data → Template (resources/views/templates/{key}) → HTML
+ *   Invitation data → TemplateRegistry (manifest, palette, section views) → HTML
  *
- * Templates only receive prepared data; they never query the database.
- * If a template has no view yet, the shared base template is used.
+ * All data a template needs is prepared here; template views never query
+ * the database (relations are eager-loaded once).
  */
 class InvitationRenderer
 {
-    public const BASE_TEMPLATE = '_base';
+    public function __construct(private TemplateRegistry $templates) {}
+
+    /**
+     * Invitation pages are always rendered in Marathi (the content language),
+     * independent of the visitor's dashboard language preference.
+     */
+    public const CONTENT_LOCALE = 'mr';
 
     public function render(Invitation $invitation, bool $preview = false): string
     {
         $this->loadRelations($invitation);
 
-        $key = $invitation->template->key;
-        $view = View::exists("templates.{$key}.page") ? "templates.{$key}.page" : 'templates.'.self::BASE_TEMPLATE.'.page';
+        $previous = app()->getLocale();
+        app()->setLocale(self::CONTENT_LOCALE);
 
-        return view($view, $this->viewData($invitation, $preview))->render();
+        try {
+            return view($this->templates->pageView($invitation->template), $this->viewData($invitation, $preview))->render();
+        } finally {
+            app()->setLocale($previous);
+        }
     }
 
     /** One eager-load call for everything a template may show (no N+1). */
@@ -35,8 +49,9 @@ class InvitationRenderer
     {
         $invitation->loadMissing([
             'template',
+            'plan',
             'sections',
-            'events',
+            'events.image',
             'venue',
             'familyMembers',
             'galleryImages.mediaFile',
@@ -47,27 +62,70 @@ class InvitationRenderer
 
     public function viewData(Invitation $invitation, bool $preview = false): array
     {
-        $enabled = $invitation->sections
+        $key = $invitation->template->key;
+        $weddingAt = $invitation->wedding_at?->copy()->setTimezone($invitation->timezone);
+        $venue = $invitation->venue;
+
+        // Enabled sections in order, each resolved to the view that renders it.
+        $sections = $invitation->sections
             ->where('enabled', true)
             ->sortBy('sort_order')
-            ->map(fn ($s) => $s->section_type)
+            ->map(fn ($s) => ['type' => $s->section_type, 'heading' => $s->heading_mr, 'settings' => $s->settings ?? [], 'view' => $this->templates->sectionView($key, $s->section_type)])
+            ->filter(fn ($s) => $s['view'] !== null)
             ->values();
-
-        $weddingAt = $invitation->wedding_at?->copy()->setTimezone($invitation->timezone);
 
         return [
             'invitation' => $invitation,
             'template' => $invitation->template,
-            'theme' => array_merge($invitation->template->default_theme ?? [], $invitation->theme_overrides ?? []),
-            'sections' => $enabled,
-            'hasSection' => fn (SectionType $type) => $enabled->contains($type),
+            'manifest' => $this->templates->manifest($key),
+            'cssVars' => $this->templates->cssVariables($invitation),
+            'sections' => $sections,
+            'hasSection' => fn (SectionType $type) => $sections->contains(fn ($s) => $s['type'] === $type),
             'preview' => $preview,
+
             'bride' => $invitation->brideDisplayName(),
             'groom' => $invitation->groomDisplayName(),
+            'brideTitle' => $invitation->bride_title_mr ?: __('invitation.default_bride_title'),
+            'groomTitle' => $invitation->groom_title_mr ?: __('invitation.default_groom_title'),
+            'headline' => $invitation->headline_mr ?: __('invitation.default_headline'),
+            'tagline' => $invitation->tagline_mr ?: __('invitation.default_tagline'),
+            'message' => $invitation->message_mr ?: __('invitation.default_message'),
+
             'weddingDate' => MarathiDate::date($weddingAt, devanagariDigits: true, withWeekday: true),
             'weddingTime' => $weddingAt && $weddingAt->format('H:i') !== '00:00' ? MarathiDate::time($weddingAt, true) : null,
-            // Absolute ISO-8601 timestamp with offset, consumed by the client-side countdown.
+            // Absolute ISO-8601 timestamp with offset (e.g. +05:30) for the client-side countdown.
             'weddingIso' => $weddingAt?->toIso8601String(),
+
+            'events' => $invitation->events->map(fn ($e) => [
+                'title' => $e->title_mr,
+                'date' => $e->date_text_mr ?: MarathiDate::date($e->event_date, true),
+                'time' => $e->start_time ? MarathiDate::time(Carbon::parse($e->start_time), true) : null,
+                'venue' => $e->venue_name,
+                'address' => $e->address,
+                'mapUrl' => SafeUrl::http($e->map_url),
+                'description' => $e->description_mr,
+                'icon' => $this->iconKey($e->icon),
+                'imageUrl' => $e->image?->url('md'),
+            ]),
+
+            'familyBride' => $invitation->familyMembers->where('side', FamilySide::Bride)->values(),
+            'familyGroom' => $invitation->familyMembers->where('side', FamilySide::Groom)->values(),
+
+            'venue' => $venue,
+            'venueName' => $venue ? ($venue->name_mr ?: $venue->name) : null,
+            'venueAddress' => $venue ? ($venue->address_mr ?: $venue->address) : null,
+            'mapLink' => $venue ? SafeUrl::mapLink($venue->google_maps_url, $venue->latitude, $venue->longitude) : null,
+            'mapEmbed' => $venue ? SafeUrl::mapEmbed($venue->latitude, $venue->longitude, $venue->address) : null,
+
+            'gallery' => $invitation->galleryImages->filter(fn ($g) => $g->mediaFile)->values(),
+            'videoEmbed' => VideoEmbed::embedUrl($invitation->video_provider, $invitation->video_id),
+            'musicUrl' => $invitation->musicTrack?->mediaFile?->url(),
+
+            'heroMedia' => $invitation->heroBackground,
+            'couplePhoto' => $invitation->couplePhoto?->url('md'),
+            'bridePhoto' => $invitation->bridePhoto?->url('sm'),
+            'groomPhoto' => $invitation->groomPhoto?->url('sm'),
+
             'meta' => $this->meta($invitation),
         ];
     }
@@ -86,5 +144,11 @@ class InvitationRenderer
             'description' => $description,
             'canonical' => $invitation->publicUrl(),
         ];
+    }
+
+    /** Event icons come from a fixed set; anything else falls back to the default icon. */
+    private function iconKey(?string $icon): string
+    {
+        return in_array($icon, config('nimantran.event_icons', []), true) ? $icon : 'default';
     }
 }

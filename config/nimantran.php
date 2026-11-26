@@ -56,6 +56,11 @@ return [
         ],
     ],
 
+    // Fixed icon set for wedding events (rendered from templates/_shared/icons).
+    'event_icons' => [
+        'ganesh', 'haldi', 'mehendi', 'sangeet', 'sakharpuda', 'wedding', 'varat', 'reception', 'puja', 'default',
+    ],
+
     'google_maps' => [
         'api_key' => env('GOOGLE_MAPS_API_KEY'),
     ],

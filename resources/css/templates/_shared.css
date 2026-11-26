@@ -1,0 +1,86 @@
+/*
+ * Shared base for every invitation template (imported by each template CSS).
+ * Plain CSS on purpose: no framework, tiny payload for mobile networks.
+ * Never apply letter-spacing to Devanagari text: it breaks conjunct shaping.
+ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; overflow-x: hidden; text-rendering: optimizeLegibility; }
+img, video, iframe { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+.inv-shloka, .inv-intro, .inv-message { white-space: pre-line; }
+
+/* Preview banner (owner-only preview) */
+.inv-preview-banner {
+    position: sticky; top: 0; z-index: 50; padding: 8px 12px; text-align: center;
+    background: #111827; color: #fff; font: 14px/1.5 'Mukta', sans-serif;
+}
+.inv-preview-banner a { color: #fde68a; }
+
+/* Hero media layer */
+.inv-hero { position: relative; overflow: hidden; }
+.inv-hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+
+/* Map + video embeds */
+.inv-map, .inv-video { position: relative; width: 100%; overflow: hidden; }
+.inv-map { aspect-ratio: 4 / 3; }
+.inv-video { aspect-ratio: 16 / 9; }
+.inv-map iframe, .inv-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (min-width: 768px) { .inv-map { aspect-ratio: 21 / 9; } }
+
+/* Gallery basics */
+.inv-gallery-item { display: block; overflow: hidden; }
+.inv-gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.inv-gallery-item:hover img { transform: scale(1.04); }
+
+/* Event icons */
+.inv-icon { width: 44px; height: 44px; }
+
+/* Floating music button */
+.inv-music-btn {
+    position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40;
+    width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
+    display: grid; place-items: center; color: #fff; background: rgba(17, 17, 17, .85);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .3);
+}
+.inv-music-btn svg { width: 22px; height: 22px; }
+.inv-music-btn .icon-pause { display: none; }
+.inv-music-btn[aria-pressed="true"] .icon-pause { display: block; }
+.inv-music-btn[aria-pressed="true"] .icon-play { display: none; }
+.inv-music-btn[aria-pressed="true"] { animation: inv-spin-pulse 2.4s ease-in-out infinite; }
+@keyframes inv-spin-pulse { 50% { box-shadow: 0 0 0 8px rgba(255, 255, 255, .15); } }
+
+/* Lightbox */
+.inv-lightbox { padding: 0; border: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; }
+.inv-lightbox::backdrop { background: rgba(0, 0, 0, .92); }
+.inv-lightbox[open] { display: grid; place-items: center; }
+.inv-lightbox img { max-width: 94vw; max-height: 86vh; object-fit: contain; }
+.inv-lightbox button {
+    position: absolute; border: 0; background: rgba(255, 255, 255, .12); color: #fff; cursor: pointer;
+    width: 48px; height: 48px; border-radius: 50%; font-size: 30px; line-height: 1;
+}
+.inv-lightbox-close { top: 16px; right: 16px; }
+.inv-lightbox-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+.inv-lightbox-next { right: 12px; top: 50%; transform: translateY(-50%); }
+
+/* Scroll-reveal: only animate for users who have not asked for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+    .js .reveal.is-visible { opacity: 1; transform: none; }
+    /* Safety net: if the script never runs, content still appears after 3s. */
+    .js .reveal:not(.is-visible) { animation: inv-reveal-fallback 0s 3s forwards; }
+}
+@keyframes inv-reveal-fallback { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .inv-music-btn[aria-pressed="true"] { animation: none; }
+}
+
+/* Countdown structure (templates style the look) */
+.inv-countdown-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.inv-countdown-unit { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.inv-countdown-num { font-variant-numeric: tabular-nums; }
+
+/* Visually hidden helper */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }

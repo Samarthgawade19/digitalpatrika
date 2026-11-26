@@ -81,6 +81,16 @@ return [
         'wording' => 'Invitation wording',
     ],
 
+    'design' => [
+        'palette' => 'Colour palette',
+        'palette_hint' => 'Pick one of the palettes designed for the :template template.',
+        'sections' => 'Sections and order',
+        'sections_hint' => 'Choose which sections appear and reorder them with ↑ ↓.',
+        'always_on' => '(always shown)',
+        'move_up' => 'Move :section up',
+        'move_down' => 'Move :section down',
+    ],
+
     'slug' => [
         'invalid' => 'Use only lowercase English letters, numbers and hyphens (:min to :max characters).',
         'reserved' => 'This word is reserved. Please choose another.',

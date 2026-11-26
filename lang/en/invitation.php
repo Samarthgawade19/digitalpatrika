@@ -18,4 +18,47 @@ return [
     'events' => 'Events',
     'view_on_map' => 'View venue on map',
     'made_with' => 'Digital Nimantran',
+
+    'invocation' => '॥ श्री गणेशाय नमः ॥',
+    'shri' => '॥ श्री ॥',
+    'bride' => 'Bride',
+    'groom' => 'Groom',
+    'scroll_hint' => 'Scroll down',
+    'close' => 'Close',
+    'previous' => 'Previous',
+    'next' => 'Next',
+    'photo' => 'Photo',
+
+    'headings' => [
+        'couple' => 'The Couple',
+        'introduction' => 'Introduction',
+        'wedding_date' => 'Muhurat',
+        'countdown' => 'Counting the days',
+        'events' => 'Events',
+        'venue' => 'Venue',
+        'map' => 'Map',
+        'family' => 'Family',
+        'gallery' => 'Golden moments',
+        'video' => 'Our story',
+        'message' => 'Invitation',
+        'rsvp' => 'RSVP',
+    ],
+
+    'family_side' => [
+        'bride' => "Bride's family",
+        'groom' => "Groom's family",
+    ],
+
+    'countdown' => [
+        'days' => 'Days',
+        'hours' => 'Hours',
+        'minutes' => 'Minutes',
+        'seconds' => 'Seconds',
+        'done' => 'The wedding has taken place. Thank you for your blessings!',
+    ],
+
+    'music' => [
+        'play' => 'Play music',
+        'pause' => 'Pause music',
+    ],
 ];
