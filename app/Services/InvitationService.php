@@ -86,6 +86,38 @@ class InvitationService
         return $invitation;
     }
 
+    /**
+     * Save palette + section visibility/order from the Design step.
+     * The hero section is always kept enabled (an invitation needs its cover).
+     *
+     * @param  list<array{type: SectionType, enabled: bool}>  $sections
+     */
+    public function updateDesign(Invitation $invitation, string $palette, array $sections): Invitation
+    {
+        DB::transaction(function () use ($invitation, $palette, $sections) {
+            $invitation->theme_overrides = array_merge($invitation->theme_overrides ?? [], ['palette' => $palette]);
+            $invitation->save();
+
+            $rows = $invitation->sections()->get()->keyBy(fn ($s) => $s->section_type->value);
+            foreach ($sections as $position => $item) {
+                // Cover always first and footer always last, whatever order was submitted.
+                $order = match ($item['type']) {
+                    SectionType::Hero => 0,
+                    SectionType::Footer => 9999,
+                    default => ($position + 1) * 10,
+                };
+                $rows->get($item['type']->value)?->update([
+                    'sort_order' => $order,
+                    'enabled' => $item['type'] === SectionType::Hero ? true : $item['enabled'],
+                ]);
+            }
+        });
+
+        $this->logUpdate($invitation, ['theme_overrides', 'sections']);
+
+        return $invitation;
+    }
+
     public function changeSlug(Invitation $invitation, string $slug): Invitation
     {
         if ($invitation->slug === $slug) {

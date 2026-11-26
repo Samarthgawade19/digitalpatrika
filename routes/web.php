@@ -36,6 +36,7 @@ Route::middleware('auth')->group(function () {
             Route::put('/{invitation}/template', [Customer\InvitationBuilderController::class, 'updateTemplate'])->name('update.template');
             Route::put('/{invitation}/couple', [Customer\InvitationBuilderController::class, 'updateCouple'])->name('update.couple');
             Route::put('/{invitation}/details', [Customer\InvitationBuilderController::class, 'updateDetails'])->name('update.details');
+            Route::put('/{invitation}/design', [Customer\InvitationBuilderController::class, 'updateDesign'])->name('update.design');
             Route::put('/{invitation}/slug', [Customer\InvitationBuilderController::class, 'updateSlug'])->name('update.slug');
             Route::get('/{invitation}/slug-check', Customer\SlugCheckController::class)->middleware('throttle:60,1')->name('slug.check');
         });

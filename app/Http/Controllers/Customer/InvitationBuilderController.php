@@ -3,14 +3,17 @@
 namespace App\Http\Controllers\Customer;
 
 use App\Enums\BuilderStep;
+use App\Enums\SectionType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Invitation\UpdateCoupleRequest;
+use App\Http\Requests\Invitation\UpdateDesignRequest;
 use App\Http\Requests\Invitation\UpdateDetailsRequest;
 use App\Http\Requests\Invitation\UpdateSlugRequest;
 use App\Http\Requests\Invitation\UpdateTemplateRequest;
 use App\Models\Invitation;
 use App\Models\Template;
 use App\Services\InvitationService;
+use App\Templates\TemplateRegistry;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -22,7 +25,10 @@ use Illuminate\Http\Request;
  */
 class InvitationBuilderController extends Controller
 {
-    public function __construct(private InvitationService $invitations) {}
+    public function __construct(
+        private InvitationService $invitations,
+        private TemplateRegistry $templates,
+    ) {}
 
     public function show(Invitation $invitation, BuilderStep $step): View|RedirectResponse
     {
@@ -35,6 +41,9 @@ class InvitationBuilderController extends Controller
             'steps' => BuilderStep::cases(),
             'templates' => $step === BuilderStep::Template ? Template::active()->get() : collect(),
             'publishProblems' => $step === BuilderStep::Publish ? $this->invitations->publishProblems($invitation) : [],
+            'palettes' => $step === BuilderStep::Design ? $this->templates->palettes($invitation->template->key) : [],
+            'currentPalette' => $step === BuilderStep::Design ? $this->templates->paletteKey($invitation) : null,
+            'sectionRows' => $step === BuilderStep::Design ? $this->designSections($invitation) : collect(),
         ]);
     }
 
@@ -59,11 +68,34 @@ class InvitationBuilderController extends Controller
         return $this->saved($request, $invitation, BuilderStep::Details);
     }
 
+    public function updateDesign(UpdateDesignRequest $request, Invitation $invitation): JsonResponse|RedirectResponse
+    {
+        $this->invitations->updateDesign($invitation, $request->validated('palette'), $request->sectionOrder());
+
+        return $this->saved($request, $invitation, BuilderStep::Design);
+    }
+
     public function updateSlug(UpdateSlugRequest $request, Invitation $invitation): JsonResponse|RedirectResponse
     {
         $this->invitations->changeSlug($invitation, $request->validated('slug'));
 
         return $this->saved($request, $invitation, BuilderStep::Publish);
+    }
+
+    /**
+     * Sections offered in the Design step: only those the template can render
+     * (no dead toggles), with the cover pinned first and the footer pinned last.
+     */
+    private function designSections(Invitation $invitation)
+    {
+        return $invitation->sections()->get()
+            ->filter(fn ($s) => $this->templates->sectionView($invitation->template->key, $s->section_type) !== null)
+            ->sortBy(fn ($s) => match ($s->section_type) {
+                SectionType::Hero => -1,
+                SectionType::Footer => PHP_INT_MAX,
+                default => $s->sort_order,
+            })
+            ->values();
     }
 
     private function saved(Request $request, Invitation $invitation, BuilderStep $step): JsonResponse|RedirectResponse

@@ -21,7 +21,7 @@ class TemplateSeeder extends Seeder
                 'name_mr' => 'पारंपरिक',
                 'description' => 'Traditional Marathi style with video hero, Ganesha motif and colourful event panels.',
                 'description_mr' => 'पारंपरिक मराठी शैली — व्हिडिओ पार्श्वभूमी, श्री गणेश व रंगीत कार्यक्रम.',
-                'default_theme' => ['primary' => '#8c1d2f', 'accent' => '#d4a12f', 'background' => '#fffaf2', 'heading_font' => 'Tiro Devanagari Marathi'],
+                'default_theme' => ['palette' => 'kunku', 'primary' => '#b3123f', 'accent' => '#d4a12f', 'background' => '#2a0d14'],
                 'is_premium' => false,
                 'sort_order' => 1,
                 'sections' => [
@@ -36,7 +36,7 @@ class TemplateSeeder extends Seeder
                 'name_mr' => 'आधुनिक',
                 'description' => 'Modern, elegant ivory and blush design with a timeline of events.',
                 'description_mr' => 'आधुनिक व मोहक — हस्तिदंती रंग, नाजूक रेषा आणि कार्यक्रमांची टाइमलाइन.',
-                'default_theme' => ['primary' => '#7a4b5a', 'accent' => '#c9a27e', 'background' => '#fbf6f2', 'heading_font' => 'Martel'],
+                'default_theme' => ['palette' => 'gulabi', 'primary' => '#7a4b5a', 'accent' => '#c9a27e', 'background' => '#fbf7f4'],
                 'is_premium' => false,
                 'sort_order' => 2,
                 'sections' => [
@@ -51,7 +51,7 @@ class TemplateSeeder extends Seeder
                 'name_mr' => 'राजेशाही',
                 'description' => 'Premium royal design in deep purple and gold with palace arches.',
                 'description_mr' => 'राजेशाही थाट — गडद जांभळा व सोनेरी रंग, महिरपी कमानी.',
-                'default_theme' => ['primary' => '#3b1f4f', 'accent' => '#d9b45a', 'background' => '#1d1027', 'heading_font' => 'Gotu'],
+                'default_theme' => ['palette' => 'jambhala', 'primary' => '#d9b45a', 'accent' => '#d9b45a', 'background' => '#1d1027'],
                 'is_premium' => true,
                 'sort_order' => 3,
                 'sections' => [
@@ -66,6 +66,10 @@ class TemplateSeeder extends Seeder
         foreach ($templates as $data) {
             $sections = $data['sections'];
             unset($data['sections']);
+
+            // Preview screenshots live in public/images/templates/{key}.webp
+            $preview = "images/templates/{$data['key']}.webp";
+            $data['preview_image_path'] = is_file(public_path($preview)) ? $preview : null;
 
             $template = Template::updateOrCreate(['key' => $data['key']], $data + ['is_active' => true]);
 

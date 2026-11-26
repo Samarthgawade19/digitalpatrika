@@ -9,7 +9,7 @@
                     @checked((int) old('template_id', $selected) === $template->id) required>
                 <div class="overflow-hidden rounded-xl border-2 border-gray-200 bg-white transition peer-checked:border-brand-600 peer-checked:ring-2 peer-checked:ring-brand-200 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-400">
                     @if ($template->preview_image_path)
-                        <img src="{{ asset($template->preview_image_path) }}" alt="" loading="lazy" class="aspect-[3/4] w-full object-cover">
+                        <img src="{{ asset($template->preview_image_path) }}" alt="" loading="lazy" class="aspect-[3/4] w-full object-cover object-top">
                     @else
                         {{-- Colour swatch until template preview images exist --}}
                         <div class="flex aspect-[3/4] w-full flex-col items-center justify-center gap-2 p-4 text-center"
