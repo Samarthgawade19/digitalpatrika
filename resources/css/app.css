@@ -1,12 +1,54 @@
 @import 'tailwindcss';
+@plugin '@tailwindcss/forms';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source "../**/*.blade.php";
 @source "../**/*.js";
-@source "../**/*.vue";
 
+/*
+ * Dashboard / marketing design tokens.
+ * Mukta has full Devanagari + Latin coverage and renders Marathi conjuncts
+ * (ळ, ज्ञ, क्ष, श्र, त्र) correctly; Tiro Devanagari Marathi is used for headings.
+ * Public invitation templates ship their own CSS (see resources/views/templates).
+ */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Mukta', 'Noto Sans Devanagari', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Tiro Devanagari Marathi', 'Noto Serif Devanagari', ui-serif, Georgia, serif;
+
+    --color-brand-50: #fdf4f4;
+    --color-brand-100: #fbe6e6;
+    --color-brand-200: #f5cccd;
+    --color-brand-300: #eaa2a5;
+    --color-brand-400: #db6e74;
+    --color-brand-500: #c4434c;
+    --color-brand-600: #a8303a;
+    --color-brand-700: #8c2530;
+    --color-brand-800: #74222c;
+    --color-brand-900: #5f1f28;
+
+    --color-gold-50: #fdf8ec;
+    --color-gold-100: #f9ecc9;
+    --color-gold-300: #ecc76a;
+    --color-gold-500: #d4a12f;
+    --color-gold-600: #b78322;
+    --color-gold-700: #92631e;
+
+    --color-cream: #fbf7f0;
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+        text-rendering: optimizeLegibility;
+    }
+
+    /* Devanagari needs a little more line-height than Latin to keep matras clear. */
+    body {
+        line-height: 1.65;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
 }
