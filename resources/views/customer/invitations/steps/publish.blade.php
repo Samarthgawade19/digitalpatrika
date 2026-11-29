@@ -36,12 +36,13 @@
 
         <dl class="mt-3 grid gap-2 text-sm sm:grid-cols-2">
             <div><dt class="inline text-gray-500">{{ __('builder.publish.status') }}:</dt> <dd class="inline"><x-status-badge :status="$invitation->status" /></dd></div>
+            <div><dt class="inline text-gray-500">{{ __('admin.common.plan') }}:</dt> <dd class="inline">{{ $invitation->plan?->displayName() ?? '—' }} · <a href="{{ route('invitations.upgrade', $invitation) }}" class="text-brand-700 underline">{{ __('billing.upgrade') }}</a></dd></div>
             <div><dt class="inline text-gray-500">{{ __('builder.publish.expires') }}:</dt>
                 <dd class="inline">{{ $invitation->expires_at ? \App\Support\MarathiDate::date($invitation->expires_at) : __('builder.publish.no_expiry') }}</dd></div>
         </dl>
 
         @if ($invitation->expires_at && $invitation->wedding_at && $invitation->expires_at->lt($invitation->wedding_at))
-            <p class="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">⚠ {{ __('builder.publish.expires_before_wedding') }}</p>
+            <p class="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">⚠ {{ __('builder.publish.expires_before_wedding') }} <a href="{{ route('invitations.upgrade', $invitation) }}" class="font-semibold underline">{{ __('billing.upgrade') }} →</a></p>
         @endif
 
         @if ($invitation->isLive())

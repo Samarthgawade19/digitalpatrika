@@ -9,18 +9,33 @@
     <div class="flex min-h-screen">
         {{-- Sidebar --}}
         <aside id="admin-sidebar" :class="sidebar ? 'translate-x-0' : '-translate-x-full'"
-            class="fixed inset-y-0 left-0 z-40 w-60 transform bg-brand-900 text-brand-50 transition lg:static lg:translate-x-0">
+            class="fixed inset-y-0 left-0 z-40 w-60 transform overflow-y-auto bg-brand-900 text-brand-50 transition lg:static lg:translate-x-0">
             <div class="px-5 py-5">
                 <a href="{{ route('admin.dashboard') }}" class="font-display text-lg text-gold-300">{{ __('app.brand') }}</a>
                 <p class="text-xs text-brand-200">{{ __('app.nav.admin') }}</p>
             </div>
-            <nav class="space-y-1 px-3 text-sm">
-                <a href="{{ route('admin.dashboard') }}" @class([
-                    'block rounded-md px-3 py-2',
-                    'bg-brand-700 text-white' => request()->routeIs('admin.dashboard'),
-                    'hover:bg-brand-800' => ! request()->routeIs('admin.dashboard'),
-                ])>{{ __('app.nav.dashboard') }}</a>
-                <a href="{{ route('dashboard') }}" class="block rounded-md px-3 py-2 hover:bg-brand-800">{{ __('app.nav.my_invitations') }}</a>
+            <nav class="space-y-0.5 px-3 pb-6 text-sm">
+                @foreach ([
+                    ['admin.dashboard', 'admin.dashboard', 'dashboard'],
+                    ['admin.users.index', 'admin.users.*', 'users'],
+                    ['admin.invitations.index', 'admin.invitations.*', 'invitations'],
+                    ['admin.orders.index', 'admin.orders.*', 'orders'],
+                    ['admin.payments.index', 'admin.payments.*', 'payments'],
+                    ['admin.plans.index', 'admin.plans.*', 'plans'],
+                    ['admin.coupons.index', 'admin.coupons.*', 'coupons'],
+                    ['admin.templates.index', 'admin.templates.*', 'templates'],
+                    ['admin.music.index', 'admin.music.*', 'media'],
+                    ['admin.reports.index', 'admin.reports.*', 'reports'],
+                    ['admin.activity.index', 'admin.activity.*', 'activity'],
+                    ['admin.settings.edit', 'admin.settings.*', 'settings'],
+                ] as [$route, $pattern, $label])
+                    <a href="{{ route($route) }}" @class([
+                        'block rounded-md px-3 py-2',
+                        'bg-brand-700 text-white' => request()->routeIs($pattern),
+                        'hover:bg-brand-800' => ! request()->routeIs($pattern),
+                    ])>{{ __('admin.nav.'.$label) }}</a>
+                @endforeach
+                <a href="{{ route('home') }}" class="mt-4 block rounded-md px-3 py-2 text-brand-200 hover:bg-brand-800">↗ {{ __('admin.nav.site') }}</a>
             </nav>
         </aside>
         <div x-show="sidebar" x-cloak @click="sidebar = false" class="fixed inset-0 z-30 bg-black/40 lg:hidden"></div>

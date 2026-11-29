@@ -215,6 +215,38 @@ class InvitationService
         return $invitation;
     }
 
+    /** Admin: take an invitation offline (guests see the "unavailable" message). */
+    public function suspend(Invitation $invitation, ?string $reason, User $admin): Invitation
+    {
+        $invitation->forceFill([
+            'status' => InvitationStatus::Suspended,
+            'suspended_at' => now(),
+            'suspension_reason' => $reason,
+        ])->save();
+
+        $this->activity->log('admin.invitation_suspended', $invitation, ['slug' => $invitation->slug, 'reason' => $reason], $admin);
+
+        return $invitation;
+    }
+
+    /** Admin: lift a suspension, restoring published state if it had been published. */
+    public function unsuspend(Invitation $invitation, User $admin): Invitation
+    {
+        if (! $invitation->isSuspended()) {
+            return $invitation;
+        }
+
+        $invitation->forceFill([
+            'status' => $invitation->published_at ? InvitationStatus::Published : InvitationStatus::Draft,
+            'suspended_at' => null,
+            'suspension_reason' => null,
+        ])->save();
+
+        $this->activity->log('admin.invitation_unsuspended', $invitation, ['slug' => $invitation->slug], $admin);
+
+        return $invitation;
+    }
+
     /** Soft delete: data is kept and the slug stays reserved. */
     public function delete(Invitation $invitation): void
     {

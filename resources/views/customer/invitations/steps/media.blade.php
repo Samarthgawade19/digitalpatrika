@@ -10,7 +10,7 @@
         <p class="mb-4 text-sm text-gray-500">{{ __('content.media.music_intro') }}</p>
 
         @if (! $features['music'])
-            <p class="rounded-lg bg-gold-50 p-3 text-sm text-gold-700">🔒 {{ __('content.media.locked', ['plan' => $unlockPlan('allows_music')]) }}</p>
+            <p class="rounded-lg bg-gold-50 p-3 text-sm text-gold-700">🔒 <a href="{{ route('invitations.upgrade', $invitation) }}" class="underline">{{ __('content.media.locked', ['plan' => $unlockPlan('allows_music')]) }}</a></p>
         @else
             <form method="POST" action="{{ route('invitations.music.select', $invitation) }}" x-data="autosaveForm(@js($autosaveMessages))" class="space-y-3">
                 @csrf
@@ -66,7 +66,7 @@
                 <div class="flex-1">
                     <label for="music" class="mb-1 block text-sm font-medium text-gray-700">{{ __('content.media.upload_music') }}</label>
                     <input id="music" type="file" name="music" accept="audio/mpeg,.mp3" required class="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-brand-800">
-                    <p class="mt-1 text-xs text-gray-500">{{ __('content.media.music_formats', ['mb' => round(config('nimantran.uploads.max_audio_kb') / 1024)]) }}</p>
+                    <p class="mt-1 text-xs text-gray-500">{{ __('content.media.music_formats', ['mb' => round(config('nimantran.uploads.max_audio_kb') / 1024)]) }}</a></p>
                     @error('music')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
                 </div>
                 <div class="flex-1">
@@ -83,7 +83,7 @@
         <p class="mb-4 text-sm text-gray-500">{{ __('content.media.video_intro') }}</p>
 
         @if (! $features['video'])
-            <p class="rounded-lg bg-gold-50 p-3 text-sm text-gold-700">🔒 {{ __('content.media.locked', ['plan' => $unlockPlan('allows_video')]) }}</p>
+            <p class="rounded-lg bg-gold-50 p-3 text-sm text-gold-700">🔒 <a href="{{ route('invitations.upgrade', $invitation) }}" class="underline">{{ __('content.media.locked', ['plan' => $unlockPlan('allows_video')]) }}</a></p>
         @else
             @php($embed = \App\Support\VideoEmbed::embedUrl($invitation->video_provider, $invitation->video_id))
             @php($currentUrl = match ($invitation->video_provider) {
@@ -110,7 +110,7 @@
         <p class="mb-4 text-sm text-gray-500">{{ __('content.media.hero_video_intro') }}</p>
 
         @if (! $features['background_video'])
-            <p class="rounded-lg bg-gold-50 p-3 text-sm text-gold-700">🔒 {{ __('content.media.locked', ['plan' => $unlockPlan('allows_background_video')]) }}</p>
+            <p class="rounded-lg bg-gold-50 p-3 text-sm text-gold-700">🔒 <a href="{{ route('invitations.upgrade', $invitation) }}" class="underline">{{ __('content.media.locked', ['plan' => $unlockPlan('allows_background_video')]) }}</a></p>
         @else
             @if ($invitation->heroBackground?->isVideo())
                 <p class="mb-2 text-sm font-medium text-gray-700">{{ __('content.media.hero_video_current') }}</p>
@@ -122,7 +122,7 @@
                 <div class="flex-1">
                     <input type="file" name="video" accept="video/mp4,video/webm" required aria-label="{{ __('content.media.hero_video_upload') }}"
                         class="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-brand-800">
-                    <p class="mt-1 text-xs text-gray-500">{{ __('content.media.hero_video_formats', ['mb' => round(config('nimantran.uploads.max_video_kb') / 1024)]) }}</p>
+                    <p class="mt-1 text-xs text-gray-500">{{ __('content.media.hero_video_formats', ['mb' => round(config('nimantran.uploads.max_video_kb') / 1024)]) }}</a></p>
                     @error('video')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
                 </div>
                 <x-button x-bind:disabled="busy"><span x-show="! busy">{{ __('content.media.hero_video_upload') }}</span><span x-show="busy" x-cloak>{{ __('content.media.uploading') }}</span></x-button>

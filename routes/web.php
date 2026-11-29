@@ -5,6 +5,7 @@ use App\Http\Controllers\Customer;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\InvitationPageController;
+use App\Http\Controllers\WebhookController;
 use App\Services\InvitationContentService;
 use App\Services\SlugService;
 use Illuminate\Support\Facades\Route;
@@ -90,8 +91,31 @@ Route::middleware('auth')->group(function () {
             ->middleware('can:publish,invitation')->name('unpublish');
         Route::delete('/{invitation}', [Customer\InvitationController::class, 'destroy'])
             ->middleware('can:delete,invitation')->name('destroy');
+
+        // Plan upgrade & checkout (prices always come from the plans table).
+        Route::middleware('can:update,invitation')->group(function () {
+            Route::get('/{invitation}/upgrade', [Customer\BillingController::class, 'plans'])->name('upgrade');
+            Route::post('/{invitation}/quote', [Customer\BillingController::class, 'quote'])->middleware('throttle:30,1')->name('quote');
+            Route::post('/{invitation}/checkout', [Customer\BillingController::class, 'checkout'])->middleware('throttle:10,1')->name('checkout');
+        });
     });
+
+    // Orders (OrderPolicy: owner only, 404 for others).
+    Route::get('/orders', [Customer\BillingController::class, 'orders'])->name('orders.index');
+    Route::get('/orders/{order}', [Customer\BillingController::class, 'show'])->middleware('can:view,order')->name('orders.show');
+    Route::get('/orders/{order}/pay', [Customer\BillingController::class, 'pay'])->middleware(['can:pay,order', 'throttle:10,1'])->name('orders.pay');
+    Route::post('/orders/{order}/verify', [Customer\BillingController::class, 'verify'])->middleware(['can:pay,order', 'throttle:20,1'])->name('orders.verify');
 });
+
+/*
+|--------------------------------------------------------------------------
+| Payment webhooks (CSRF-exempt; authenticated by the provider's HMAC signature)
+|--------------------------------------------------------------------------
+*/
+Route::post('/webhooks/{provider}', WebhookController::class)
+    ->whereIn('provider', ['razorpay'])
+    ->middleware('throttle:120,1')
+    ->name('webhooks.payment');
 
 /*
 |--------------------------------------------------------------------------
@@ -100,6 +124,41 @@ Route::middleware('auth')->group(function () {
 */
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', Admin\DashboardController::class)->name('dashboard');
+
+    Route::get('/users', [Admin\UserController::class, 'index'])->name('users.index');
+    Route::get('/users/{user}', [Admin\UserController::class, 'show'])->name('users.show');
+    Route::post('/users/{user}/toggle', [Admin\UserController::class, 'toggleActive'])->name('users.toggle');
+
+    Route::get('/invitations', [Admin\InvitationController::class, 'index'])->name('invitations.index');
+    Route::get('/invitations/{invitation}', [Admin\InvitationController::class, 'show'])->name('invitations.show');
+    Route::post('/invitations/{invitation}/suspend', [Admin\InvitationController::class, 'suspend'])->name('invitations.suspend');
+    Route::post('/invitations/{invitation}/unsuspend', [Admin\InvitationController::class, 'unsuspend'])->name('invitations.unsuspend');
+    Route::put('/invitations/{invitation}/plan', [Admin\InvitationController::class, 'updatePlan'])->name('invitations.plan');
+
+    Route::get('/templates', [Admin\TemplateController::class, 'index'])->name('templates.index');
+    Route::post('/templates', [Admin\TemplateController::class, 'store'])->name('templates.store');
+    Route::get('/templates/{template}/edit', [Admin\TemplateController::class, 'edit'])->name('templates.edit');
+    Route::put('/templates/{template}', [Admin\TemplateController::class, 'update'])->name('templates.update');
+
+    Route::resource('plans', Admin\PlanController::class)->except('show');
+    Route::resource('coupons', Admin\CouponController::class)->except('show');
+
+    Route::get('/orders', [Admin\OrderController::class, 'index'])->name('orders.index');
+    Route::get('/orders/{order}', [Admin\OrderController::class, 'show'])->name('orders.show');
+    Route::post('/orders/{order}/mark-paid', [Admin\OrderController::class, 'markPaid'])->name('orders.mark-paid');
+    Route::post('/orders/{order}/cancel', [Admin\OrderController::class, 'cancel'])->name('orders.cancel');
+    Route::get('/payments', [Admin\OrderController::class, 'payments'])->name('payments.index');
+
+    Route::get('/music', [Admin\MusicLibraryController::class, 'index'])->name('music.index');
+    Route::post('/music', [Admin\MusicLibraryController::class, 'store'])->middleware('throttle:uploads')->name('music.store');
+    Route::post('/music/{track}/toggle', [Admin\MusicLibraryController::class, 'toggle'])->name('music.toggle');
+    Route::delete('/music/{track}', [Admin\MusicLibraryController::class, 'destroy'])->name('music.destroy');
+
+    Route::get('/settings', [Admin\SettingController::class, 'edit'])->name('settings.edit');
+    Route::put('/settings', [Admin\SettingController::class, 'update'])->name('settings.update');
+
+    Route::get('/reports', [Admin\ReportController::class, 'index'])->name('reports.index');
+    Route::get('/activity', [Admin\ReportController::class, 'activity'])->name('activity.index');
 });
 
 /*
