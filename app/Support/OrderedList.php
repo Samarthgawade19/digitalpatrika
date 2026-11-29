@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use App\Models\Invitation;
+use App\Services\InvitationCache;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
@@ -51,5 +53,10 @@ final class OrderedList
                 $model->newQuery()->whereKey($id)->update(['sort_order' => $position + 1]);
             }
         });
+
+        // Bulk updates fire no model events, so invalidate the public page cache explicitly.
+        if ($siblings->getParent() instanceof Invitation) {
+            app(InvitationCache::class)->forget($siblings->getParent()->getKey());
+        }
     }
 }

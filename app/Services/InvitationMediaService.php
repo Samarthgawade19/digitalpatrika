@@ -85,7 +85,9 @@ class InvitationMediaService
         }
 
         DB::transaction(function () use ($track) {
-            Invitation::where('music_track_id', $track->id)->update(['music_track_id' => null]);
+            // Model saves (not a bulk update) so each affected page cache is invalidated.
+            Invitation::where('music_track_id', $track->id)->get()
+                ->each(fn (Invitation $i) => $i->forceFill(['music_track_id' => null])->save());
             $media = $track->mediaFile;
             $track->delete();
             if ($media) {

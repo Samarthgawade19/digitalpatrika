@@ -2,6 +2,18 @@
 
 namespace App\Providers;
 
+use App\Models\Event;
+use App\Models\FamilyMember;
+use App\Models\GalleryImage;
+use App\Models\Invitation;
+use App\Models\InvitationSection;
+use App\Models\MusicTrack;
+use App\Models\Plan;
+use App\Models\Setting;
+use App\Models\Template;
+use App\Models\TemplateSection;
+use App\Models\Venue;
+use App\Observers\InvitationCacheObserver;
 use App\Payments\PaymentGateway;
 use App\Payments\Razorpay\RazorpayGateway;
 use App\Templates\TemplateRegistry;
@@ -40,6 +52,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Public page cache invalidation (see App\Services\InvitationCache).
+        foreach ([
+            Invitation::class, InvitationSection::class, Event::class,
+            Venue::class, FamilyMember::class, GalleryImage::class,
+            Template::class, TemplateSection::class, Plan::class,
+            Setting::class, MusicTrack::class,
+        ] as $model) {
+            $model::observe(InvitationCacheObserver::class);
+        }
+
         // Image uploads are CPU-heavy (decode + 3 WebP variants): cap per user.
         RateLimiter::for('uploads', fn (Request $request) => Limit::perMinute(30)->by($request->user()?->id ?: $request->ip()));
     }
