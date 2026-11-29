@@ -56,6 +56,13 @@ return [
         ],
     ],
 
+    // Limits used when an invitation has no plan attached (should not normally happen).
+    'fallback_limits' => [
+        'max_events' => 3,
+        'max_gallery_images' => 3,
+        'max_family_members' => 40,
+    ],
+
     // Fixed icon set for wedding events (rendered from templates/_shared/icons).
     'event_icons' => [
         'ganesh', 'haldi', 'mehendi', 'sangeet', 'sakharpuda', 'wedding', 'varat', 'reception', 'puja', 'default',

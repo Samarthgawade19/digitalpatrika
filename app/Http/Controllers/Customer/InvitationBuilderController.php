@@ -12,6 +12,7 @@ use App\Http\Requests\Invitation\UpdateSlugRequest;
 use App\Http\Requests\Invitation\UpdateTemplateRequest;
 use App\Models\Invitation;
 use App\Models\Template;
+use App\Services\InvitationContentService;
 use App\Services\InvitationService;
 use App\Templates\TemplateRegistry;
 use Illuminate\Contracts\View\View;
@@ -28,12 +29,23 @@ class InvitationBuilderController extends Controller
     public function __construct(
         private InvitationService $invitations,
         private TemplateRegistry $templates,
+        private InvitationContentService $content,
     ) {}
 
     public function show(Invitation $invitation, BuilderStep $step): View|RedirectResponse
     {
         $this->invitations->markStepReached($invitation, $step);
-        $invitation->load('template');
+        $invitation->load(array_filter([
+            'template', 'plan',
+            $step === BuilderStep::Couple ? 'bridePhoto' : null,
+            $step === BuilderStep::Couple ? 'groomPhoto' : null,
+            $step === BuilderStep::Couple ? 'couplePhoto' : null,
+            $step === BuilderStep::Couple ? 'heroBackground' : null,
+            $step === BuilderStep::Events ? 'events' : null,
+            $step === BuilderStep::Venue ? 'venue' : null,
+            $step === BuilderStep::Family ? 'familyMembers' : null,
+            $step === BuilderStep::Gallery ? 'galleryImages.mediaFile' : null,
+        ]));
 
         return view('customer.invitations.builder', [
             'invitation' => $invitation,
@@ -44,6 +56,7 @@ class InvitationBuilderController extends Controller
             'palettes' => $step === BuilderStep::Design ? $this->templates->palettes($invitation->template->key) : [],
             'currentPalette' => $step === BuilderStep::Design ? $this->templates->paletteKey($invitation) : null,
             'sectionRows' => $step === BuilderStep::Design ? $this->designSections($invitation) : collect(),
+            'limits' => $this->content->limits($invitation),
         ]);
     }
 

@@ -5,6 +5,7 @@ use App\Http\Controllers\Customer;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\InvitationPageController;
+use App\Services\InvitationContentService;
 use App\Services\SlugService;
 use Illuminate\Support\Facades\Route;
 
@@ -39,6 +40,32 @@ Route::middleware('auth')->group(function () {
             Route::put('/{invitation}/design', [Customer\InvitationBuilderController::class, 'updateDesign'])->name('update.design');
             Route::put('/{invitation}/slug', [Customer\InvitationBuilderController::class, 'updateSlug'])->name('update.slug');
             Route::get('/{invitation}/slug-check', Customer\SlugCheckController::class)->middleware('throttle:60,1')->name('slug.check');
+
+            // Child content. scopeBindings(): {event}/{familyMember}/{galleryImage} must belong to {invitation}.
+            Route::scopeBindings()->group(function () {
+                Route::post('/{invitation}/events', [Customer\EventController::class, 'store'])->name('events.store');
+                Route::put('/{invitation}/events/{event}', [Customer\EventController::class, 'update'])->name('events.update');
+                Route::delete('/{invitation}/events/{event}', [Customer\EventController::class, 'destroy'])->name('events.destroy');
+                Route::post('/{invitation}/events/{event}/move', [Customer\EventController::class, 'move'])->name('events.move');
+
+                Route::put('/{invitation}/venue', [Customer\VenueController::class, 'update'])->name('venue.update');
+
+                Route::post('/{invitation}/family', [Customer\FamilyMemberController::class, 'store'])->name('family.store');
+                Route::put('/{invitation}/family/{familyMember}', [Customer\FamilyMemberController::class, 'update'])->name('family.update');
+                Route::delete('/{invitation}/family/{familyMember}', [Customer\FamilyMemberController::class, 'destroy'])->name('family.destroy');
+                Route::post('/{invitation}/family/{familyMember}/move', [Customer\FamilyMemberController::class, 'move'])->name('family.move');
+
+                Route::post('/{invitation}/gallery', [Customer\GalleryController::class, 'store'])->middleware('throttle:uploads')->name('gallery.store');
+                Route::put('/{invitation}/gallery-order', [Customer\GalleryController::class, 'reorder'])->name('gallery.reorder');
+                Route::put('/{invitation}/gallery/{galleryImage}', [Customer\GalleryController::class, 'update'])->name('gallery.update');
+                Route::delete('/{invitation}/gallery/{galleryImage}', [Customer\GalleryController::class, 'destroy'])->name('gallery.destroy');
+
+                Route::post('/{invitation}/photos/{slot}', [Customer\PhotoController::class, 'store'])
+                    ->whereIn('slot', array_keys(InvitationContentService::PHOTO_SLOTS))
+                    ->middleware('throttle:uploads')->name('photos.store');
+                Route::delete('/{invitation}/photos/{slot}', [Customer\PhotoController::class, 'destroy'])
+                    ->whereIn('slot', array_keys(InvitationContentService::PHOTO_SLOTS))->name('photos.destroy');
+            });
         });
 
         Route::get('/{invitation}/preview', Customer\InvitationPreviewController::class)

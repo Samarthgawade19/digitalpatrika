@@ -37,7 +37,8 @@ enum BuilderStep: string
 
     public function isAvailable(): bool
     {
-        return in_array($this, [self::Template, self::Couple, self::Details, self::Design, self::Publish], true);
+        // Music & video arrive in Phase 5.
+        return $this !== self::Media;
     }
 
     public function next(): ?self
