@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
 use App\Models\Plan;
+use App\Models\Template;
 use Illuminate\Contracts\View\View;
 
 class HomeController extends Controller
@@ -12,6 +13,7 @@ class HomeController extends Controller
     {
         return view('public.home', [
             'plans' => Plan::active()->get(),
+            'templates' => Template::active()->get(),
         ]);
     }
 }

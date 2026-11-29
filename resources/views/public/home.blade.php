@@ -28,6 +28,22 @@
         </div>
     </section>
 
+    @if ($templates->isNotEmpty())
+        <section class="mx-auto mt-16 max-w-6xl px-4">
+            <h2 class="text-center font-display text-2xl text-brand-800 sm:text-3xl">{{ __('site.templates.title') }}</h2>
+            <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
+                @foreach ($templates as $template)
+                    <a href="{{ route('pages.template-demo', $template) }}" target="_blank" rel="noopener" class="group overflow-hidden rounded-2xl border border-gold-100 bg-white shadow-sm">
+                        @if ($template->preview_image_path)
+                            <img src="{{ asset($template->preview_image_path) }}" alt="{{ $template->displayName() }}" loading="lazy" width="390" height="520" class="aspect-[3/4] w-full object-cover object-top transition group-hover:scale-[1.02]">
+                        @endif
+                        <p class="px-4 py-3 text-center font-semibold text-brand-800">{{ $template->displayName() }} · <span class="text-sm font-normal text-brand-600">{{ __('site.templates.demo') }} ↗</span></p>
+                    </a>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     @if ($plans->isNotEmpty())
         <section id="plans" class="mx-auto mt-16 max-w-6xl scroll-mt-20 px-4">
             <h2 class="text-center font-display text-2xl text-brand-800 sm:text-3xl">{{ __('app.home.plans_title') }}</h2>

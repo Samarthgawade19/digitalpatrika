@@ -5,6 +5,7 @@ use App\Http\Controllers\Customer;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\InvitationPageController;
+use App\Http\Controllers\Public\PageController;
 use App\Http\Controllers\Public\SeoController;
 use App\Http\Controllers\WebhookController;
 use App\Http\Middleware\EnsureUserIsActive;
@@ -25,6 +26,18 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 */
 Route::get('/', HomeController::class)->name('home');
 Route::post('/locale', LocaleController::class)->middleware('throttle:20,1')->name('locale.update');
+
+Route::controller(PageController::class)->group(function () {
+    Route::get('/about', 'about')->name('pages.about');
+    Route::get('/templates', 'templates')->name('pages.templates');
+    Route::get('/templates/{template:key}/demo', 'templateDemo')->middleware('throttle:60,1')->name('pages.template-demo');
+    Route::get('/pricing', 'pricing')->name('pages.pricing');
+    Route::get('/faq', 'faq')->name('pages.faq');
+    Route::get('/contact', 'contact')->name('pages.contact');
+    Route::get('/privacy', 'legal')->defaults('page', 'privacy')->name('pages.privacy');
+    Route::get('/terms', 'legal')->defaults('page', 'terms')->name('pages.terms');
+    Route::get('/refund-policy', 'legal')->defaults('page', 'refund')->name('pages.refund');
+});
 
 /*
 |--------------------------------------------------------------------------

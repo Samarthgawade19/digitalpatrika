@@ -1,0 +1,66 @@
+<?php
+
+namespace App\Http\Controllers\Public;
+
+use App\Http\Controllers\Controller;
+use App\Models\Plan;
+use App\Models\Setting;
+use App\Models\Template;
+use App\Services\InvitationRenderer;
+use App\Support\SampleInvitation;
+use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Cache;
+use Symfony\Component\HttpFoundation\Response;
+
+/** Marketing / information pages of the public website. */
+class PageController extends Controller
+{
+    public function about(): View
+    {
+        return view('public.pages.about');
+    }
+
+    public function templates(): View
+    {
+        return view('public.pages.templates', ['templates' => Template::active()->get()]);
+    }
+
+    /** Live demo of a template rendered from in-memory sample data (no customer data). */
+    public function templateDemo(Template $template, InvitationRenderer $renderer): Response
+    {
+        abort_unless($template->is_active, 404);
+        $template->loadMissing('sections');
+
+        $html = Cache::remember(
+            'template-demo:'.$template->id.':'.$template->updated_at?->timestamp.':'.app()->getLocale(),
+            3600,
+            fn () => $renderer->render(SampleInvitation::make($template)),
+        );
+
+        return response($html)->header('X-Robots-Tag', 'noindex, nofollow');
+    }
+
+    public function pricing(): View
+    {
+        return view('public.pages.pricing', ['plans' => Plan::active()->get()]);
+    }
+
+    public function faq(): View
+    {
+        return view('public.pages.faq');
+    }
+
+    public function contact(): View
+    {
+        return view('public.pages.contact', [
+            'phone' => Setting::get('support.phone', config('nimantran.support.phone')),
+            'email' => Setting::get('support.email', config('nimantran.support.email')),
+            'whatsapp' => Setting::get('support.whatsapp', config('nimantran.support.whatsapp')),
+        ]);
+    }
+
+    public function legal(string $page): View
+    {
+        return view('public.pages.legal', ['page' => $page]);
+    }
+}

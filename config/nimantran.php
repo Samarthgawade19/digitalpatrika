@@ -53,7 +53,8 @@ return [
             'storage', 'build', 'assets', 'css', 'js', 'images', 'img', 'media',
             'sitemap', 'sitemap.xml', 'robots.txt', 'favicon.ico', 'up', 'webhooks',
             'payment', 'payments', 'checkout', 'orders', 'billing', 'support',
-            'help', 'terms', 'privacy', 'refund', 'locale', 'lang', 'preview',
+            'help', 'terms', 'privacy', 'refund', 'refund-policy', 'locale', 'lang', 'preview',
+            'fonts', 'demo', 'robots', 'up',
             'qr', 'share', 'static', 'public', 'vendor', 'test', 'www', 'mail',
         ],
     ],
@@ -91,6 +92,10 @@ return [
     ],
 
     'locales' => ['mr', 'en'],
+
+    // Load balancer / Cloudflare / reverse proxy IPs to trust for X-Forwarded-* headers
+    // ("*" = trust all, only when the app is reachable exclusively through the proxy).
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
 
     'security' => [
         // Content-Security-Policy (see App\Http\Middleware\SecurityHeaders).
