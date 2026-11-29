@@ -26,6 +26,7 @@
                     <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-gray-100 pt-4 text-sm">
                         <x-button :href="route('invitations.builder', [$invitation, \App\Enums\BuilderStep::Couple])" class="px-3 py-1.5">{{ __('builder.edit') }}</x-button>
                         <x-button variant="secondary" :href="route('invitations.preview', $invitation)" target="_blank" rel="noopener" class="px-3 py-1.5">{{ __('builder.preview') }}</x-button>
+                        <a href="{{ route('invitations.stats', $invitation) }}" class="text-gray-600 hover:text-brand-700">📊 {{ number_format($invitation->views_count) }}</a>
                         @if ($invitation->isLive())
                             <a href="{{ $invitation->publicUrl() }}" target="_blank" rel="noopener" class="text-brand-700 hover:underline">{{ __('builder.open_public') }} ↗</a>
                         @endif

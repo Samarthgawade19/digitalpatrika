@@ -139,7 +139,19 @@ function initScrollHint() {
     window.addEventListener('scroll', onScroll, { passive: true });
 }
 
+/* ---------- Share analytics: fire-and-forget beacon (survives navigation to WhatsApp) ---------- */
+function initShareTracking() {
+    document.querySelectorAll('[data-share-endpoint]').forEach((el) => {
+        el.addEventListener('click', () => {
+            const body = new URLSearchParams({ channel: el.dataset.shareChannel || 'other' });
+            if (navigator.sendBeacon) navigator.sendBeacon(el.dataset.shareEndpoint, body);
+            else fetch(el.dataset.shareEndpoint, { method: 'POST', body, keepalive: true }).catch(() => {});
+        });
+    });
+}
+
 initCountdowns();
+initShareTracking();
 initBackgroundVideos();
 initMusic();
 initReveal();

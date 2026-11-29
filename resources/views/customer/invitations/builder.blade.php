@@ -9,6 +9,7 @@
         </div>
         <div class="flex items-center gap-2">
             <x-status-badge :status="$invitation->status" />
+            <a href="{{ route('invitations.stats', $invitation) }}" class="text-sm text-brand-700 hover:underline">📊 {{ __('stats.link') }}</a>
             <x-button variant="secondary" :href="route('invitations.preview', $invitation)" target="_blank" rel="noopener" class="px-3 py-2">{{ __('builder.preview') }} ↗</x-button>
         </div>
     </div>

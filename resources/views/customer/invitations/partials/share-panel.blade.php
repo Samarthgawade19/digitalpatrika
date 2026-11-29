@@ -37,6 +37,21 @@
         <div class="max-w-md whitespace-pre-line rounded-2xl rounded-tl-none bg-[#dcf8c6] p-3 text-sm text-gray-800 shadow-sm" lang="mr" x-text="preview">{{ $share['message'] }}</div>
     </div>
 
+    {{-- Search-engine visibility (privacy-first: off by default) --}}
+    <form method="POST" action="{{ route('invitations.visibility', $invitation) }}" class="mt-5 rounded-xl border border-gray-200 p-4" x-data="autosaveForm(@js($autosaveMessages))">
+        @csrf
+        @method('PUT')
+        <input type="hidden" name="is_indexable" value="0">
+        <label class="flex items-start gap-3">
+            <input type="checkbox" name="is_indexable" value="1" class="mt-1 rounded border-gray-300 text-brand-700 focus:ring-brand-500" @checked($invitation->is_indexable)>
+            <span>
+                <span class="block text-sm font-semibold">{{ __('stats.visibility') }}</span>
+                <span class="block text-xs text-gray-500">{{ __('stats.visibility_hint') }}</span>
+            </span>
+        </label>
+        <p class="mt-1 text-xs" role="status" aria-live="polite" :class="{ 'text-green-700': state === 'saved', 'text-red-600': state === 'error' }" x-text="message"></p>
+    </form>
+
     {{-- QR --}}
     <div class="mt-6 flex flex-col gap-4 rounded-xl border border-gray-200 p-4 sm:flex-row sm:items-center">
         <img src="{{ route('invitations.qr.png', [$invitation, 'size' => 400]) }}" alt="{{ __('share.qr_title') }}: {{ $invitation->publicUrl() }}"

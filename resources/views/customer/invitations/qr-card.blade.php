@@ -37,6 +37,8 @@
         <p class="scan">{{ __('share.qr_card_scan') }}</p>
         <p class="url">{{ $invitation->publicUrl() }}</p>
     </div>
-    <div class="actions"><button type="button" onclick="window.print()">🖨 {{ __('share.qr_print') }}</button></div>
+    {{-- No inline onclick: the Content-Security-Policy forbids inline scripts. --}}
+    <div class="actions"><button type="button" data-print>🖨 {{ __('share.qr_print') }}</button></div>
+    @vite('resources/js/print.js')
 </body>
 </html>

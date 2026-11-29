@@ -11,16 +11,32 @@
     <script>document.documentElement.classList.add('js')</script>
     <title>{{ $meta['title'] }}</title>
     <meta name="description" content="{{ $meta['description'] }}">
-    @if ($preview)
+    @if ($preview || ! $meta['indexable'])
+        {{-- Privacy-first: not in search results unless the couple opted in. --}}
         <meta name="robots" content="noindex, nofollow">
-    @else
-        <link rel="canonical" href="{{ $meta['canonical'] }}">
     @endif
+    @unless ($preview)
+        <link rel="canonical" href="{{ $meta['canonical'] }}">
+    @endunless
     <meta property="og:type" content="website">
     <meta property="og:locale" content="mr_IN">
+    <meta property="og:site_name" content="{{ __('app.brand') }}">
     <meta property="og:title" content="{{ $meta['title'] }}">
     <meta property="og:description" content="{{ $meta['description'] }}">
     <meta property="og:url" content="{{ $meta['canonical'] }}">
+    @if ($meta['image'])
+        <meta property="og:image" content="{{ $meta['image']['url'] }}">
+        <meta property="og:image:alt" content="{{ $meta['image']['alt'] }}">
+        @if ($meta['image']['width'])<meta property="og:image:width" content="{{ $meta['image']['width'] }}">@endif
+        @if ($meta['image']['height'])<meta property="og:image:height" content="{{ $meta['image']['height'] }}">@endif
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:image" content="{{ $meta['image']['url'] }}">
+    @endif
+    <meta name="twitter:title" content="{{ $meta['title'] }}">
+    <meta name="twitter:description" content="{{ $meta['description'] }}">
+    @if ($meta['jsonLd'])
+        <script type="application/ld+json">{!! $meta['jsonLd'] !!}</script>
+    @endif
     @if (! empty($cssVars['--primary']))
         <meta name="theme-color" content="{{ $cssVars['--primary'] }}">
     @endif
