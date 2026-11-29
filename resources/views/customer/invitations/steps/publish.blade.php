@@ -85,6 +85,8 @@
         </div>
     </section>
 
+    @include('customer.invitations.partials.share-panel')
+
     @if ($prev = $step->previous())
         <div class="border-t border-gray-100 pt-5">
             <a href="{{ route('invitations.builder', [$invitation, $prev]) }}" class="text-sm text-gray-600 hover:text-brand-700">← {{ __('builder.previous') }}</a>
