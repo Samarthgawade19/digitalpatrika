@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Payments\PaymentGateway;
+use App\Payments\Razorpay\RazorpayGateway;
 use App\Templates\TemplateRegistry;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -17,6 +19,20 @@ class AppServiceProvider extends ServiceProvider
     {
         // Manifests are parsed once per request.
         $this->app->singleton(TemplateRegistry::class);
+
+        // Payment provider is chosen by config (PAYMENT_PROVIDER); add more drivers here.
+        $this->app->bind(PaymentGateway::class, function () {
+            $cfg = config('nimantran.payments');
+
+            return match ($cfg['provider']) {
+                'razorpay' => new RazorpayGateway(
+                    $cfg['razorpay']['key_id'],
+                    $cfg['razorpay']['key_secret'],
+                    $cfg['razorpay']['webhook_secret'],
+                ),
+                default => throw new \InvalidArgumentException("Unsupported payment provider [{$cfg['provider']}]."),
+            };
+        });
     }
 
     /**
