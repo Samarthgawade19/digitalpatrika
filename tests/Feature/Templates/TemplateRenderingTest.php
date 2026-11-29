@@ -182,7 +182,7 @@ class TemplateRenderingTest extends TestCase
             ->assertSee('id="inv-music-toggle"', false)
             ->assertSee('data-autoplay="1"', false);
 
-        $this->invitation->sections()->where('section_type', SectionType::Music->value)->update(['enabled' => false]);
+        $this->invitation->sections()->where('section_type', SectionType::Music->value)->first()->update(['enabled' => false]);
         $this->get('/'.DemoInvitationSeeder::SLUG)->assertDontSee('id="inv-music-toggle"', false);
     }
 
