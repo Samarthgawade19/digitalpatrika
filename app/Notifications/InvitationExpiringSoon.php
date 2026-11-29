@@ -4,16 +4,16 @@ namespace App\Notifications;
 
 use App\Models\Invitation;
 use App\Support\MarathiDate;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-/** Reminder to renew/upgrade before the public invitation stops working. */
-class InvitationExpiringSoon extends Notification implements ShouldQueue
+/**
+ * Reminder to renew/upgrade before the public invitation stops working.
+ * Sent synchronously: it already runs inside the scheduled command, so it
+ * must not depend on a queue worker being configured.
+ */
+class InvitationExpiringSoon extends Notification
 {
-    use Queueable;
-
     public function __construct(public Invitation $invitation) {}
 
     public function via(object $notifiable): array
