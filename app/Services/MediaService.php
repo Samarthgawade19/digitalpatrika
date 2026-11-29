@@ -86,6 +86,69 @@ class MediaService
         Storage::disk($media->disk)->delete($files);
     }
 
+    /**
+     * Audio (MP3). Stored byte-for-byte (no transcoding available), so the
+     * file signature is checked in addition to extension + sniffed MIME type.
+     */
+    public function storeAudio(User $owner, UploadedFile $file, string $collection = 'music', string $errorField = 'music'): MediaFile
+    {
+        if ($this->detectSignature($file) !== 'mp3') {
+            throw ValidationException::withMessages([$errorField => __('media.invalid_audio')]);
+        }
+
+        return $this->storeAsIs($owner, $file, $collection, MediaKind::Audio, 'mp3', 'audio/mpeg');
+    }
+
+    /** Short looping background video (MP4 / WebM), signature-checked. */
+    public function storeVideo(User $owner, UploadedFile $file, string $collection = 'hero-video', string $errorField = 'video'): MediaFile
+    {
+        $type = $this->detectSignature($file);
+        if (! in_array($type, ['mp4', 'webm'], true)) {
+            throw ValidationException::withMessages([$errorField => __('media.invalid_video')]);
+        }
+
+        return $this->storeAsIs($owner, $file, $collection, MediaKind::Video, $type, $type === 'mp4' ? 'video/mp4' : 'video/webm');
+    }
+
+    /** Identify a file by its magic bytes (never by the client-supplied name). */
+    public function detectSignature(UploadedFile $file): ?string
+    {
+        $handle = @fopen($file->getRealPath(), 'rb');
+        $head = $handle ? (string) fread($handle, 16) : '';
+        if ($handle) {
+            fclose($handle);
+        }
+
+        return match (true) {
+            str_starts_with($head, 'ID3'),
+            strlen($head) >= 2 && ord($head[0]) === 0xFF && (ord($head[1]) & 0xE0) === 0xE0 => 'mp3',
+            substr($head, 4, 4) === 'ftyp' => 'mp4',
+            str_starts_with($head, "\x1A\x45\xDF\xA3") => 'webm',
+            default => null,
+        };
+    }
+
+    private function storeAsIs(User $owner, UploadedFile $file, string $collection, MediaKind $kind, string $extension, string $mime): MediaFile
+    {
+        $disk = config('nimantran.media_disk');
+        $path = sprintf('media/%d/%s/%s.%s', $owner->id, Str::slug($collection), Str::uuid(), $extension);
+
+        // putFileAs streams the file (no full read into memory) under our generated name.
+        Storage::disk($disk)->putFileAs(dirname($path), $file, basename($path), ['visibility' => 'public']);
+
+        $media = new MediaFile([
+            'kind' => $kind,
+            'collection' => $collection,
+            'mime_type' => $mime,
+            'extension' => $extension,
+            'size_bytes' => $file->getSize(),
+            'original_name' => $this->safeOriginalName($file),
+        ]);
+        $media->forceFill(['user_id' => $owner->id, 'disk' => $disk, 'path' => $path])->save();
+
+        return $media;
+    }
+
     /** Display-only original filename: no path, no control/special characters. */
     private function safeOriginalName(UploadedFile $file): string
     {

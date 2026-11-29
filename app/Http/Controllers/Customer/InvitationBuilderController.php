@@ -11,9 +11,12 @@ use App\Http\Requests\Invitation\UpdateDetailsRequest;
 use App\Http\Requests\Invitation\UpdateSlugRequest;
 use App\Http\Requests\Invitation\UpdateTemplateRequest;
 use App\Models\Invitation;
+use App\Models\MusicTrack;
 use App\Models\Template;
 use App\Services\InvitationContentService;
+use App\Services\InvitationMediaService;
 use App\Services\InvitationService;
+use App\Services\ShareService;
 use App\Templates\TemplateRegistry;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
@@ -30,6 +33,8 @@ class InvitationBuilderController extends Controller
         private InvitationService $invitations,
         private TemplateRegistry $templates,
         private InvitationContentService $content,
+        private InvitationMediaService $media,
+        private ShareService $share,
     ) {}
 
     public function show(Invitation $invitation, BuilderStep $step): View|RedirectResponse
@@ -45,6 +50,8 @@ class InvitationBuilderController extends Controller
             $step === BuilderStep::Venue ? 'venue' : null,
             $step === BuilderStep::Family ? 'familyMembers' : null,
             $step === BuilderStep::Gallery ? 'galleryImages.mediaFile' : null,
+            $step === BuilderStep::Media ? 'heroBackground' : null,
+            $step === BuilderStep::Media ? 'user' : null,
         ]));
 
         return view('customer.invitations.builder', [
@@ -57,6 +64,12 @@ class InvitationBuilderController extends Controller
             'currentPalette' => $step === BuilderStep::Design ? $this->templates->paletteKey($invitation) : null,
             'sectionRows' => $step === BuilderStep::Design ? $this->designSections($invitation) : collect(),
             'limits' => $this->content->limits($invitation),
+            'features' => $this->media->features($invitation),
+            'tracks' => $step === BuilderStep::Media ? MusicTrack::availableTo($invitation->user)->with('mediaFile')->get() : collect(),
+            'share' => $step === BuilderStep::Publish ? [
+                'whatsappUrl' => $this->share->whatsappUrl($invitation),
+                'message' => $this->share->whatsappMessage($invitation),
+            ] : null,
         ]);
     }
 

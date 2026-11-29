@@ -32,7 +32,9 @@ return [
         'image_extensions' => ['jpg', 'jpeg', 'png', 'webp'],
         'audio_mimes' => ['audio/mpeg', 'audio/mp3'],
         'audio_extensions' => ['mp3'],
-        'video_mimes' => ['video/mp4', 'video/webm'],
+        // Some MIME databases report genuine MP4s as application/mp4; the file's
+        // "ftyp" signature is verified separately in MediaService::storeVideo().
+        'video_mimes' => ['video/mp4', 'application/mp4', 'video/webm'],
         'video_extensions' => ['mp4', 'webm'],
     ],
 

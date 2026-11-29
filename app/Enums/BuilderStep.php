@@ -37,8 +37,7 @@ enum BuilderStep: string
 
     public function isAvailable(): bool
     {
-        // Music & video arrive in Phase 5.
-        return $this !== self::Media;
+        return true;
     }
 
     public function next(): ?self

@@ -66,6 +66,20 @@ Route::middleware('auth')->group(function () {
                 Route::delete('/{invitation}/photos/{slot}', [Customer\PhotoController::class, 'destroy'])
                     ->whereIn('slot', array_keys(InvitationContentService::PHOTO_SLOTS))->name('photos.destroy');
             });
+
+            // Music & video (plan-gated in InvitationMediaService).
+            Route::post('/{invitation}/music', [Customer\MediaController::class, 'uploadMusic'])->middleware('throttle:uploads')->name('music.upload');
+            Route::put('/{invitation}/music', [Customer\MediaController::class, 'selectMusic'])->name('music.select');
+            // Tracks belong to the user, not the invitation: ownership is checked in the service.
+            Route::delete('/{invitation}/music-tracks/{track}', [Customer\MediaController::class, 'deleteTrack'])->name('music.delete');
+            Route::put('/{invitation}/video', [Customer\MediaController::class, 'updateVideo'])->name('video.update');
+            Route::post('/{invitation}/hero-video', [Customer\MediaController::class, 'uploadHeroVideo'])->middleware('throttle:uploads')->name('hero-video.upload');
+
+            // Sharing & QR.
+            Route::get('/{invitation}/qr.png', [Customer\ShareController::class, 'qrPng'])->middleware('throttle:60,1')->name('qr.png');
+            Route::get('/{invitation}/qr.svg', [Customer\ShareController::class, 'qrSvg'])->middleware('throttle:60,1')->name('qr.svg');
+            Route::get('/{invitation}/qr-card', [Customer\ShareController::class, 'qrCard'])->name('qr.card');
+            Route::put('/{invitation}/share-message', [Customer\ShareController::class, 'updateMessage'])->name('share.message');
         });
 
         Route::get('/{invitation}/preview', Customer\InvitationPreviewController::class)

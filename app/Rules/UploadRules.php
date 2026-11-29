@@ -22,4 +22,28 @@ final class UploadRules
             'dimensions:min_width=200,min_height=200,max_width=10000,max_height=10000',
         ];
     }
+
+    public static function audio(): array
+    {
+        $cfg = config('nimantran.uploads');
+
+        return [
+            'required', 'file',
+            'max:'.$cfg['max_audio_kb'],
+            'extensions:'.implode(',', $cfg['audio_extensions']),
+            'mimetypes:'.implode(',', $cfg['audio_mimes']),
+        ];
+    }
+
+    public static function video(): array
+    {
+        $cfg = config('nimantran.uploads');
+
+        return [
+            'required', 'file',
+            'max:'.$cfg['max_video_kb'],
+            'extensions:'.implode(',', $cfg['video_extensions']),
+            'mimetypes:'.implode(',', $cfg['video_mimes']),
+        ];
+    }
 }
