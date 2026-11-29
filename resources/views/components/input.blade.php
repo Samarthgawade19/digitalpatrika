@@ -1,12 +1,12 @@
-@props(['name', 'label' => null, 'type' => 'text', 'hint' => null, 'bag' => 'default', 'value' => null])
+@props(['name', 'label' => null, 'type' => 'text', 'hint' => null, 'bag' => 'default', 'value' => null, 'useOld' => true])
 @php($id = $attributes->get('id', $name))
-@php($error = $errors->getBag($bag)->first($name))
+@php($error = $useOld ? $errors->getBag($bag)->first($name) : null)
 <div>
     @if ($label)
         <label for="{{ $id }}" class="mb-1 block text-sm font-medium text-gray-700">{{ $label }}</label>
     @endif
     <input id="{{ $id }}" name="{{ $name }}" type="{{ $type }}"
-        @if ($type !== 'password') value="{{ old($name, $value) }}" @endif
+        @if ($type !== 'password') value="{{ $useOld ? old($name, $value) : $value }}" @endif
         aria-describedby="{{ $id }}-error"
         @if ($error) aria-invalid="true" @endif
         {{ $attributes->except('id')->class([

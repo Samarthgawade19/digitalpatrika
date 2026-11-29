@@ -1,0 +1,28 @@
+/* Fallback template: simple, readable styling over the shared base. */
+@import './_shared.css';
+
+.tpl-base {
+    --display: 'Tiro Devanagari Marathi', 'Noto Serif Devanagari', serif;
+    background: var(--bg, #fbf7f0); color: var(--text, #3b2a22);
+    font-family: 'Mukta', 'Noto Sans Devanagari', sans-serif; font-size: 17px; line-height: 1.75;
+}
+.tpl-base .inv-hero {
+    min-height: 88vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 48px 20px;
+    background: radial-gradient(circle at top, #fff 0%, var(--bg, #fbf7f0) 70%);
+}
+.tpl-base .inv-hero-inner { position: relative; z-index: 1; }
+.tpl-base .inv-hero-headline { font-family: var(--display); color: var(--accent); font-size: 22px; }
+.tpl-base .inv-hero-names { font-family: var(--display); color: var(--primary); font-size: clamp(40px, 11vw, 72px); line-height: 1.25; margin: 12px 0; font-weight: 400; }
+.tpl-base .inv-heart { color: #d1344b; font-size: .6em; }
+.tpl-base .inv-hero-date { margin-top: 20px; color: var(--primary); }
+.tpl-base .inv-section { max-width: 680px; margin: 0 auto; padding: 48px 20px; text-align: center; }
+.tpl-base .inv-heading { font-family: var(--display); color: var(--primary); font-weight: 400; font-size: 30px; margin-bottom: 18px; }
+.tpl-base .inv-event, .tpl-base .inv-person { background: #fff; border: 1px solid #f1e4c9; border-radius: 16px; padding: 20px; margin: 12px 0; }
+.tpl-base .inv-event-title, .tpl-base .inv-person-name { font-family: var(--display); color: var(--primary); font-weight: 400; font-size: 22px; }
+.tpl-base .inv-countdown-unit { min-width: 70px; padding: 8px; background: #fff; border-radius: 12px; }
+.tpl-base .inv-countdown-num { font-size: 28px; color: var(--primary); }
+.tpl-base .inv-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.tpl-base .inv-gallery-item { aspect-ratio: 1; }
+.tpl-base .inv-btn { display: inline-block; margin-top: 14px; padding: 10px 20px; border-radius: 999px; background: var(--primary); color: #fff; text-decoration: none; font-weight: 600; }
+.tpl-base .inv-family-list { list-style: none; padding: 0; }
+.tpl-base .inv-footer { text-align: center; padding: 32px 20px 90px; color: #7a6257; }

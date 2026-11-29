@@ -19,3 +19,4 @@
 
     @include('customer.invitations.partials.form-footer')
 </form>
+@include('customer.invitations.partials.photo-slots')

@@ -67,10 +67,15 @@ class InvitationRenderer
         $venue = $invitation->venue;
 
         // Enabled sections in order, each resolved to the view that renders it.
-        $sections = $invitation->sections
-            ->where('enabled', true)
-            ->sortBy('sort_order')
-            ->map(fn ($s) => ['type' => $s->section_type, 'heading' => $s->heading_mr, 'settings' => $s->settings ?? [], 'view' => $this->templates->sectionView($key, $s->section_type)])
+        // Invitations without section rows (legacy/imported data) get the default order.
+        $rows = $invitation->sections->isNotEmpty()
+            ? $invitation->sections->where('enabled', true)->sortBy('sort_order')
+                ->map(fn ($s) => ['type' => $s->section_type, 'heading' => $s->heading_mr, 'settings' => $s->settings ?? []])
+            : collect(SectionType::cases())->reject(fn ($t) => $t === SectionType::Rsvp)
+                ->map(fn ($t) => ['type' => $t, 'heading' => null, 'settings' => []]);
+
+        $sections = $rows
+            ->map(fn ($s) => $s + ['view' => $this->templates->sectionView($key, $s['type'])])
             ->filter(fn ($s) => $s['view'] !== null)
             ->values();
 

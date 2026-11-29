@@ -93,7 +93,7 @@ class TemplateRegistry
     {
         return [
             'fonts' => 'family=Tiro+Devanagari+Marathi&family=Mukta:wght@400;600',
-            'css' => null,
+            'css' => 'resources/css/templates/_base.css',
             'palettes' => [
                 'default' => [
                     'label' => 'Default', 'label_mr' => 'मूळ',

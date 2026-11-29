@@ -11,6 +11,7 @@ export default defineConfig({
                 'resources/js/app.js',
                 // Public invitation pages: one small CSS per template + a tiny runtime
                 'resources/js/invitation.js',
+                'resources/css/templates/_base.css',
                 'resources/css/templates/paramparik.css',
                 'resources/css/templates/adhunik.css',
                 'resources/css/templates/rajeshahi.css',
