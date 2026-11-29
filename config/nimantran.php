@@ -93,6 +93,32 @@ return [
 
     'locales' => ['mr', 'en'],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Business mode
+    |--------------------------------------------------------------------------
+    | Defaults = "managed service": customers only browse the website and order
+    | a template on WhatsApp; the admin builds the invitation in the admin panel
+    | and collects payment offline. Every switch can be turned back on later.
+    */
+    'features' => [
+        // Customer registration, customer login and the customer dashboard.
+        'self_service' => (bool) env('SELF_SERVICE', false),
+        // Razorpay checkout, upgrade pages, orders and payments.
+        'online_payments' => (bool) env('ONLINE_PAYMENTS', false),
+        // Plan limits/features/validity. When off every invitation gets every
+        // feature (music, video, cover video) and never expires automatically.
+        'plan_limits' => (bool) env('PLAN_LIMITS', false),
+        // "Expiring soon" reminder emails.
+        'expiry_reminders' => (bool) env('EXPIRY_REMINDERS', false),
+    ],
+
+    // Generous safety caps used when plan limits are off (protects the server).
+    'unlimited_caps' => [
+        'max_events' => 50,
+        'max_gallery_images' => 200,
+    ],
+
     // Load balancer / Cloudflare / reverse proxy IPs to trust for X-Forwarded-* headers
     // ("*" = trust all, only when the app is reachable exclusively through the proxy).
     'trusted_proxies' => env('TRUSTED_PROXIES'),

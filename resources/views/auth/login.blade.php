@@ -15,8 +15,10 @@
         <x-button class="w-full">{{ __('app.auth.login_button') }}</x-button>
     </form>
 
-    <p class="mt-6 text-center text-sm text-gray-600">
-        {{ __('app.auth.no_account') }}
-        <a href="{{ route('register') }}" class="font-semibold text-brand-700 hover:underline">{{ __('app.nav.register') }}</a>
-    </p>
+    @if (\App\Support\Features::selfService())
+        <p class="mt-6 text-center text-sm text-gray-600">
+            {{ __('app.auth.no_account') }}
+            <a href="{{ route('register') }}" class="font-semibold text-brand-700 hover:underline">{{ __('app.nav.register') }}</a>
+        </p>
+    @endif
 </x-layouts.auth>

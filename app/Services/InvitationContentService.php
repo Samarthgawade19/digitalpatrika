@@ -8,6 +8,7 @@ use App\Models\GalleryImage;
 use App\Models\Invitation;
 use App\Models\MediaFile;
 use App\Models\Venue;
+use App\Support\Features;
 use App\Support\OrderedList;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -37,6 +38,13 @@ class InvitationContentService
     {
         $fallback = config('nimantran.fallback_limits');
         $plan = $invitation->plan;
+
+        // Plan limits off (managed service): generous server-protection caps only.
+        if (! Features::planLimits()) {
+            $caps = config('nimantran.unlimited_caps');
+
+            return ['events' => $caps['max_events'], 'gallery' => $caps['max_gallery_images'], 'family' => $fallback['max_family_members']];
+        }
 
         return [
             'events' => $plan?->max_events ?? $fallback['max_events'],

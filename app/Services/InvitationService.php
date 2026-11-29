@@ -10,6 +10,7 @@ use App\Models\Invitation;
 use App\Models\Plan;
 use App\Models\Template;
 use App\Models\User;
+use App\Support\Features;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -33,7 +34,8 @@ class InvitationService
             $invitation = new Invitation($data);
             $invitation->user_id = $user->id;
             $invitation->template_id = $template->id;
-            $invitation->plan_id = Plan::where('code', 'free')->value('id');
+            // With plan limits off (managed service) invitations carry no plan: every feature is on.
+            $invitation->plan_id = Features::planLimits() ? Plan::where('code', 'free')->value('id') : null;
             $invitation->timezone = config('nimantran.invitations.default_timezone');
             $invitation->status = InvitationStatus::Draft;
             $invitation->slug = $this->slugs->suggest(
@@ -187,7 +189,7 @@ class InvitationService
 
         // Expiry is fixed on first publish from the plan's validity; re-publishing
         // after an unpublish never extends it (only a paid plan change does).
-        if ($invitation->expires_at === null && ($days = $invitation->plan?->validity_days)) {
+        if (Features::planLimits() && $invitation->expires_at === null && ($days = $invitation->plan?->validity_days)) {
             $invitation->expires_at = now()->addDays($days);
         }
 

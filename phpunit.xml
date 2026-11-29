@@ -32,5 +32,10 @@
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
+        <!-- Existing suite exercises full self-service mode; ManagedModeTest turns these off. -->
+        <env name="SELF_SERVICE" value="true"/>
+        <env name="ONLINE_PAYMENTS" value="true"/>
+        <env name="PLAN_LIMITS" value="true"/>
+        <env name="EXPIRY_REMINDERS" value="true"/>
     </php>
 </phpunit>

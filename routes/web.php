@@ -45,7 +45,8 @@ Route::controller(PageController::class)->group(function () {
 | is guarded by InvitationPolicy via `can:` middleware (owner or admin only).
 |--------------------------------------------------------------------------
 */
-Route::middleware('auth')->group(function () {
+// 'self-service': in managed-service mode only admins may use this area.
+Route::middleware(['auth', 'self-service'])->group(function () {
     Route::get('/dashboard', Customer\DashboardController::class)->name('dashboard');
     Route::get('/profile', [Customer\ProfileController::class, 'edit'])->name('profile.edit');
 
@@ -118,18 +119,20 @@ Route::middleware('auth')->group(function () {
             ->middleware('can:delete,invitation')->name('destroy');
 
         // Plan upgrade & checkout (prices always come from the plans table).
-        Route::middleware('can:update,invitation')->group(function () {
+        Route::middleware(['online-payments', 'can:update,invitation'])->group(function () {
             Route::get('/{invitation}/upgrade', [Customer\BillingController::class, 'plans'])->name('upgrade');
             Route::post('/{invitation}/quote', [Customer\BillingController::class, 'quote'])->middleware('throttle:30,1')->name('quote');
             Route::post('/{invitation}/checkout', [Customer\BillingController::class, 'checkout'])->middleware('throttle:10,1')->name('checkout');
         });
     });
 
-    // Orders (OrderPolicy: owner only, 404 for others).
-    Route::get('/orders', [Customer\BillingController::class, 'orders'])->name('orders.index');
-    Route::get('/orders/{order}', [Customer\BillingController::class, 'show'])->middleware('can:view,order')->name('orders.show');
-    Route::get('/orders/{order}/pay', [Customer\BillingController::class, 'pay'])->middleware(['can:pay,order', 'throttle:10,1'])->name('orders.pay');
-    Route::post('/orders/{order}/verify', [Customer\BillingController::class, 'verify'])->middleware(['can:pay,order', 'throttle:20,1'])->name('orders.verify');
+    // Orders (OrderPolicy: owner only, 404 for others). Only with online payments on.
+    Route::middleware('online-payments')->group(function () {
+        Route::get('/orders', [Customer\BillingController::class, 'orders'])->name('orders.index');
+        Route::get('/orders/{order}', [Customer\BillingController::class, 'show'])->middleware('can:view,order')->name('orders.show');
+        Route::get('/orders/{order}/pay', [Customer\BillingController::class, 'pay'])->middleware(['can:pay,order', 'throttle:10,1'])->name('orders.pay');
+        Route::post('/orders/{order}/verify', [Customer\BillingController::class, 'verify'])->middleware(['can:pay,order', 'throttle:20,1'])->name('orders.verify');
+    });
 });
 
 /*
@@ -139,7 +142,7 @@ Route::middleware('auth')->group(function () {
 */
 Route::post('/webhooks/{provider}', WebhookController::class)
     ->whereIn('provider', ['razorpay'])
-    ->middleware('throttle:120,1')
+    ->middleware(['online-payments', 'throttle:120,1'])
     ->name('webhooks.payment');
 
 /*
@@ -155,6 +158,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/users/{user}/toggle', [Admin\UserController::class, 'toggleActive'])->name('users.toggle');
 
     Route::get('/invitations', [Admin\InvitationController::class, 'index'])->name('invitations.index');
+    Route::get('/invitations/create', [Admin\InvitationController::class, 'create'])->name('invitations.create');
+    Route::post('/invitations', [Admin\InvitationController::class, 'store'])->name('invitations.store');
+    Route::put('/invitations/{invitation}/client', [Admin\InvitationController::class, 'updateClient'])->name('invitations.client');
     Route::get('/invitations/{invitation}', [Admin\InvitationController::class, 'show'])->name('invitations.show');
     Route::post('/invitations/{invitation}/suspend', [Admin\InvitationController::class, 'suspend'])->name('invitations.suspend');
     Route::post('/invitations/{invitation}/unsuspend', [Admin\InvitationController::class, 'unsuspend'])->name('invitations.unsuspend');

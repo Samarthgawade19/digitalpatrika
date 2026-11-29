@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Enums\InvitationStatus;
 use App\Models\Invitation;
 use App\Notifications\InvitationExpiringSoon;
+use App\Support\Features;
 use Illuminate\Console\Command;
 
 /**
@@ -19,6 +20,12 @@ class RemindExpiringInvitations extends Command
 
     public function handle(): int
     {
+        if (! Features::expiryReminders()) {
+            $this->info('Expiry reminders are turned off (EXPIRY_REMINDERS=false).');
+
+            return self::SUCCESS;
+        }
+
         $days = (int) ($this->option('days') ?: config('nimantran.expiry_reminder_days'));
         $sent = 0;
 

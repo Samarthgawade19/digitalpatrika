@@ -2,6 +2,8 @@
 
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\EnsureUserIsAdmin;
+use App\Http\Middleware\RequireOnlinePayments;
+use App\Http\Middleware\RequireSelfService;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
@@ -23,6 +25,8 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'admin' => EnsureUserIsAdmin::class,
+            'self-service' => RequireSelfService::class,
+            'online-payments' => RequireOnlinePayments::class,
         ]);
 
         // Provider webhooks cannot send a CSRF token; they are verified by HMAC signature instead.

@@ -3,6 +3,7 @@
 namespace App\Actions\Fortify;
 
 use App\Models\User;
+use App\Support\Features;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -23,6 +24,9 @@ class CreateNewUser implements CreatesNewUsers
      */
     public function create(array $input): User
     {
+        // Managed-service mode: customers do not register (POST /register is refused too).
+        abort_unless(Features::selfService(), 404);
+
         $input['email'] = Str::lower(trim((string) ($input['email'] ?? '')));
         $input['phone'] = isset($input['phone']) ? preg_replace('/[\s\-]/', '', (string) $input['phone']) : null;
 

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Invitation;
 use App\Models\MediaFile;
 use App\Models\MusicTrack;
+use App\Support\Features;
 use App\Support\VideoEmbed;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -24,6 +25,11 @@ class InvitationMediaService
     /** @return array{music: bool, video: bool, background_video: bool} */
     public function features(Invitation $invitation): array
     {
+        // Plan limits off (managed service): every invitation gets every feature.
+        if (! Features::planLimits()) {
+            return ['music' => true, 'video' => true, 'background_video' => true];
+        }
+
         $plan = $invitation->plan;
 
         return [

@@ -2,7 +2,11 @@
     {{-- Header --}}
     <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div class="min-w-0">
-            <a href="{{ route('invitations.index') }}" class="text-xs text-gray-500 hover:text-brand-700">← {{ __('builder.my_invitations') }}</a>
+            @if (auth()->user()->isAdmin())
+                <a href="{{ route('admin.invitations.show', $invitation) }}" class="text-xs text-gray-500 hover:text-brand-700">← {{ __('admin.nav.invitations') }} (admin)</a>
+            @else
+                <a href="{{ route('invitations.index') }}" class="text-xs text-gray-500 hover:text-brand-700">← {{ __('builder.my_invitations') }}</a>
+            @endif
             <h1 class="truncate font-display text-xl text-brand-800 sm:text-2xl">
                 {{ $invitation->brideDisplayName() }} <span class="text-brand-400">❤</span> {{ $invitation->groomDisplayName() }}
             </h1>
