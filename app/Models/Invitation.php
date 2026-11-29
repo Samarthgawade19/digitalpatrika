@@ -45,6 +45,8 @@ class Invitation extends Model
             'expires_at' => 'datetime',
             'suspended_at' => 'datetime',
             'music_autoplay' => 'boolean',
+            'is_indexable' => 'boolean',
+            'expiry_notified_at' => 'datetime',
             'theme_overrides' => 'array',
             'builder_step' => 'integer',
             'views_count' => 'integer',

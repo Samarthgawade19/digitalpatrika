@@ -159,7 +159,52 @@ class InvitationRenderer
             'title' => $title,
             'description' => $description,
             'canonical' => $invitation->publicUrl(),
+            'image' => $this->ogImage($invitation),
+            'indexable' => (bool) $invitation->is_indexable,
+            'jsonLd' => $invitation->is_indexable ? $this->jsonLd($invitation, $title, $description) : null,
         ];
+    }
+
+    /**
+     * Link-preview image for WhatsApp/Facebook (absolute URL, ≥ 600px wide).
+     * Real photos are preferred; the template preview is the fallback.
+     */
+    private function ogImage(Invitation $invitation): ?array
+    {
+        $gallery = $invitation->relationLoaded('galleryImages') ? $invitation->galleryImages->first()?->mediaFile : null;
+
+        foreach ([$invitation->heroBackground, $invitation->couplePhoto, $gallery] as $media) {
+            if ($media?->isImage()) {
+                return ['url' => $media->url(isset($media->conversions['md']) ? 'md' : null), 'width' => min(960, (int) $media->width) ?: null, 'height' => null, 'alt' => $invitation->coupleTitle()];
+            }
+        }
+
+        $preview = $invitation->template?->preview_image_path;
+
+        return $preview ? ['url' => asset($preview), 'width' => 390, 'height' => 693, 'alt' => $invitation->coupleTitle()] : null;
+    }
+
+    /** schema.org Event (only emitted when the couple opted in to search visibility). */
+    private function jsonLd(Invitation $invitation, string $title, string $description): string
+    {
+        $data = array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'Event',
+            'name' => $title,
+            'description' => $description,
+            'startDate' => $invitation->wedding_at?->copy()->setTimezone($invitation->timezone)->toIso8601String(),
+            'eventStatus' => 'https://schema.org/EventScheduled',
+            'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',
+            'url' => $invitation->publicUrl(),
+            'location' => $invitation->venue ? array_filter([
+                '@type' => 'Place',
+                'name' => $invitation->venue->name_mr ?: $invitation->venue->name,
+                'address' => $invitation->venue->address_mr ?: $invitation->venue->address,
+            ]) : null,
+        ]);
+
+        // JSON_HEX_TAG prevents "</script>" breakouts from user content.
+        return json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
     }
 
     /** Event icons come from a fixed set; anything else falls back to the default icon. */

@@ -5,10 +5,18 @@ use App\Http\Controllers\Customer;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\InvitationPageController;
+use App\Http\Controllers\Public\SeoController;
 use App\Http\Controllers\WebhookController;
+use App\Http\Middleware\EnsureUserIsActive;
+use App\Http\Middleware\SetLocale;
 use App\Services\InvitationContentService;
 use App\Services\SlugService;
+use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
+use Illuminate\Cookie\Middleware\EncryptCookies;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 /*
 |--------------------------------------------------------------------------
@@ -81,6 +89,10 @@ Route::middleware('auth')->group(function () {
             Route::get('/{invitation}/qr.svg', [Customer\ShareController::class, 'qrSvg'])->middleware('throttle:60,1')->name('qr.svg');
             Route::get('/{invitation}/qr-card', [Customer\ShareController::class, 'qrCard'])->name('qr.card');
             Route::put('/{invitation}/share-message', [Customer\ShareController::class, 'updateMessage'])->name('share.message');
+
+            // Analytics & search visibility.
+            Route::get('/{invitation}/stats', [Customer\StatsController::class, 'show'])->name('stats');
+            Route::put('/{invitation}/visibility', [Customer\StatsController::class, 'visibility'])->name('visibility');
         });
 
         Route::get('/{invitation}/preview', Customer\InvitationPreviewController::class)
@@ -168,6 +180,30 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 | (login, admin, …) can never be used as slugs, so app routes always win.
 |--------------------------------------------------------------------------
 */
+// Guest-facing routes skip session/cookie/CSRF/locale middleware: no session row per
+// guest, cacheable responses. (The pages contain no per-user content.)
+$sessionless = [
+    EncryptCookies::class,
+    AddQueuedCookiesToResponse::class,
+    StartSession::class,
+    ShareErrorsFromSession::class,
+    ValidateCsrfToken::class,
+    SetLocale::class,
+    EnsureUserIsActive::class,
+];
+
+Route::get('/robots.txt', [SeoController::class, 'robots'])->withoutMiddleware($sessionless)->name('robots');
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->withoutMiddleware($sessionless)->name('sitemap');
+
+Route::post('/{slug}/share', [InvitationPageController::class, 'share'])
+    ->where('slug', trim(SlugService::PATTERN, '/^$'))
+    ->withoutMiddleware($sessionless)
+    ->middleware('throttle:30,1')
+    ->name('invitations.public.share');
+
 Route::get('/{slug}', InvitationPageController::class)
     ->where('slug', trim(SlugService::PATTERN, '/^$'))
+    ->withoutMiddleware($sessionless)
+    // Generous: a whole wedding hall may share one public IP.
+    ->middleware('throttle:300,1')
     ->name('invitations.public.show');
