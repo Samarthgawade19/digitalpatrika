@@ -134,14 +134,17 @@ class InvitationCrudTest extends TestCase
         $this->actingAs($invitation->user)->get("/invitations/{$invitation->id}/builder/hacker")->assertNotFound();
     }
 
-    public function test_unavailable_steps_show_coming_soon_instead_of_fake_forms(): void
+    public function test_every_builder_step_is_implemented_and_none_shows_coming_soon(): void
     {
         $invitation = Invitation::factory()->create();
 
-        $this->actingAs($invitation->user)
-            ->get(route('invitations.builder', [$invitation, BuilderStep::Media]))
-            ->assertSee(__('builder.coming_soon'))
-            ->assertDontSee('autosaveForm', false);
+        foreach (BuilderStep::cases() as $step) {
+            $this->assertTrue($step->isAvailable(), "{$step->value} should be available");
+            $this->actingAs($invitation->user)
+                ->get(route('invitations.builder', [$invitation, $step]))
+                ->assertOk()
+                ->assertDontSee(__('builder.coming_soon_body'));
+        }
     }
 
     public function test_couple_step_saves_and_redirects_to_next_step(): void
