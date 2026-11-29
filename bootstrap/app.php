@@ -23,6 +23,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin' => EnsureUserIsAdmin::class,
         ]);
 
+        // Provider webhooks cannot send a CSRF token; they are verified by HMAC signature instead.
+        $middleware->validateCsrfTokens(except: ['webhooks/*']);
+
         // Logged-in users visiting /login or /register go to their dashboard.
         $middleware->redirectUsersTo(fn () => route('dashboard'));
     })

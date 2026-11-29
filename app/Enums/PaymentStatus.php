@@ -15,6 +15,16 @@ enum PaymentStatus: string
         return __('enums.payment_status.'.$this->value);
     }
 
+    public function color(): string
+    {
+        return match ($this) {
+            self::Captured => 'green',
+            self::Created, self::Authorized => 'amber',
+            self::Failed => 'red',
+            self::Refunded => 'blue',
+        };
+    }
+
     public function isSuccessful(): bool
     {
         return $this === self::Captured;

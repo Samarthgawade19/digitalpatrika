@@ -15,6 +15,16 @@ enum OrderStatus: string
         return __('enums.order_status.'.$this->value);
     }
 
+    public function color(): string
+    {
+        return match ($this) {
+            self::Paid => 'green',
+            self::Pending => 'amber',
+            self::Failed, self::Cancelled => 'red',
+            self::Refunded => 'blue',
+        };
+    }
+
     /** Allowed state machine transitions. */
     public function canTransitionTo(self $next): bool
     {
