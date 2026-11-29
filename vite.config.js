@@ -9,6 +9,8 @@ export default defineConfig({
                 // Dashboard / marketing bundle
                 'resources/css/app.css',
                 'resources/js/app.js',
+                'resources/js/checkout.js',
+                'resources/js/print.js',
                 // Public invitation pages: one small CSS per template + a tiny runtime
                 'resources/js/invitation.js',
                 'resources/css/templates/_base.css',

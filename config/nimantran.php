@@ -91,4 +91,18 @@ return [
     ],
 
     'locales' => ['mr', 'en'],
+
+    'security' => [
+        // Content-Security-Policy (see App\Http\Middleware\SecurityHeaders).
+        'csp' => (bool) env('SECURITY_CSP', true),
+        // Set true to roll out changes in report-only mode first.
+        'csp_report_only' => (bool) env('SECURITY_CSP_REPORT_ONLY', false),
+    ],
+
+    // Record page views on the queue (needs `php artisan queue:work`). When false they are
+    // written right after the response is sent (works on any hosting, no worker needed).
+    'analytics_queue' => (bool) env('ANALYTICS_QUEUE', false),
+
+    // Days before expiry when the customer gets a reminder email.
+    'expiry_reminder_days' => (int) env('EXPIRY_REMINDER_DAYS', 7),
 ];
