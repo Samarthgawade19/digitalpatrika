@@ -139,7 +139,7 @@ class InvitationCrudTest extends TestCase
         $invitation = Invitation::factory()->create();
 
         $this->actingAs($invitation->user)
-            ->get(route('invitations.builder', [$invitation, BuilderStep::Gallery]))
+            ->get(route('invitations.builder', [$invitation, BuilderStep::Media]))
             ->assertSee(__('builder.coming_soon'))
             ->assertDontSee('autosaveForm', false);
     }
