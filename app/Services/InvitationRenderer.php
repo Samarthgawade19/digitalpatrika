@@ -22,7 +22,11 @@ use Illuminate\Support\Str;
  */
 class InvitationRenderer
 {
-    public function __construct(private TemplateRegistry $templates) {}
+    public function __construct(
+        private TemplateRegistry $templates,
+        private InvitationMediaService $mediaFeatures,
+        private ShareService $share,
+    ) {}
 
     /**
      * Invitation pages are always rendered in Marathi (the content language),
@@ -63,6 +67,11 @@ class InvitationRenderer
     public function viewData(Invitation $invitation, bool $preview = false): array
     {
         $key = $invitation->template->key;
+        $features = $this->mediaFeatures->features($invitation);
+        $heroMedia = $invitation->heroBackground;
+        if ($heroMedia?->isVideo() && ! $features['background_video']) {
+            $heroMedia = null;
+        }
         $weddingAt = $invitation->wedding_at?->copy()->setTimezone($invitation->timezone);
         $venue = $invitation->venue;
 
@@ -123,10 +132,12 @@ class InvitationRenderer
             'mapEmbed' => $venue ? SafeUrl::mapEmbed($venue->latitude, $venue->longitude, $venue->address) : null,
 
             'gallery' => $invitation->galleryImages->filter(fn ($g) => $g->mediaFile)->values(),
-            'videoEmbed' => VideoEmbed::embedUrl($invitation->video_provider, $invitation->video_id),
-            'musicUrl' => $invitation->musicTrack?->mediaFile?->url(),
+            // Plan features are enforced at render time too (e.g. after a downgrade).
+            'videoEmbed' => $features['video'] ? VideoEmbed::embedUrl($invitation->video_provider, $invitation->video_id) : null,
+            'musicUrl' => $features['music'] ? $invitation->musicTrack?->mediaFile?->url() : null,
 
-            'heroMedia' => $invitation->heroBackground,
+            'heroMedia' => $heroMedia,
+            'whatsappUrl' => $this->share->whatsappUrl($invitation),
             'couplePhoto' => $invitation->couplePhoto?->url('md'),
             'bridePhoto' => $invitation->bridePhoto?->url('sm'),
             'groomPhoto' => $invitation->groomPhoto?->url('sm'),

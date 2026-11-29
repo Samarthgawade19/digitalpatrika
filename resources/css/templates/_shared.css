@@ -84,3 +84,12 @@ h1, h2, h3, p { margin: 0; }
 
 /* Visually hidden helper */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+
+/* Guest "send on WhatsApp" button (footer of every template) */
+.inv-guest-share { margin: 18px 0 6px; }
+.inv-wa-btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+    background: #25d366; color: #fff !important; text-decoration: none; font-weight: 600; font-size: 15px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .15);
+}
+.inv-wa-btn svg { width: 20px; height: 20px; }
