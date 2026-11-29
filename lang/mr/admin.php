@@ -22,6 +22,9 @@ return [
         'activated' => 'खाते सक्रिय केले.', 'deactivated' => 'खाते निष्क्रिय केले.',
     ],
     'invitations' => [
+        'create' => 'नवीन निमंत्रण', 'client' => 'ग्राहकाची माहिती', 'client_name' => 'ग्राहकाचे नाव',
+        'client_phone' => 'ग्राहकाचा मोबाईल (WhatsApp)', 'client_notes' => 'नोंद (उदा. ठरलेली रक्कम, विशेष मागणी)',
+        'send_client' => 'ग्राहकाला WhatsApp वर लिंक पाठवा', 'no_client' => 'ग्राहकाची माहिती नाही',
         'title' => 'निमंत्रणे', 'couple' => 'वधू-वर', 'owner' => 'ग्राहक', 'expires' => 'वैधता', 'views' => 'भेटी',
         'suspend' => 'निलंबित करा', 'unsuspend' => 'निलंबन हटवा', 'reason' => 'कारण', 'suspended' => 'निमंत्रण निलंबित केले.',
         'unsuspended' => 'निलंबन हटवले.', 'change_plan' => 'प्लॅन / वैधता बदला', 'plan_updated' => 'प्लॅन बदलला.',
@@ -66,6 +69,9 @@ return [
         'title' => 'सेटिंग्ज', 'support' => 'संपर्क माहिती', 'support_phone' => 'संपर्क फोन', 'support_email' => 'संपर्क ईमेल',
         'support_whatsapp' => 'WhatsApp क्रमांक', 'announcement' => 'वेबसाइटवरील सूचना (ऐच्छिक)', 'payments' => 'पेमेंट',
         'gateway' => 'पेमेंट गेटवे', 'gateway_ok' => 'सुरू (की कॉन्फिगर केल्या आहेत)', 'gateway_missing' => 'बंद — .env मध्ये RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET टाका',
+        'mode' => 'व्यवसाय पद्धत', 'mode_managed' => 'सेवा पद्धत — ग्राहक WhatsApp वर ऑर्डर करतात, निमंत्रण admin बनवतो',
+        'mode_self_service' => 'स्व-सेवा पद्धत — ग्राहक स्वतः खाते उघडून निमंत्रण बनवतात',
+        'mode_hint' => 'बदलण्यासाठी .env मधील हे पर्याय true/false करा आणि php artisan config:cache चालवा.',
         'webhook_url' => 'Webhook URL', 'secrets_note' => 'पेमेंट की .env मध्येच ठेवल्या जातात, डेटाबेसमध्ये नाही.',
     ],
     'reports' => [

@@ -12,6 +12,17 @@
         </form>
 
         <section class="space-y-3 rounded-xl border border-gray-200 bg-white p-5 text-sm shadow-sm">
+            <h2 class="font-semibold">{{ __('admin.settings.mode') }}</h2>
+            <p class="font-medium">{{ \App\Support\Features::selfService() ? __('admin.settings.mode_self_service') : __('admin.settings.mode_managed') }}</p>
+            <ul class="space-y-1">
+                @foreach (['SELF_SERVICE' => \App\Support\Features::selfService(), 'ONLINE_PAYMENTS' => \App\Support\Features::onlinePayments(), 'PLAN_LIMITS' => \App\Support\Features::planLimits(), 'EXPIRY_REMINDERS' => \App\Support\Features::expiryReminders()] as $flag => $on)
+                    <li class="flex items-center justify-between gap-2"><code class="text-xs">{{ $flag }}</code><x-badge :color="$on ? 'green' : 'gray'">{{ $on ? __('admin.common.yes') : __('admin.common.no') }}</x-badge></li>
+                @endforeach
+            </ul>
+            <p class="text-xs text-gray-500">{{ __('admin.settings.mode_hint') }}</p>
+        </section>
+
+        <section class="space-y-3 rounded-xl border border-gray-200 bg-white p-5 text-sm shadow-sm">
             <h2 class="font-semibold">{{ __('admin.settings.payments') }}</h2>
             <p><span class="text-gray-500">{{ __('admin.settings.gateway') }}:</span> <span class="font-medium capitalize">{{ $gatewayName }}</span>
                 <x-badge :color="$gatewayConfigured ? 'green' : 'red'">{{ $gatewayConfigured ? __('admin.settings.gateway_ok') : __('admin.settings.gateway_missing') }}</x-badge></p>

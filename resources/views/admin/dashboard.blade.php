@@ -5,9 +5,11 @@
         <x-stat-card :label="__('app.admin.published_invitations')" :value="number_format($stats['published_invitations'])" tone="green" />
         <x-stat-card :label="__('app.admin.draft_invitations')" :value="number_format($stats['draft_invitations'])" tone="gray" />
         <x-stat-card :label="__('app.admin.active_plans')" :value="number_format($stats['active_paid_invitations'])" tone="gold" />
-        <x-stat-card :label="__('app.admin.orders')" :value="number_format($stats['total_orders'])" tone="gray" />
-        <x-stat-card :label="__('app.admin.paid_orders')" :value="number_format($stats['paid_orders'])" tone="green" />
-        <x-stat-card :label="__('app.admin.revenue')" :value="\App\Support\Money::format($stats['revenue'])" tone="gold" />
+        @if (\App\Support\Features::onlinePayments())
+            <x-stat-card :label="__('app.admin.orders')" :value="number_format($stats['total_orders'])" tone="gray" />
+            <x-stat-card :label="__('app.admin.paid_orders')" :value="number_format($stats['paid_orders'])" tone="green" />
+            <x-stat-card :label="__('app.admin.revenue')" :value="\App\Support\Money::format($stats['revenue'])" tone="gold" />
+        @endif
     </div>
 
     <div class="mt-6 grid gap-6 lg:grid-cols-2">

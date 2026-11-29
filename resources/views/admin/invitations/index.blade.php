@@ -1,4 +1,5 @@
 <x-layouts.admin :title="__('admin.invitations.title')">
+    <div class="mb-4 flex justify-end"><x-button :href="route('admin.invitations.create')">+ {{ __('admin.invitations.create') }}</x-button></div>
     @include('admin.partials.search', [
         'route' => route('admin.invitations.index'),
         'statuses' => collect(\App\Enums\InvitationStatus::cases())->mapWithKeys(fn ($s) => [$s->value => $s->label()])->all() + ['expired' => __('builder.publish.expires').' ✕'],
@@ -17,7 +18,13 @@
         @foreach ($invitations as $inv)
             <tr class="hover:bg-gray-50">
                 <td class="px-4 py-3"><a href="{{ route('admin.invitations.show', $inv) }}" class="font-medium text-brand-700 hover:underline">{{ $inv->brideDisplayName() }} ❤ {{ $inv->groomDisplayName() }}</a><br><span class="text-xs text-gray-500" dir="ltr">/{{ $inv->slug }}</span></td>
-                <td class="px-4 py-3">{{ $inv->user?->name }}<br><span class="text-xs text-gray-500">{{ $inv->user?->email }}</span></td>
+                <td class="px-4 py-3">
+                    @if ($inv->client_name || $inv->client_phone)
+                        {{ $inv->client_name ?: '—' }}<br><span class="text-xs text-gray-500">{{ $inv->client_phone }}</span>
+                    @else
+                        {{ $inv->user?->name }}<br><span class="text-xs text-gray-500">{{ $inv->user?->email }}</span>
+                    @endif
+                </td>
                 <td class="px-4 py-3">{{ $inv->template?->displayName() }}</td>
                 <td class="px-4 py-3">{{ $inv->plan?->displayName() ?? '—' }}</td>
                 <td class="px-4 py-3"><x-status-badge :status="$inv->status" />@if ($inv->isExpired()) <x-badge color="red">⌛</x-badge>@endif</td>

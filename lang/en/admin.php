@@ -22,6 +22,9 @@ return [
         'activated' => 'Account activated.', 'deactivated' => 'Account deactivated.',
     ],
     'invitations' => [
+        'create' => 'New invitation', 'client' => 'Client details', 'client_name' => 'Client name',
+        'client_phone' => 'Client mobile (WhatsApp)', 'client_notes' => 'Notes (e.g. agreed price, special requests)',
+        'send_client' => 'Send link to client on WhatsApp', 'no_client' => 'No client details',
         'title' => 'Invitations', 'couple' => 'Couple', 'owner' => 'Customer', 'expires' => 'Valid until', 'views' => 'Views',
         'suspend' => 'Suspend', 'unsuspend' => 'Unsuspend', 'reason' => 'Reason', 'suspended' => 'Invitation suspended.',
         'unsuspended' => 'Suspension removed.', 'change_plan' => 'Change plan / validity', 'plan_updated' => 'Plan updated.',
@@ -66,6 +69,9 @@ return [
         'title' => 'Settings', 'support' => 'Contact details', 'support_phone' => 'Support phone', 'support_email' => 'Support email',
         'support_whatsapp' => 'WhatsApp number', 'announcement' => 'Website announcement (optional)', 'payments' => 'Payments',
         'gateway' => 'Payment gateway', 'gateway_ok' => 'Enabled (keys configured)', 'gateway_missing' => 'Disabled — set RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET in .env',
+        'mode' => 'Business mode', 'mode_managed' => 'Managed service — customers order on WhatsApp, admin builds the invitation',
+        'mode_self_service' => 'Self-service — customers sign up and build their own invitation',
+        'mode_hint' => 'To change, set these to true/false in .env and run php artisan config:cache.',
         'webhook_url' => 'Webhook URL', 'secrets_note' => 'Payment keys live only in .env, never in the database.',
     ],
     'reports' => [
