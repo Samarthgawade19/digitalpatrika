@@ -18,6 +18,7 @@ use App\Payments\PaymentGateway;
 use App\Payments\Razorpay\RazorpayGateway;
 use App\Templates\TemplateRegistry;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
@@ -60,6 +61,11 @@ class AppServiceProvider extends ServiceProvider
             Setting::class, MusicTrack::class,
         ] as $model) {
             $model::observe(InvitationCacheObserver::class);
+        }
+
+        // Behind a load balancer / Cloudflare: trust configured proxies (real client IP + HTTPS detection).
+        if ($proxies = config('nimantran.trusted_proxies')) {
+            TrustProxies::at($proxies === '*' ? '*' : array_map('trim', explode(',', $proxies)));
         }
 
         // Image uploads are CPU-heavy (decode + 3 WebP variants): cap per user.
