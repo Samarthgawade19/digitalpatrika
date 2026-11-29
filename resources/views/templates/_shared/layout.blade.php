@@ -41,9 +41,11 @@
         <meta name="theme-color" content="{{ $cssVars['--primary'] }}">
     @endif
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ $manifest['fonts'] }}&display=swap">
+    @unless (\App\Support\Fonts::isLocal($manifest['fonts']))
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    @endunless
+    <link rel="stylesheet" href="{{ \App\Support\Fonts::url($manifest['fonts']) }}">
 
     @if ($heroMedia?->isImage())
         <link rel="preload" as="image" href="{{ $heroMedia->url('lg') }}">

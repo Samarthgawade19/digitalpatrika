@@ -6,9 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>{{ __('share.qr_title') }} — {{ $invitation->brideDisplayName() }} ❤ {{ $invitation->groomDisplayName() }}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Laila:wght@600;700&family=Mukta:wght@400;600&display=swap">
+    <link rel="stylesheet" href="{{ \App\Support\Fonts::url(\App\Support\Fonts::APP_QUERIES[2]) }}">
     <style>
         @page { size: A5 portrait; margin: 12mm; }
         * { box-sizing: border-box; }
