@@ -1,5 +1,5 @@
 {{-- "Send this invitation on WhatsApp" button for guests (included in every template footer). --}}
-@unless ($preview)
+@unless ($preview || ($demo ?? false))
     <p class="inv-guest-share">
         <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" class="inv-wa-btn"
             data-share-channel="whatsapp" data-share-endpoint="{{ route('invitations.public.share', $invitation->slug) }}">

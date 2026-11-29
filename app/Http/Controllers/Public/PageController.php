@@ -7,6 +7,7 @@ use App\Models\Plan;
 use App\Models\Setting;
 use App\Models\Template;
 use App\Services\InvitationRenderer;
+use App\Support\Features;
 use App\Support\SampleInvitation;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Cache;
@@ -31,10 +32,13 @@ class PageController extends Controller
         abort_unless($template->is_active, 404);
         $template->loadMissing('sections');
 
+        // Managed-service mode: the demo carries an "order this template on WhatsApp" bar.
+        $orderUrl = Features::selfService() ? null : Features::orderUrl($template->displayName());
+
         $html = Cache::remember(
-            'template-demo:'.$template->id.':'.$template->updated_at?->timestamp.':'.app()->getLocale(),
+            'template-demo:'.$template->id.':'.$template->updated_at?->timestamp.':'.app()->getLocale().':'.md5((string) $orderUrl),
             3600,
-            fn () => $renderer->render(SampleInvitation::make($template)),
+            fn () => $renderer->render(SampleInvitation::make($template), orderUrl: $orderUrl),
         );
 
         return response($html)->header('X-Robots-Tag', 'noindex, nofollow');

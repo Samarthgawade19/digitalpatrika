@@ -7,11 +7,14 @@
             </h1>
             <p class="mx-auto mt-5 max-w-2xl text-base text-gray-600 sm:text-lg">{{ __('app.home.hero_body') }}</p>
             <div class="mt-8">
-                @auth
+                @if (! \App\Support\Features::selfService())
+                    <x-button :href="\App\Support\Features::orderUrl()" target="_blank" rel="noopener" class="px-6 py-3 text-base">{{ __('order.hero_cta') }}</x-button>
+                    <x-button variant="secondary" :href="route('pages.templates')" class="px-6 py-3 text-base">{{ __('site.templates.title') }}</x-button>
+                @elseif (auth()->check())
                     <x-button :href="route('dashboard')" class="px-6 py-3 text-base">{{ __('app.home.cta_dashboard') }}</x-button>
                 @else
                     <x-button :href="route('register')" class="px-6 py-3 text-base">{{ __('app.home.cta') }}</x-button>
-                @endauth
+                @endif
             </div>
         </div>
     </section>
@@ -27,6 +30,20 @@
             @endforeach
         </div>
     </section>
+
+    @unless (\App\Support\Features::selfService())
+        <section class="mx-auto mt-16 max-w-6xl px-4">
+            <h2 class="text-center font-display text-2xl text-brand-800 sm:text-3xl">{{ __('order.how_title') }}</h2>
+            <div class="mt-8 grid gap-4 sm:grid-cols-3">
+                @foreach (__('order.how') as $step)
+                    <div class="rounded-2xl border border-gold-100 bg-white p-6 shadow-sm">
+                        <h3 class="text-lg font-semibold text-brand-800">{{ $step['h'] }}</h3>
+                        <p class="mt-2 text-sm text-gray-600">{{ $step['p'] }}</p>
+                    </div>
+                @endforeach
+            </div>
+        </section>
+    @endunless
 
     @if ($templates->isNotEmpty())
         <section class="mx-auto mt-16 max-w-6xl px-4">
@@ -60,6 +77,9 @@
                         @if ($plan->description_mr || $plan->description)
                             <p class="mt-3 text-sm text-gray-600">{{ app()->getLocale() === 'mr' ? ($plan->description_mr ?? $plan->description) : ($plan->description ?? $plan->description_mr) }}</p>
                         @endif
+                        @unless (\App\Support\Features::selfService())
+                            <x-button :href="\App\Support\Features::orderUrl(plan: $plan->displayName())" target="_blank" rel="noopener" class="mt-4 w-full">{{ __('order.cta') }}</x-button>
+                        @endunless
                     </div>
                 @endforeach
             </div>

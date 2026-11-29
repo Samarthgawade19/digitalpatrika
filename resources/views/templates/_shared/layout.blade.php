@@ -76,6 +76,13 @@
         </button>
     @endif
 
+    @if ($orderUrl ?? null)
+        <div class="inv-order-bar" role="complementary">
+            <span>{{ __('order.demo_bar') }}</span>
+            <a href="{{ $orderUrl }}" target="_blank" rel="noopener">{{ __('order.cta') }}</a>
+        </div>
+    @endif
+
     @if ($gallery->isNotEmpty())
         <dialog class="inv-lightbox" id="inv-lightbox" aria-label="{{ __('invitation.headings.gallery') }}">
             <img src="" alt="" id="inv-lightbox-img">

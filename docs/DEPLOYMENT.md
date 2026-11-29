@@ -157,7 +157,20 @@ stdout_logfile=/var/www/nimantran/storage/logs/worker.log
 Optional: `ANALYTICS_QUEUE=true` moves page-view writes to the queue (otherwise they run
 after the response is sent, which needs no worker).
 
-## 7. Razorpay
+## Business mode
+
+| `.env` flag | `false` (managed service, default) | `true` (self-service SaaS) |
+|---|---|---|
+| `SELF_SERVICE` | No sign-up or customer login (`/register` returns 404). Public pages show WhatsApp order buttons. | Customers sign up and build invitations themselves |
+| `ONLINE_PAYMENTS` | Upgrade, checkout, orders and webhook routes return 404. Orders, payments and coupons are hidden in admin. | Razorpay checkout and webhooks |
+| `PLAN_LIMITS` | Every invitation gets every feature (caps: 50 events, 200 photos). Plan prices are shown on the site only as package prices. | Plan limits apply, and expiry is set on publish |
+| `EXPIRY_REMINDERS` | The reminder command does nothing | Daily reminder email before expiry |
+
+The WhatsApp order number is the **WhatsApp number in Admin → Settings**. If it is empty, the
+order buttons link to `/contact` instead. Run `php artisan config:cache` after changing the flags.
+Admin → Settings shows the current mode.
+
+## 7. Razorpay (self-service mode only)
 
 1. Complete KYC; Razorpay requires the website to show Contact, Privacy, Terms and Refund pages
    (`/contact`, `/privacy`, `/terms`, `/refund-policy`). **Review the texts in `lang/mr/site.php` and `lang/en/site.php`.**
@@ -194,6 +207,7 @@ php artisan up
 - [ ] Admin password changed after first login
 - [ ] Real SMTP works (test "forgot password")
 - [ ] Cron and (if used) queue worker running
-- [ ] Razorpay webhook configured and a live test payment succeeded
+- [ ] Business mode flags set; in managed mode, WhatsApp number filled in Admin → Settings and an order button tested on a phone
+- [ ] (Self-service mode only) Razorpay webhook configured and a live test payment succeeded
 - [ ] Legal pages reviewed; contact details filled in Admin → Settings
 - [ ] Backups scheduled

@@ -27,12 +27,14 @@
                     <a href="{{ route($route) }}" @class(['hover:text-brand-700', 'font-semibold text-brand-700' => request()->routeIs($route)])>{{ __('site.nav.'.$label) }}</a>
                 @endforeach
                 <x-locale-switcher />
-                @auth
+                @if (auth()->check() && (auth()->user()->isAdmin() || \App\Support\Features::selfService()))
                     <x-button :href="auth()->user()->isAdmin() ? route('admin.dashboard') : route('dashboard')">{{ __('app.nav.dashboard') }}</x-button>
-                @else
+                @elseif (\App\Support\Features::selfService())
                     <a href="{{ route('login') }}" class="font-medium hover:text-brand-700">{{ __('app.nav.login') }}</a>
                     <x-button :href="route('register')">{{ __('app.nav.register') }}</x-button>
-                @endauth
+                @else
+                    <x-button :href="\App\Support\Features::orderUrl()" target="_blank" rel="noopener">{{ __('order.cta') }}</x-button>
+                @endif
             </nav>
 
             <button type="button" class="rounded-md p-2 lg:hidden" @click="open = !open" :aria-expanded="open" aria-controls="public-mobile-nav">
@@ -44,12 +46,14 @@
             @foreach ($navLinks as $route => $label)
                 <a href="{{ route($route) }}" class="block">{{ __('site.nav.'.$label) }}</a>
             @endforeach
-            @auth
+            @if (auth()->check() && (auth()->user()->isAdmin() || \App\Support\Features::selfService()))
                 <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('dashboard') }}" class="block font-semibold text-brand-700">{{ __('app.nav.dashboard') }}</a>
-            @else
+            @elseif (\App\Support\Features::selfService())
                 <a href="{{ route('login') }}" class="block">{{ __('app.nav.login') }}</a>
                 <a href="{{ route('register') }}" class="block font-semibold text-brand-700">{{ __('app.nav.register') }}</a>
-            @endauth
+            @else
+                <a href="{{ \App\Support\Features::orderUrl() }}" target="_blank" rel="noopener" class="block font-semibold text-brand-700">{{ __('order.cta') }}</a>
+            @endif
             <x-locale-switcher />
         </nav>
     </header>

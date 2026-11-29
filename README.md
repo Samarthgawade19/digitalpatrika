@@ -5,6 +5,18 @@ invitation in a 10-step builder and share one link, e.g. `https://example.com/na
 on WhatsApp. The public page is a fast, mobile-first page rendered from one of several
 Marathi templates.
 
+## Business mode
+
+The app runs in one of two modes, chosen in `.env` (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#business-mode)):
+
+- **Managed service (default)**: the website only shows templates, demos and package prices.
+  Customers tap **"WhatsApp वर ऑर्डर करा"** and send the chosen template on WhatsApp. The admin
+  creates the invitation (Admin → Invitations → New invitation), saves the client's name and
+  mobile number, builds it in the builder, and sends the link back with one click. In this
+  mode there is no customer login, no online payment, no plan limits and no automatic expiry.
+- **Self-service SaaS**: customers sign up, build, pay online (Razorpay) and publish themselves.
+  Turn it on with `SELF_SERVICE`, `ONLINE_PAYMENTS`, `PLAN_LIMITS` and `EXPIRY_REMINDERS` set to `true`.
+
 ## Features
 
 - **Customer builder** (autosave): template → couple & photos → wedding details →

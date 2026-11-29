@@ -18,6 +18,20 @@ h1, h2, h3, p { margin: 0; }
 }
 .inv-preview-banner a { color: #fde68a; }
 
+/* Template demo: "order on WhatsApp" bar (managed-service mode) */
+.inv-order-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(17, 24, 39, .94); color: #fff; font: 15px/1.5 'Mukta', sans-serif;
+}
+.inv-order-bar a {
+    padding: 8px 18px; border-radius: 999px; background: #25d366; color: #fff;
+    font-weight: 700; text-decoration: none;
+}
+body:has(.inv-order-bar) { padding-bottom: 72px; }
+body:has(.inv-order-bar) .inv-music-btn { bottom: calc(84px + env(safe-area-inset-bottom)); }
+
 /* Hero media layer */
 .inv-hero { position: relative; overflow: hidden; }
 .inv-hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }

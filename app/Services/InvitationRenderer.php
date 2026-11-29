@@ -34,7 +34,7 @@ class InvitationRenderer
      */
     public const CONTENT_LOCALE = 'mr';
 
-    public function render(Invitation $invitation, bool $preview = false): string
+    public function render(Invitation $invitation, bool $preview = false, ?string $orderUrl = null): string
     {
         $this->loadRelations($invitation);
 
@@ -42,7 +42,7 @@ class InvitationRenderer
         app()->setLocale(self::CONTENT_LOCALE);
 
         try {
-            return view($this->templates->pageView($invitation->template), $this->viewData($invitation, $preview))->render();
+            return view($this->templates->pageView($invitation->template), $this->viewData($invitation, $preview, $orderUrl))->render();
         } finally {
             app()->setLocale($previous);
         }
@@ -64,7 +64,10 @@ class InvitationRenderer
         ]);
     }
 
-    public function viewData(Invitation $invitation, bool $preview = false): array
+    /**
+     * @param  string|null  $orderUrl  set only for public template demos: shows the "order this template" bar
+     */
+    public function viewData(Invitation $invitation, bool $preview = false, ?string $orderUrl = null): array
     {
         $key = $invitation->template->key;
         $features = $this->mediaFeatures->features($invitation);
@@ -96,6 +99,8 @@ class InvitationRenderer
             'sections' => $sections,
             'hasSection' => fn (SectionType $type) => $sections->contains(fn ($s) => $s['type'] === $type),
             'preview' => $preview,
+            'demo' => $orderUrl !== null || ! $invitation->exists, // sample data on a template demo
+            'orderUrl' => $orderUrl,
 
             'bride' => $invitation->brideDisplayName(),
             'groom' => $invitation->groomDisplayName(),

@@ -19,7 +19,11 @@
                         <p class="mt-2 text-sm text-gray-600">{{ app()->getLocale() === 'mr' ? ($template->description_mr ?? $template->description) : ($template->description ?? $template->description_mr) }}</p>
                         <div class="mt-4 flex flex-wrap gap-2">
                             <x-button variant="secondary" :href="route('pages.template-demo', $template)" target="_blank" rel="noopener">{{ __('site.templates.demo') }} ↗</x-button>
-                            <x-button :href="auth()->check() ? route('invitations.create') : route('register')">{{ __('site.templates.use') }}</x-button>
+                            @if (\App\Support\Features::selfService())
+                                <x-button :href="auth()->check() ? route('invitations.create') : route('register')">{{ __('site.templates.use') }}</x-button>
+                            @else
+                                <x-button :href="\App\Support\Features::orderUrl($template->displayName())" target="_blank" rel="noopener">{{ __('order.cta_template') }}</x-button>
+                            @endif
                         </div>
                     </div>
                 </article>
