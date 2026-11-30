@@ -3,6 +3,8 @@ import laravel from 'laravel-vite-plugin';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+    // IPv4 on purpose: a CSP source like http://[::1]:5173 is invalid, so the dev server must not bind to ::1.
+    server: { host: '127.0.0.1' },
     plugins: [
         laravel({
             input: [
@@ -17,6 +19,16 @@ export default defineConfig({
                 'resources/css/templates/paramparik.css',
                 'resources/css/templates/adhunik.css',
                 'resources/css/templates/rajeshahi.css',
+                'resources/css/templates/mangal.css',
+                'resources/css/templates/kamal.css',
+                'resources/css/templates/paithani.css',
+                'resources/css/templates/chandani.css',
+                'resources/css/templates/phulora.css',
+                'resources/css/templates/suvarna.css',
+                'resources/css/templates/kokan.css',
+                'resources/css/templates/rangoli.css',
+                'resources/css/templates/samai.css',
+                'resources/css/templates/shubhra.css',
             ],
             refresh: true,
         }),

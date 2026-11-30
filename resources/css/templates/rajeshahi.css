@@ -97,7 +97,8 @@
 .tpl-rajeshahi .inv-closing { font-family: var(--display); font-size: 26px; color: var(--accent-light); }
 
 /* Wedding date (shared view) */
-.tpl-rajeshahi .inv-date-big { font-family: var(--display); font-size: clamp(30px, 8vw, 44px); color: var(--accent-light); }
+/* Gotu, not Rozha One: Rozha draws Devanagari digits (२९) like Latin 29. */
+.tpl-rajeshahi .inv-date-big { font-family: var(--heading); font-size: clamp(30px, 8vw, 44px); color: var(--accent-light); }
 .tpl-rajeshahi .inv-date-time { font-family: var(--heading); color: var(--accent); }
 .tpl-rajeshahi .inv-date-venue { opacity: .85; }
 

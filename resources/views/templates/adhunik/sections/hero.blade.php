@@ -8,9 +8,9 @@
             <img class="inv-hero-media" src="{{ $couplePhoto }}" alt="" fetchpriority="high">
         @else
             <div class="ad-monogram" aria-hidden="true">
-                <span>{{ mb_substr((string) $bride, 0, 1) }}</span>
+                <span>{{ \App\Support\Initial::of($bride) }}</span>
                 <span class="ad-monogram-amp">&</span>
-                <span>{{ mb_substr((string) $groom, 0, 1) }}</span>
+                <span>{{ \App\Support\Initial::of($groom) }}</span>
             </div>
         @endif
     </div>

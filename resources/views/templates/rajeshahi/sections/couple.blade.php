@@ -7,7 +7,7 @@
                     @if ($photo)
                         <img src="{{ $photo }}" alt="{{ $name }}" loading="lazy">
                     @else
-                        <span aria-hidden="true">{{ mb_substr((string) $name, 0, 1) }}</span>
+                        <span aria-hidden="true">{{ \App\Support\Initial::of($name) }}</span>
                     @endif
                 </div>
                 <p class="rj-role">{{ __('invitation.'.$side) }}</p>

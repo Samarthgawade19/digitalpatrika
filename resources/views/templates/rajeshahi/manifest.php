@@ -24,4 +24,7 @@ return [
             'colors' => ['primary' => '#0f3d33', 'accent' => '#d8b25c', 'accent-light' => '#f4df9f', 'bg' => '#08241e', 'panel' => '#0f332b', 'text' => '#ede7d4'],
         ],
     ],
+
+    // Public template demo: background music from public/demo/music.
+    'demo' => ['music' => 'sitar-bhoopali'],
 ];

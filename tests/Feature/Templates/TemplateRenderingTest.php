@@ -78,7 +78,7 @@ class TemplateRenderingTest extends TestCase
     public function test_every_template_manifest_uses_only_conjunct_safe_fonts(): void
     {
         // These fonts were verified to break Marathi conjuncts (द्र, क्ष, ज्ञ, र्य, द्ध).
-        $broken = ['Yatra+One', 'Amita', 'Kurale', 'Martel', 'Eczar'];
+        $broken = ['Yatra+One', 'Amita', 'Kurale', 'Martel', 'Eczar', 'Sahitya']; // Sahitya: reph renders as a floating bar under lang=mr
         $registry = app(TemplateRegistry::class);
 
         foreach (Template::pluck('key') as $key) {

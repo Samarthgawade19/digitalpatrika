@@ -4,10 +4,11 @@
  * आधुनिक (Modern elegant)
  * Ivory canvas, arch-framed photo / monogram, stacked script names,
  * airy cards, vertical event timeline, masonry gallery.
- * Fonts (conjunct-safe): Kalam (names), Sahitya (headings), Mukta (body).
+ * Fonts (conjunct-safe): Kalam (names), Laila (headings), Mukta (body).
+ * (Sahitya was dropped: under lang="mr" its reph in मुहूर्त / कार्यक्रम renders as a floating bar.)
  */
 return [
-    'fonts' => 'family=Kalam:wght@400;700&family=Sahitya:wght@400;700&family=Mukta:wght@300;400;600',
+    'fonts' => 'family=Kalam:wght@400;700&family=Laila:wght@500;600&family=Mukta:wght@300;400;600',
     'css' => 'resources/css/templates/adhunik.css',
 
     'palettes' => [
@@ -24,4 +25,7 @@ return [
             'colors' => ['primary' => '#3f5873', 'accent' => '#c4a36a', 'soft' => '#e2e8f0', 'bg' => '#f8f9fb', 'text' => '#2f3a47', 'line' => '#d3dbe6'],
         ],
     ],
+
+    // Public template demo: background music from public/demo/music.
+    'demo' => ['music' => 'basuri-yaman'],
 ];

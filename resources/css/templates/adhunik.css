@@ -6,7 +6,7 @@
 
 .tpl-adhunik {
     --script: 'Kalam', cursive;
-    --heading: 'Sahitya', 'Tiro Devanagari Marathi', serif;
+    --heading: 'Laila', 'Tiro Devanagari Marathi', serif;
     --sans: 'Mukta', 'Noto Sans Devanagari', sans-serif;
     background: var(--bg, #fbf7f4);
     color: var(--text, #4a3b3f);
