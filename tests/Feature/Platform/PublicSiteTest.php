@@ -60,7 +60,7 @@ class PublicSiteTest extends TestCase
         $template->update(['is_active' => false]);
 
         $this->get(route('pages.template-demo', $template))->assertNotFound();
-        $this->get('/templates')->assertDontSee('आधुनिक');
+        $this->get('/templates')->assertDontSee(route('pages.template-demo', $template), false);
     }
 
     public function test_contact_page_shows_admin_configured_details_and_announcement(): void

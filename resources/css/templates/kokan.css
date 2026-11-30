@@ -1,0 +1,347 @@
+/*
+ * कोकण (Coastal) template.
+ * Sunny Konkan beach: sun over animated layered sea waves, swaying coconut palms, boat and gulls;
+ * sand-toned page, wave section edges, shuttered-window portraits, ferry-ticket events,
+ * Mangalore-tile-roof venue house, polaroid gallery, deep-sea footer.
+ * Palette variables: --primary --deep --coral --sun --sand --foam --sky --horizon --sea --sea2 --palm --roof --text --muted.
+ * Never add letter-spacing to anything that can hold Devanagari.
+ */
+@import './_shared.css';
+
+.tpl-kokan {
+    --display: 'Baloo 2', 'Mukta', sans-serif;
+    --hand: 'Kalam', 'Mukta', cursive;
+    --sans: 'Mukta', 'Noto Sans Devanagari', sans-serif;
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 18 Q50 4 100 18 T200 18 T300 18 T400 18 V40 H0 Z'/%3E%3C/svg%3E");
+    --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 124 14'%3E%3Cpath d='M2 7 Q12 1 22 7 T42 7 T62 7 T82 7 T102 7 T122 7' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+    --card: #fffdf8;
+    background-color: var(--sand);
+    background-image: radial-gradient(color-mix(in srgb, var(--coral) 9%, transparent) 1px, transparent 1.5px);
+    background-size: 22px 22px;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.75;
+}
+
+.kk-page { overflow-x: clip; }
+
+/* ---------- Hero: beach scene ---------- */
+.kk-hero {
+    min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    padding: 56px 20px 0; text-align: center;
+    background: linear-gradient(180deg, var(--sky) 0%, var(--horizon) 68%);
+}
+.kk-hero-shade { display: none; }
+.kk-hero-photo .kk-hero-shade {
+    display: block; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--deep) 72%, transparent) 0%, color-mix(in srgb, var(--deep) 30%, transparent) 55%, color-mix(in srgb, var(--deep) 45%, transparent) 100%);
+}
+.kk-scene { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+
+.kk-sun {
+    position: absolute; left: 66%; bottom: calc(30% - 62px); width: 132px; height: 132px; margin-left: -66px; border-radius: 50%;
+    background: radial-gradient(circle, #fff6d8 0%, var(--sun) 55%, color-mix(in srgb, var(--sun) 80%, var(--coral)) 100%);
+    box-shadow: 0 0 0 18px color-mix(in srgb, var(--sun) 18%, transparent), 0 0 80px 30px color-mix(in srgb, var(--sun) 45%, transparent);
+    animation: kk-glow 6s ease-in-out infinite;
+}
+@keyframes kk-glow { 50% { box-shadow: 0 0 0 26px color-mix(in srgb, var(--sun) 12%, transparent), 0 0 100px 40px color-mix(in srgb, var(--sun) 50%, transparent); } }
+
+.kk-birds {
+    position: absolute; top: 59%; left: 12%; width: 84px; height: 30px;
+    fill: none; stroke: var(--deep); stroke-width: 2; stroke-linecap: round; opacity: .55;
+    animation: kk-fly 16s ease-in-out infinite alternate;
+}
+@keyframes kk-fly { to { transform: translate(40px, -18px); } }
+
+.kk-sea {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
+    background: linear-gradient(180deg, var(--sea2) 0%, var(--sea) 70%);
+}
+.kk-glint {
+    position: absolute; left: 66%; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .7);
+    animation: kk-shimmer 3s ease-in-out infinite;
+}
+.kk-glint-1 { top: 10%; width: 90px; margin-left: -45px; }
+.kk-glint-2 { top: 20%; width: 60px; margin-left: -24px; animation-delay: 1s; }
+.kk-glint-3 { top: 30%; width: 36px; margin-left: -26px; animation-delay: 2s; }
+@keyframes kk-shimmer { 50% { opacity: .2; transform: scaleX(.7); } }
+
+.kk-wave {
+    position: absolute; left: 0; right: 0;
+    -webkit-mask: var(--wave) repeat-x 0 0 / 400px 100%;
+    mask: var(--wave) repeat-x 0 0 / 400px 100%;
+    animation: kk-wave 14s linear infinite;
+}
+.kk-wave-1 { bottom: calc(30% - 4px); height: 22px; background: var(--sea2); }
+.kk-wave-2 { bottom: 34px; height: 40px; background: rgba(255, 255, 255, .45); -webkit-mask-size: 300px 100%; mask-size: 300px 100%; animation-duration: 8s; animation-direction: reverse; }
+.kk-wave-3 { bottom: -1px; height: 56px; background: var(--sand); -webkit-mask-size: 520px 100%; mask-size: 520px 100%; animation-duration: 11s; }
+@keyframes kk-wave { to { -webkit-mask-position: 400px 0; mask-position: 400px 0; } }
+.kk-wave-2 { animation-name: kk-wave-b; }
+.kk-wave-3 { animation-name: kk-wave-c; }
+@keyframes kk-wave-b { to { -webkit-mask-position: 300px 0; mask-position: 300px 0; } }
+@keyframes kk-wave-c { to { -webkit-mask-position: 520px 0; mask-position: 520px 0; } }
+
+.kk-boat { position: absolute; left: 28%; bottom: calc(30% - 26px); width: 82px; height: 62px; animation: kk-bob 4s ease-in-out infinite; transform-origin: 50% 90%; }
+.kk-boat-sail { fill: #fffaf0; }
+.kk-boat-sail2 { fill: var(--coral); }
+.kk-boat-mast { stroke: var(--deep); }
+.kk-boat-hull { fill: var(--deep); }
+.kk-boat-stripe { stroke: var(--sun); }
+@keyframes kk-bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(5px) rotate(3deg); } }
+
+.kk-palm { fill: var(--palm); }
+.kk-palm-rings { stroke: color-mix(in srgb, var(--palm) 60%, #fff 0%); stroke-width: 1.5; fill: none; opacity: .35; }
+.kk-palm-crown { transform-origin: 81px 68px; animation: kk-sway 5s ease-in-out infinite; }
+@keyframes kk-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.kk-palm-left, .kk-palm-right { position: absolute; bottom: 22px; height: auto; }
+.kk-palm-left { left: calc(min(14vw, 60px) * -1); width: min(52vw, 260px); }
+.kk-palm-right { right: calc(min(10vw, 44px) * -1); width: min(40vw, 210px); transform: scaleX(-1); }
+.kk-palm-right .kk-palm-crown { animation-delay: -2s; animation-duration: 6s; }
+
+.kk-hero-photo .kk-sun, .kk-hero-photo .kk-sea, .kk-hero-photo .kk-boat, .kk-hero-photo .kk-wave-1, .kk-hero-photo .kk-birds { display: none; }
+.kk-hero-photo .kk-palm { opacity: .9; }
+
+.kk-hero-inner { position: relative; z-index: 3; max-width: 860px; }
+.kk-invocation { font-family: var(--hand); font-weight: 700; font-size: 17px; color: var(--coral); }
+.kk-headline {
+    display: inline-block; margin-top: 18px; padding: 2px 18px; border-radius: 999px;
+    font-family: var(--display); font-weight: 700; font-size: 18px; color: #fff; background: var(--primary);
+}
+.kk-names {
+    display: flex; flex-direction: column; align-items: center; margin: 10px 0 4px;
+    font-family: var(--display); font-weight: 800; font-size: clamp(50px, 14vw, 104px); line-height: 1.12; color: var(--deep);
+}
+.kk-amp { font-family: var(--hand); font-weight: 700; font-size: .36em; line-height: 1.3; color: var(--coral); margin: 2px 0; }
+.kk-tagline { font-family: var(--hand); font-size: 19px; color: var(--deep); opacity: .9; }
+.kk-hero-date {
+    display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 10px;
+    margin-top: 18px; padding: 8px 22px; border-radius: 16px;
+    background: rgba(255, 255, 255, .65); border: 1px solid rgba(255, 255, 255, .9); color: var(--deep);
+    font-weight: 600; font-size: 16px; box-shadow: 0 8px 20px color-mix(in srgb, var(--deep) 12%, transparent);
+}
+.kk-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); }
+.kk-hero-photo .kk-invocation, .kk-hero-photo .kk-tagline { color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, .45); }
+.kk-hero-photo .kk-names { color: #fff; text-shadow: 0 4px 18px rgba(0, 0, 0, .45); }
+.kk-hero-photo .kk-amp { color: var(--sun); }
+.kk-hero-photo .kk-hero-date { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .45); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+/* ---------- Generic sections ---------- */
+.tpl-kokan .inv-section { position: relative; padding: 60px 20px; text-align: center; }
+.tpl-kokan .inv-heading {
+    font-family: var(--display); font-weight: 800; color: var(--deep);
+    font-size: clamp(30px, 8vw, 44px); line-height: 1.3; margin-bottom: 28px;
+}
+.tpl-kokan .inv-heading::after {
+    content: ''; display: block; width: 118px; height: 14px; margin: 8px auto 0; background: var(--coral);
+    -webkit-mask: var(--squiggle) center / contain no-repeat; mask: var(--squiggle) center / contain no-repeat;
+}
+.tpl-kokan .inv-btn, .kk-ticket-map {
+    display: inline-block; margin-top: 18px; padding: 11px 24px; border-radius: 999px;
+    background: var(--coral); color: #fff; text-decoration: none; font-weight: 600;
+    box-shadow: 0 6px 0 color-mix(in srgb, var(--coral) 60%, #000), 0 10px 20px rgba(0, 0, 0, .12);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.tpl-kokan .inv-btn:hover { transform: translateY(2px); box-shadow: 0 4px 0 color-mix(in srgb, var(--coral) 60%, #000), 0 8px 16px rgba(0, 0, 0, .12); }
+
+/* Foam band with wavy edges (message / introduction) */
+.tpl-kokan .inv-s-message, .tpl-kokan .inv-s-introduction { background: var(--foam); margin: 36px 0; padding-top: 48px; padding-bottom: 48px; }
+.tpl-kokan .inv-s-message::before, .tpl-kokan .inv-s-message::after,
+.tpl-kokan .inv-s-introduction::before, .tpl-kokan .inv-s-introduction::after {
+    content: ''; position: absolute; left: 0; right: 0; top: -27px; height: 28px; background: var(--foam);
+    -webkit-mask: var(--wave) repeat-x 0 0 / 260px 100%; mask: var(--wave) repeat-x 0 0 / 260px 100%;
+}
+.tpl-kokan .inv-s-message::after, .tpl-kokan .inv-s-introduction::after { top: auto; bottom: -27px; transform: scaleY(-1); }
+.tpl-kokan .inv-message { max-width: 640px; margin: 0 auto; font-size: 18px; }
+.tpl-kokan .inv-closing-label { margin-top: 24px; font-family: var(--hand); color: var(--muted); }
+.tpl-kokan .inv-closing { font-family: var(--display); font-weight: 700; font-size: 23px; color: var(--primary); line-height: 1.4; }
+.tpl-kokan .inv-shloka { font-family: var(--hand); color: var(--primary); font-size: 18px; margin-bottom: 16px; }
+.tpl-kokan .inv-intro { font-family: var(--hand); font-size: 20px; color: var(--deep); max-width: 640px; margin: 0 auto; }
+
+/* ---------- Couple: Konkan windows with shutters ---------- */
+.kk-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 620px; margin: 0 auto; }
+.kk-person { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.kk-window { position: relative; display: flex; align-items: stretch; margin-bottom: 14px; }
+.kk-window-pane {
+    position: relative; width: min(27vw, 128px); aspect-ratio: 3 / 4; overflow: hidden;
+    border-radius: 999px 999px 6px 6px; border: 7px solid var(--primary);
+    background: linear-gradient(180deg, var(--sky) 0%, var(--horizon) 58%, var(--sea2) 58%, var(--sea) 100%);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .5), 0 10px 22px color-mix(in srgb, var(--deep) 22%, transparent);
+}
+.kk-window-pane::after { /* sill */
+    content: ''; position: absolute; left: -7px; right: -7px; bottom: -7px; height: 7px; background: color-mix(in srgb, var(--primary) 70%, #000);
+}
+.kk-window-pane img { width: 100%; height: 100%; object-fit: cover; }
+.kk-shutter {
+    width: min(6vw, 26px); margin-top: 28%; border-radius: 4px;
+    background: repeating-linear-gradient(180deg, var(--primary) 0 6px, color-mix(in srgb, var(--primary) 70%, #000) 6px 7px);
+    box-shadow: 0 6px 12px color-mix(in srgb, var(--deep) 15%, transparent);
+}
+.kk-shutter-l { transform: perspective(200px) rotateY(28deg); transform-origin: right center; margin-right: 2px; }
+.kk-shutter-r { transform: perspective(200px) rotateY(-28deg); transform-origin: left center; margin-left: 2px; }
+.kk-initial {
+    position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 22%;
+    font-family: var(--display); font-weight: 800; font-size: clamp(44px, 12vw, 60px); color: var(--deep);
+}
+.kk-window-lg { justify-content: center; margin: 0 auto 30px; width: fit-content; }
+.kk-window-lg .kk-window-pane { width: min(62vw, 280px); border-width: 9px; }
+.kk-window-lg .kk-shutter { width: min(10vw, 44px); }
+.kk-person-role {
+    font-family: var(--hand); font-weight: 700; font-size: 15px; color: #fff; background: var(--coral);
+    padding: 0 12px; border-radius: 999px; margin-bottom: 4px;
+}
+.kk-person-name { font-family: var(--display); font-weight: 700; font-size: clamp(19px, 5.2vw, 26px); line-height: 1.35; color: var(--deep); }
+.kk-person-about { font-size: 14px; color: var(--muted); line-height: 1.5; margin-top: 4px; }
+
+/* ---------- Countdown: tiles filling with sea water ---------- */
+.tpl-kokan .inv-countdown-grid { gap: 10px; }
+.tpl-kokan .inv-countdown-unit {
+    position: relative; overflow: hidden; width: 74px; height: 88px; border-radius: 18px;
+    background: var(--card); border: 2px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--deep) 12%, transparent);
+}
+.tpl-kokan .inv-countdown-unit::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 46%;
+    background: color-mix(in srgb, var(--sea2) 45%, transparent);
+    -webkit-mask: var(--wave) repeat-x 0 0 / 90px 100%; mask: var(--wave) repeat-x 0 0 / 90px 100%;
+    animation: kk-water 4s linear infinite;
+}
+.tpl-kokan .inv-countdown-unit:nth-child(2)::after { animation-duration: 5s; height: 40%; }
+.tpl-kokan .inv-countdown-unit:nth-child(3)::after { animation-duration: 3.5s; height: 50%; }
+.tpl-kokan .inv-countdown-unit:nth-child(4)::after { animation-duration: 2.8s; height: 36%; }
+@keyframes kk-water { to { -webkit-mask-position: 90px 0; mask-position: 90px 0; } }
+.tpl-kokan .inv-countdown-num { position: relative; z-index: 1; font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1.1; color: var(--deep); }
+.tpl-kokan .inv-countdown-label { position: relative; z-index: 1; font-size: 13px; font-weight: 600; color: var(--primary); }
+@media (min-width: 640px) {
+    .tpl-kokan .inv-countdown-grid { gap: 18px; }
+    .tpl-kokan .inv-countdown-unit { width: 108px; height: 122px; border-radius: 24px; }
+    .tpl-kokan .inv-countdown-num { font-size: 42px; }
+    .tpl-kokan .inv-countdown-label { font-size: 15px; }
+}
+.tpl-kokan .inv-countdown-done { font-family: var(--hand); font-size: 20px; color: var(--primary); }
+
+/* ---------- Wedding date (shared markup) ---------- */
+.tpl-kokan .inv-date-big { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 7vw, 38px); color: var(--deep); line-height: 1.35; }
+.tpl-kokan .inv-date-time { display: inline-block; margin-top: 8px; padding: 2px 16px; border-radius: 999px; background: var(--sun); color: var(--deep); font-weight: 600; }
+.tpl-kokan .inv-date-venue { margin-top: 12px; font-family: var(--hand); color: var(--primary); font-size: 19px; }
+
+/* ---------- Events: ferry tickets ---------- */
+.kk-tickets { display: grid; gap: 20px; max-width: 980px; margin: 0 auto; }
+@media (min-width: 760px) { .kk-tickets { grid-template-columns: 1fr 1fr; gap: 24px; } }
+.kk-ticket {
+    --stub: var(--primary);
+    position: relative; display: flex; text-align: left; border-radius: 18px; background: var(--card);
+    box-shadow: 0 12px 26px color-mix(in srgb, var(--deep) 13%, transparent);
+}
+.kk-ticket-2 { --stub: var(--coral); }
+.kk-ticket-3 { --stub: var(--sea); }
+.kk-ticket::before, .kk-ticket::after {
+    content: ''; position: absolute; left: 75px; width: 22px; height: 22px; border-radius: 50%; background: var(--sand);
+}
+.kk-ticket::before { top: -11px; box-shadow: inset 0 -4px 6px -3px color-mix(in srgb, var(--deep) 18%, transparent); }
+.kk-ticket::after { bottom: -11px; box-shadow: inset 0 4px 6px -3px color-mix(in srgb, var(--deep) 12%, transparent); }
+.kk-ticket-stub {
+    flex: none; width: 86px; display: grid; place-items: center; border-radius: 18px 0 0 18px; color: #fff;
+    background:
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, .07) 0 8px, transparent 8px 16px),
+        var(--stub);
+}
+.kk-ticket-icon { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: rgba(255, 255, 255, .18); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35); }
+.kk-ticket-icon .inv-icon { width: 34px; height: 34px; }
+.kk-ticket-body { flex: 1; min-width: 0; padding: 18px 18px 20px 22px; border-left: 2px dashed color-mix(in srgb, var(--deep) 20%, transparent); }
+.kk-ticket-title { font-family: var(--display); font-weight: 800; font-size: 22px; line-height: 1.35; color: var(--deep); }
+.kk-ticket-when { margin-top: 6px; color: var(--stub); font-weight: 600; line-height: 1.5; }
+.kk-ticket-time { display: inline-block; margin-top: 4px; padding: 0 12px; border-radius: 999px; background: color-mix(in srgb, var(--stub) 14%, transparent); color: var(--deep); font-weight: 600; font-size: 15px; }
+.kk-ticket-venue { margin-top: 6px; font-weight: 600; }
+.kk-ticket-desc { font-family: var(--hand); font-size: 16px; color: var(--muted); line-height: 1.6; margin-top: 4px; }
+.kk-ticket-map { margin-top: 12px; padding: 6px 16px; font-size: 14px; box-shadow: 0 4px 0 color-mix(in srgb, var(--coral) 60%, #000); }
+
+/* ---------- Venue: Konkan house with Mangalore tiles ---------- */
+.kk-house { max-width: 440px; margin: 0 auto; filter: drop-shadow(0 14px 22px color-mix(in srgb, var(--deep) 18%, transparent)); }
+.kk-roof { display: block; width: 100%; height: auto; margin-bottom: -2px; }
+.kk-roof-body { fill: var(--roof); }
+.kk-roof-ridge, .kk-roof-finial { fill: color-mix(in srgb, var(--roof) 70%, #000); }
+.kk-roof-eave { fill: color-mix(in srgb, var(--roof) 55%, #000); }
+.kk-house-wall {
+    margin: 0 4%; padding: 22px 24px 0; position: relative;
+    background:
+        repeating-linear-gradient(180deg, transparent 0 25px, rgba(0, 0, 0, .1) 25px 27px),
+        color-mix(in srgb, var(--roof) 62%, var(--sand));
+}
+.kk-house-wall::after { content: ''; display: block; height: 14px; margin: 0 -24px; background: color-mix(in srgb, var(--roof) 30%, #555); }
+.kk-house-door {
+    padding: 52px 20px 26px; border: 7px solid var(--primary); border-bottom: 0; border-radius: 50% 50% 0 0 / 76px 76px 0 0;
+    background: var(--card);
+}
+.tpl-kokan .inv-venue-name { font-family: var(--display); font-weight: 800; font-size: clamp(20px, 5.6vw, 25px); line-height: 1.35; color: var(--deep); }
+.tpl-kokan .inv-venue-address { color: var(--muted); margin-top: 4px; }
+
+/* ---------- Map / video ---------- */
+.tpl-kokan .inv-s-map { padding-top: 10px; }
+.tpl-kokan .inv-map, .tpl-kokan .inv-video {
+    max-width: 900px; margin: 0 auto; border-radius: 22px; border: 6px solid var(--card);
+    box-shadow: 0 14px 30px color-mix(in srgb, var(--deep) 16%, transparent);
+}
+
+/* ---------- Family ---------- */
+.tpl-kokan .inv-family { display: grid; gap: 20px; max-width: 900px; margin: 0 auto; }
+@media (min-width: 720px) { .tpl-kokan .inv-family { grid-template-columns: 1fr 1fr; } }
+.tpl-kokan .inv-family-side {
+    padding: 24px 20px; border-radius: 20px; background: var(--card); border-top: 6px solid var(--primary);
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--deep) 10%, transparent);
+}
+.tpl-kokan .inv-family-side + .inv-family-side { border-top-color: var(--coral); }
+.tpl-kokan .inv-family-title { font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--deep); margin-bottom: 10px; }
+.tpl-kokan .inv-family-list { list-style: none; padding: 0; margin: 0; }
+.tpl-kokan .inv-family-list li + li { margin-top: 12px; }
+.tpl-kokan .inv-family-relation { display: block; font-family: var(--hand); font-size: 15px; color: var(--coral); }
+.tpl-kokan .inv-family-names { display: block; font-weight: 600; }
+.tpl-kokan .inv-family-note { color: var(--muted); font-size: 15px; }
+
+/* ---------- Gallery: polaroids on the sand ---------- */
+.kk-polaroids { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 16px; max-width: 1000px; margin: 0 auto; padding: 0 4px; }
+@media (min-width: 768px) { .kk-polaroids { grid-template-columns: repeat(4, 1fr); gap: 30px 24px; } }
+.kk-polaroids .inv-gallery-item {
+    position: relative; overflow: visible; padding: 8px 8px 30px; background: #fff;
+    box-shadow: 0 10px 22px color-mix(in srgb, var(--deep) 18%, transparent);
+    transform: rotate(-3deg); transition: transform .3s ease;
+}
+.kk-polaroids .inv-gallery-item:nth-child(2n) { transform: rotate(2.5deg); }
+.kk-polaroids .inv-gallery-item:nth-child(3n) { transform: rotate(-1.2deg); }
+.kk-polaroids .inv-gallery-item:hover { transform: rotate(0) scale(1.03); }
+.kk-polaroids .inv-gallery-item::before {
+    content: ''; position: absolute; top: -9px; left: 50%; width: 54px; height: 18px; margin-left: -27px; z-index: 1;
+    background: color-mix(in srgb, var(--sun) 55%, transparent); transform: rotate(-4deg);
+}
+.kk-polaroids .inv-gallery-item img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.kk-polaroids .inv-gallery-item:hover img { transform: none; }
+
+/* ---------- Footer: deep sea ---------- */
+.kk-footer {
+    position: relative; margin-top: 70px; padding: 40px 20px calc(84px + env(safe-area-inset-bottom));
+    background: var(--deep); color: #fff; text-align: center; overflow-x: clip;
+}
+.kk-footer-wave {
+    position: absolute; left: 0; right: 0; top: -39px; height: 40px; background: var(--deep);
+    -webkit-mask: var(--wave) repeat-x 0 0 / 400px 100%; mask: var(--wave) repeat-x 0 0 / 400px 100%;
+    animation: kk-wave 16s linear infinite;
+}
+.kk-footer-palm { position: absolute; bottom: 0; width: 120px; height: auto; fill: rgba(255, 255, 255, .07); }
+.kk-footer-palm-l { left: -26px; }
+.kk-footer-palm-r { right: -26px; transform: scaleX(-1); }
+.kk-footer-inner { position: relative; z-index: 1; }
+.kk-footer-label { font-family: var(--hand); color: rgba(255, 255, 255, .7); }
+.kk-footer-closing { font-family: var(--display); font-weight: 700; font-size: 22px; color: var(--sun); margin-bottom: 16px; line-height: 1.4; }
+.kk-footer-names { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 8vw, 40px); line-height: 1.3; }
+.kk-footer-names span { color: var(--coral); font-size: .7em; }
+.kk-footer-date { color: rgba(255, 255, 255, .8); margin-top: 2px; }
+.kk-footer-brand { margin-top: 12px; font-size: 14px; color: rgba(255, 255, 255, .6); }
+.kk-footer-brand a { color: #fff; text-decoration: none; font-weight: 600; }
+
+.tpl-kokan .inv-music-btn { background: var(--coral); box-shadow: 0 6px 16px color-mix(in srgb, var(--coral) 45%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+    .kk-sun, .kk-birds, .kk-glint, .kk-wave, .kk-boat, .kk-palm-crown, .kk-footer-wave,
+    .tpl-kokan .inv-countdown-unit::after { animation: none; }
+}
