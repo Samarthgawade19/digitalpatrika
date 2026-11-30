@@ -11,6 +11,7 @@ use App\Models\Invitation;
 use App\Models\InvitationSection;
 use App\Models\Template;
 use App\Models\Venue;
+use App\Templates\TemplateRegistry;
 use Illuminate\Database\Eloquent\Collection;
 
 /**
@@ -21,9 +22,12 @@ use Illuminate\Database\Eloquent\Collection;
  */
 final class SampleInvitation
 {
-    public static function make(Template $template): Invitation
+    public static function make(Template $template, bool $withMedia = true): Invitation
     {
         $s = __('site.sample', [], 'mr');
+        $key = $template->key;
+        // Optional per-template demo settings in manifest.php: 'demo' => ['music' => 'track-name'].
+        $demo = app(TemplateRegistry::class)->manifest($key)['demo'] ?? [];
 
         $invitation = new Invitation([
             'bride_name' => 'Nandini', 'groom_name' => 'Mahendra',
@@ -60,8 +64,12 @@ final class SampleInvitation
 
         foreach ([
             'template' => $template, 'plan' => null, 'sections' => new Collection($sections->all()), 'events' => new Collection($events->all()),
-            'venue' => $venue, 'familyMembers' => new Collection($family->all()), 'galleryImages' => new Collection,
-            'musicTrack' => null, 'bridePhoto' => null, 'groomPhoto' => null, 'couplePhoto' => null, 'heroBackground' => null,
+            'venue' => $venue, 'familyMembers' => new Collection($family->all()), 'galleryImages' => $withMedia ? DemoMedia::gallery() : new Collection,
+            'musicTrack' => $withMedia ? DemoMedia::music($demo['music'] ?? null) : null,
+            'bridePhoto' => $withMedia ? DemoMedia::photo('bride', $key) : null,
+            'groomPhoto' => $withMedia ? DemoMedia::photo('groom', $key) : null,
+            'couplePhoto' => $withMedia ? DemoMedia::photo('couple', $key) : null,
+            'heroBackground' => $withMedia ? DemoMedia::photo('hero', $key) : null,
         ] as $relation => $value) {
             $invitation->setRelation($relation, $value);
         }

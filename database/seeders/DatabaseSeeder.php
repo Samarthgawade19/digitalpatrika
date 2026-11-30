@@ -11,6 +11,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             PlanSeeder::class,
             TemplateSeeder::class,
+            MusicLibrarySeeder::class,
             AdminUserSeeder::class,
             DemoCustomerSeeder::class,
             DemoInvitationSeeder::class,

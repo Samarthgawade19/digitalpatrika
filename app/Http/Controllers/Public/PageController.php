@@ -35,7 +35,9 @@ class PageController extends Controller
         // Managed-service mode: the demo carries an "order this template on WhatsApp" bar.
         $orderUrl = Features::selfService() ? null : Features::orderUrl($template->displayName());
 
-        $html = Cache::remember(
+        // Debug mode (local): always re-render so template edits show immediately.
+        // ?nophotos=1 (debug only) shows how the template looks without any photos.
+        $html = config('app.debug') ? $renderer->render(SampleInvitation::make($template, ! request()->boolean('nophotos')), orderUrl: $orderUrl) : Cache::remember(
             'template-demo:'.$template->id.':'.$template->updated_at?->timestamp.':'.app()->getLocale().':'.md5((string) $orderUrl),
             3600,
             fn () => $renderer->render(SampleInvitation::make($template), orderUrl: $orderUrl),

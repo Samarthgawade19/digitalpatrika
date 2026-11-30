@@ -38,6 +38,16 @@ return [
             'report' => false,
         ],
 
+        // Read-only demo photos/music for the public template demos (public/demo).
+        'demo' => [
+            'driver' => 'local',
+            'root' => public_path('demo'),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/demo',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
