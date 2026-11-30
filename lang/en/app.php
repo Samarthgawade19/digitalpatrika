@@ -29,7 +29,7 @@ return [
         'register_title' => 'Create a new account',
         'register_subtitle' => 'Create a beautiful Marathi digital invitation in minutes',
         'name' => 'Full name',
-        'email' => 'Email',
+        'email' => 'Email', 'login_id' => 'Email or username',
         'phone' => 'Mobile number',
         'phone_hint' => 'Optional — for WhatsApp support',
         'password' => 'Password',

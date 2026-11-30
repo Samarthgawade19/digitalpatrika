@@ -1,7 +1,7 @@
 <x-layouts.auth :title="__('app.auth.login_title')" :subtitle="__('app.auth.login_subtitle')">
     <form method="POST" action="{{ route('login') }}" class="space-y-4">
         @csrf
-        <x-input name="email" type="email" :label="__('app.auth.email')" required autofocus autocomplete="username" />
+        <x-input name="email" type="text" :label="__('app.auth.login_id')" required autofocus autocomplete="username" autocapitalize="none" spellcheck="false" />
         <x-input name="password" type="password" :label="__('app.auth.password')" required autocomplete="current-password" />
 
         <div class="flex items-center justify-between text-sm">
