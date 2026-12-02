@@ -57,4 +57,7 @@ return [
     ],
 
     'demo' => ['music' => 'basuri-yaman'],
+
+    // Opening cover: style + palette colour names (see InvitationRenderer::opener).
+    'opener' => ['style' => 'curtain', 'panel' => 'ground-deep', 'trim' => 'gold', 'ink' => 'cream'],
 ];

@@ -24,6 +24,26 @@
         <button type="button" x-show="navigator.share" x-cloak @click="nativeShare()" class="rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-semibold hover:bg-gray-50">📤 {{ __('share.native') }}</button>
     </div>
 
+    {{-- Personalised link: ?to=Guest shows "प्रिय <name>" on the opening cover --}}
+    <div class="mt-5 rounded-xl border border-amber-200 bg-amber-50/60 p-4"
+        x-data="{ guest: '', gCopied: false,
+                  get guestUrl() { const n = this.guest.replace(/\s+/g, ' ').trim().slice(0, 60); if (! n) return url; /* readable: Devanagari kept, spaces as + */ return url + '?to=' + encodeURIComponent(n).replace(/%20/g, '+').replace(/(%E0(%[0-9A-F]{2}){2})+/g, decodeURIComponent); },
+                  get guestWa() { return 'https://wa.me/?text=' + encodeURIComponent(preview.split(url).join(this.guestUrl)); },
+                  async gCopy() { try { await navigator.clipboard.writeText(this.guestUrl); this.gCopied = true; setTimeout(() => this.gCopied = false, 2500); } catch (e) { prompt('', this.guestUrl); } } }">
+        <h3 class="font-semibold text-gray-900">✨ {{ __('share.guest_title') }}</h3>
+        <p class="mb-3 text-sm text-gray-600">{{ __('share.guest_hint') }}</p>
+        <label class="block text-sm font-medium text-gray-700" for="share-guest">{{ __('share.guest_name') }}</label>
+        <input id="share-guest" type="text" x-model="guest" maxlength="60" lang="mr" placeholder="{{ __('share.guest_placeholder') }}"
+            class="mt-1 block w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-brand-500 focus:ring-brand-500">
+        <p class="mt-2 break-all text-xs text-gray-500" dir="ltr" x-text="guestUrl"></p>
+        <div class="mt-3 flex flex-wrap gap-2" x-show="guest.trim()" x-cloak>
+            <a :href="guestWa" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg bg-[#25d366] px-4 py-2 text-sm font-semibold text-white">{{ __('share.guest_send') }}</a>
+            <button type="button" @click="gCopy()" class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold hover:bg-gray-50">
+                <span x-show="! gCopied">🔗 {{ __('share.copy') }}</span><span x-show="gCopied" x-cloak class="text-green-700">✓ {{ __('share.copied') }}</span>
+            </button>
+        </div>
+    </div>
+
     {{-- Custom WhatsApp message --}}
     <form method="POST" action="{{ route('invitations.share.message', $invitation) }}" class="mt-5"
         x-data="autosaveForm(@js($autosaveMessages))" @autosaved="waUrl = $event.detail.whatsapp_url; preview = $event.detail.preview">

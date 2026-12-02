@@ -46,4 +46,7 @@ return [
 
     // Public template demo: background music from public/demo/music.
     'demo' => ['music' => 'shehnai-mangal'],
+
+    // Opening cover: style + palette colour names (see InvitationRenderer::opener).
+    'opener' => ['style' => 'doors', 'panel' => 'wall', 'trim' => 'mirror-light', 'ink' => 'text'],
 ];

@@ -1,0 +1,196 @@
+/*
+ * Shared "experience" layer for every template: the opening cover (doors / curtain /
+ * envelope), the akshata blessing shower and the hero entrance after opening.
+ * Colours come from the template palette via --op-panel / --op-trim / --op-ink.
+ * Never set letter-spacing here: the cover shows Devanagari text.
+ */
+
+/* ===================== Opening cover ===================== */
+.inv-opener { display: none; }
+.js .inv-opener {
+    position: fixed; inset: 0; z-index: 80; display: grid; place-items: center;
+    perspective: 1600px; overflow: hidden; color: var(--op-ink);
+    background: color-mix(in srgb, var(--op-panel) 70%, #000 30%); /* nothing peeks through seams */
+}
+.js .inv-opener.is-opening { background: transparent; transition: background .3s ease; }
+.js .inv-opener.is-gone { display: none; }
+html.inv-locked, html.inv-locked body { overflow: hidden; }
+
+.inv-op-scene { position: absolute; inset: 0; transform-style: preserve-3d; }
+
+/* Shared panel look: rich gradient of the palette colour + trim edges */
+.inv-op-panel, .inv-op-env-back, .inv-op-env-side, .inv-op-env-bottom, .inv-op-env-flap {
+    background:
+        radial-gradient(120% 80% at 50% 40%, color-mix(in srgb, var(--op-panel) 82%, #fff 18%), var(--op-panel) 55%, color-mix(in srgb, var(--op-panel) 70%, #000 30%));
+}
+.inv-op-panel { position: absolute; top: 0; bottom: 0; width: 50.5%; color: var(--op-trim); }
+.inv-op-panel--l { left: 0; transform-origin: left center; }
+.inv-op-panel--r { right: 0; transform-origin: right center; }
+
+/* --- Doors: carved panels with brass rings, swing open in 3D --- */
+.inv-opener--doors .inv-op-panel {
+    box-shadow: inset 0 0 0 6px color-mix(in srgb, var(--op-trim) 85%, transparent), inset 0 0 60px rgba(0, 0, 0, .45);
+    backface-visibility: hidden;
+}
+.inv-opener--doors .inv-op-panel--l { border-right: 2px solid rgba(0, 0, 0, .35); }
+.inv-op-motif { position: absolute; inset: 4% 8%; width: 84%; height: 92%; opacity: .4; }
+.inv-op-ring {
+    position: absolute; top: 78%; width: 26px; height: 26px; border-radius: 50%;
+    border: 4px solid var(--op-trim); box-shadow: 0 2px 6px rgba(0, 0, 0, .5);
+}
+.inv-op-panel--l .inv-op-ring { right: 14px; }
+.inv-op-panel--r .inv-op-ring { left: 14px; }
+
+/* --- Curtain: velvet drapes with folds, gold fringe and a scalloped valance --- */
+.inv-opener--curtain .inv-op-panel {
+    background:
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, .28) 0 6px, rgba(255, 255, 255, .06) 14px, rgba(0, 0, 0, .18) 26px, rgba(0, 0, 0, .3) 34px),
+        linear-gradient(180deg, color-mix(in srgb, var(--op-panel) 80%, #fff 20%), var(--op-panel) 40%, color-mix(in srgb, var(--op-panel) 65%, #000 35%));
+    border-bottom: 14px solid transparent;
+    border-image: repeating-linear-gradient(90deg, var(--op-trim) 0 3px, transparent 3px 7px) 14;
+}
+.inv-opener--curtain .inv-op-panel--l { transform-origin: left top; }
+.inv-opener--curtain .inv-op-panel--r { transform-origin: right top; }
+.inv-op-valance {
+    position: absolute; left: 0; right: 0; top: 0; height: 64px; z-index: 2;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--op-panel) 60%, #000 40%), var(--op-panel));
+    -webkit-mask: radial-gradient(28px 22px at 50% 100%, transparent 98%, #000) 0 0 / 56px 100% repeat-x;
+            mask: radial-gradient(28px 22px at 50% 100%, transparent 98%, #000) 0 0 / 56px 100% repeat-x;
+    border-top: 6px solid var(--op-trim);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+}
+
+/* --- Envelope: back, side and bottom flaps, top flap opens upward --- */
+.inv-op-env-back, .inv-op-env-side, .inv-op-env-bottom, .inv-op-env-flap { position: absolute; inset: 0; }
+.inv-op-env-side { filter: brightness(.88); }
+.inv-op-env-side--l { clip-path: polygon(0 0, 52% 52%, 0 100%); }
+.inv-op-env-side--r { clip-path: polygon(100% 0, 48% 52%, 100% 100%); }
+.inv-op-env-bottom { clip-path: polygon(0 100%, 50% 48%, 100% 100%); filter: brightness(.95); }
+.inv-op-env-flap {
+    clip-path: polygon(0 0, 100% 0, 50% 56%); transform-origin: top center; filter: brightness(1.12);
+    z-index: 2; backface-visibility: hidden;
+}
+.inv-opener--envelope .inv-op-env-back::after {
+    content: ''; position: absolute; inset: 12px; border: 1px solid color-mix(in srgb, var(--op-trim) 60%, transparent);
+}
+
+/* --- The card on top: shri, seal monogram, guest name, names, button --- */
+/* The card is a framed plaque, so carvings/folds behind it never disturb the text. */
+.inv-op-card {
+    position: relative; z-index: 3; width: min(86vw, 360px); text-align: center; padding: 22px 18px 18px;
+    border-radius: 20px; text-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+    background: radial-gradient(120% 90% at 50% 0, color-mix(in srgb, var(--op-panel) 78%, #fff 8%), color-mix(in srgb, var(--op-panel) 82%, #000 18%));
+    border: 1.5px solid color-mix(in srgb, var(--op-trim) 80%, transparent);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .55), inset 0 0 0 5px color-mix(in srgb, var(--op-panel) 70%, #000 30%), inset 0 0 0 6px color-mix(in srgb, var(--op-trim) 45%, transparent);
+}
+.inv-op-shri { color: var(--op-trim); font-size: 15px; opacity: .95; }
+.inv-op-seal {
+    position: relative; width: 120px; height: 120px; margin: 22px auto 14px; display: grid; place-items: center;
+    border-radius: 50%; color: var(--op-trim);
+    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--op-trim) 55%, #fff 45%), var(--op-trim) 45%, color-mix(in srgb, var(--op-trim) 60%, #000 40%));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .45), inset 0 -6px 12px rgba(0, 0, 0, .25), inset 0 4px 8px rgba(255, 255, 255, .35);
+}
+.inv-op-seal-ring { position: absolute; inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px); color: var(--op-trim); }
+.inv-op-initials {
+    font-size: 40px; font-weight: 700; line-height: 1; color: color-mix(in srgb, var(--op-panel) 80%, #000 20%);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .45);
+}
+.inv-op-initials i { font-style: normal; font-size: 18px; margin: 0 4px; vertical-align: middle; color: #c0182c; text-shadow: none; }
+.inv-op-guest { margin-top: 10px; font-size: 18px; line-height: 1.5; }
+.inv-op-guest strong { display: block; font-size: 24px; color: var(--op-trim); font-weight: 700; }
+.inv-op-invite { margin-top: 6px; font-size: 17px; opacity: .92; }
+.inv-op-names { margin-top: 6px; font-size: clamp(26px, 8vw, 34px); font-weight: 700; line-height: 1.35; }
+.inv-op-names span { color: var(--op-trim); font-size: .7em; margin: 0 4px; }
+.inv-op-btn {
+    margin-top: 22px; padding: 12px 28px; border: 0; border-radius: 999px; cursor: pointer;
+    font: inherit; font-size: 17px; font-weight: 700; color: color-mix(in srgb, var(--op-panel) 85%, #000 15%);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--op-trim) 55%, #fff 45%), var(--op-trim) 50%, color-mix(in srgb, var(--op-trim) 75%, #000 25%));
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+.inv-op-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.inv-op-hint { margin-top: 10px; font-size: 13px; opacity: .7; }
+
+/* --- Opening choreography (JS adds .is-opening, then .is-gone) --- */
+.inv-opener.is-opening { pointer-events: none; }
+.inv-opener.is-opening .inv-op-card { transition: opacity .45s ease, transform .6s ease; opacity: 0; transform: scale(.92); }
+.inv-opener--doors.is-opening .inv-op-panel { transition: transform 1.6s cubic-bezier(.6, .05, .2, 1) .25s, filter 1.6s ease .25s; }
+.inv-opener--doors.is-opening .inv-op-panel--l { transform: rotateY(-108deg); filter: brightness(.6); }
+.inv-opener--doors.is-opening .inv-op-panel--r { transform: rotateY(108deg); filter: brightness(.6); }
+.inv-opener--curtain.is-opening .inv-op-panel { transition: transform 1.7s cubic-bezier(.65, 0, .25, 1) .25s; }
+.inv-opener--curtain.is-opening .inv-op-panel--l { transform: translateX(-88%) scaleX(.35) skewY(-4deg); }
+.inv-opener--curtain.is-opening .inv-op-panel--r { transform: translateX(88%) scaleX(.35) skewY(4deg); }
+.inv-opener--curtain.is-opening .inv-op-valance { transition: transform 1.2s ease 1.3s; transform: translateY(-110%); }
+.inv-opener--envelope.is-opening .inv-op-env-flap { transition: transform 1s cubic-bezier(.5, 0, .3, 1) .3s; transform: rotateX(178deg); }
+.inv-opener--envelope.is-opening .inv-op-env-side,
+.inv-opener--envelope.is-opening .inv-op-env-bottom,
+.inv-opener--envelope.is-opening .inv-op-env-back { transition: transform 1.2s cubic-bezier(.6, 0, .3, 1) 1.1s, opacity .8s ease 1.5s; transform: translateY(105%); }
+.inv-opener--envelope.is-opening .inv-op-env-flap { opacity: 1; }
+.inv-opener--envelope.is-opening .inv-op-scene { transition: opacity .6s ease 1.9s; opacity: 0; }
+
+/* Idle shimmer on the seal + gentle pulse on the button */
+@media (prefers-reduced-motion: no-preference) {
+    .inv-op-seal-ring { animation: inv-op-spin 26s linear infinite; }
+    .inv-op-btn { animation: inv-op-pulse 2.2s ease-in-out infinite; }
+}
+@keyframes inv-op-spin { to { transform: rotate(360deg); } }
+@keyframes inv-op-pulse { 50% { box-shadow: 0 8px 22px rgba(0, 0, 0, .4), 0 0 0 10px color-mix(in srgb, var(--op-trim) 25%, transparent); } }
+@media (prefers-reduced-motion: reduce) {
+    .inv-opener.is-opening .inv-op-panel, .inv-opener.is-opening .inv-op-env-flap { transition-duration: .01s; }
+    .inv-opener.is-opening { transition: opacity .3s ease; opacity: 0; }
+}
+
+/* ===================== Hero entrance after opening ===================== */
+/* Keep the hero hidden under the cover, so it appears once (no flash, then re-entrance). */
+html.inv-locked main > :first-child > * { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+    html.inv-entering main > :first-child > * {
+        animation: inv-enter 1.1s cubic-bezier(.2, .7, .2, 1) both;
+    }
+    html.inv-entering main > :first-child > :nth-child(1) { animation-delay: .15s; }
+    html.inv-entering main > :first-child > :nth-child(2) { animation-delay: .3s; }
+    html.inv-entering main > :first-child > :nth-child(3) { animation-delay: .45s; }
+    html.inv-entering main > :first-child > :nth-child(4) { animation-delay: .6s; }
+    html.inv-entering main > :first-child > :nth-child(5) { animation-delay: .75s; }
+    html.inv-entering main > :first-child > :nth-child(6) { animation-delay: .9s; }
+    html.inv-entering main > :first-child > :nth-child(n+7) { animation-delay: 1.05s; }
+}
+/* `translate` composes with each template's own `transform`, so positioned art never jumps. */
+@keyframes inv-enter { from { opacity: 0; translate: 0 26px; filter: blur(6px); } }
+
+/* ===================== Akshata (blessing shower) ===================== */
+.inv-akshata-btn {
+    position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40;
+    height: 48px; min-width: 48px; padding: 0 14px 0 6px; border: 0; border-radius: 999px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+    color: #f6c453; background: rgba(17, 17, 17, .85); box-shadow: 0 4px 14px rgba(0, 0, 0, .3);
+    font: inherit; font-size: 14px; font-weight: 600;
+}
+.inv-akshata-btn svg { width: 36px; height: 36px; }
+.inv-akshata-label { color: #fff; white-space: nowrap; }
+.inv-akshata-btn.is-compact { padding: 0 6px; }
+.inv-akshata-btn.is-compact .inv-akshata-label { display: none; }
+.inv-akshata-btn .inv-akshata-label { animation: inv-toast-in .35s ease both; }
+body:has(.inv-order-bar) .inv-akshata-btn { bottom: calc(84px + env(safe-area-inset-bottom)); }
+html.inv-locked .inv-akshata-btn, html.inv-locked .inv-music-btn { visibility: hidden; }
+
+.inv-akshata-layer { position: fixed; inset: 0; z-index: 70; pointer-events: none; overflow: hidden; }
+.inv-akshata-p {
+    position: absolute; top: -24px; left: var(--x); display: block;
+    animation: inv-akshata-fall var(--d) cubic-bezier(.35, .1, .6, 1) var(--delay) forwards;
+}
+.inv-akshata-p.grain { width: 7px; height: 4px; border-radius: 50%; background: var(--c, #fff4d6); box-shadow: inset -1px -1px 0 rgba(0, 0, 0, .12); }
+.inv-akshata-p.petal { width: 14px; height: 10px; border-radius: 70% 0 70% 0; background: var(--c, #e8344e); opacity: .92; }
+@keyframes inv-akshata-fall {
+    0% { transform: translate3d(0, 0, 0) rotate(0); opacity: 0; }
+    8% { opacity: 1; }
+    100% { transform: translate3d(var(--dx), 110vh, 0) rotate(var(--r)); opacity: .9; }
+}
+.inv-akshata-toast {
+    position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom)); z-index: 75; translate: -50% 0;
+    max-width: min(90vw, 360px); padding: 10px 18px; border-radius: 14px; text-align: center;
+    background: rgba(17, 17, 17, .9); color: #fff; font-size: 15px; line-height: 1.5;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .3); animation: inv-toast 3.2s ease forwards;
+}
+body:has(.inv-order-bar) .inv-akshata-toast { bottom: calc(150px + env(safe-area-inset-bottom)); }
+@keyframes inv-toast-in { from { opacity: 0; } }
+@keyframes inv-toast { 0% { opacity: 0; translate: -50% 12px; } 12%, 85% { opacity: 1; translate: -50% 0; } 100% { opacity: 0; } }

@@ -23,4 +23,9 @@ return [
     'qr_card_heading' => 'Digital invitation',
     'qr_card_scan' => 'Scan the QR code to view the invitation',
     'guest_share' => 'Send this invitation on WhatsApp',
+    'guest_title' => 'Personalised invitation',
+    'guest_hint' => 'Send each family its own link: the opening cover greets them by name.',
+    'guest_name' => 'Guest / family name',
+    'guest_placeholder' => 'e.g. Mr & Mrs Patil and family',
+    'guest_send' => 'Send on WhatsApp with this name',
 ];

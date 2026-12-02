@@ -95,6 +95,7 @@ class InvitationRenderer
             'invitation' => $invitation,
             'template' => $invitation->template,
             'manifest' => $this->templates->manifest($key),
+            'opener' => $this->opener($this->templates->manifest($key)),
             'cssVars' => $this->templates->cssVariables($invitation),
             'sections' => $sections,
             'hasSection' => fn (SectionType $type) => $sections->contains(fn ($s) => $s['type'] === $type),
@@ -148,6 +149,26 @@ class InvitationRenderer
             'groomPhoto' => $invitation->groomPhoto?->url('sm'),
 
             'meta' => $this->meta($invitation),
+        ];
+    }
+
+    /**
+     * Opening cover settings from the manifest: 'opener' => ['style' => 'doors|curtain|envelope',
+     * 'panel' => <palette colour name>, 'trim' => ..., 'ink' => ...]. Colour names become
+     * var(--name) so the cover follows the chosen palette; anything unexpected falls back.
+     *
+     * @return array{style: string, panel: string, trim: string, ink: string}
+     */
+    public function opener(array $manifest): array
+    {
+        $config = is_array($manifest['opener'] ?? null) ? $manifest['opener'] : [];
+        $name = fn ($value, string $fallback) => is_string($value) && preg_match('/^[a-z0-9-]{1,30}$/', $value) ? $value : $fallback;
+
+        return [
+            'style' => in_array($config['style'] ?? null, ['doors', 'curtain', 'envelope'], true) ? $config['style'] : 'doors',
+            'panel' => $name($config['panel'] ?? null, 'primary'),
+            'trim' => $name($config['trim'] ?? null, 'accent'),
+            'ink' => $name($config['ink'] ?? null, 'bg'),
         ];
     }
 

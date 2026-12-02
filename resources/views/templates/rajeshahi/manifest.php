@@ -27,4 +27,7 @@ return [
 
     // Public template demo: background music from public/demo/music.
     'demo' => ['music' => 'sitar-bhoopali'],
+
+    // Opening cover: style + palette colour names (see InvitationRenderer::opener).
+    'opener' => ['style' => 'doors', 'panel' => 'bg', 'trim' => 'accent', 'ink' => 'accent-light'],
 ];

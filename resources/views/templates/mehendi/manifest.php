@@ -44,4 +44,7 @@ return [
     ],
 
     'demo' => ['music' => 'santoor-utsav'],
+
+    // Opening cover: style + palette colour names (see InvitationRenderer::opener).
+    'opener' => ['style' => 'envelope', 'panel' => 'primary', 'trim' => 'accent', 'ink' => 'panel'],
 ];

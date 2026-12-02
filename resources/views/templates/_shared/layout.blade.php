@@ -56,6 +56,7 @@
     <style>:root{@foreach ($cssVars as $name => $value){{ $name }}:{{ $value }};@endforeach}</style>
 </head>
 <body class="inv @yield('body_class')">
+    @include('templates._shared.parts.opener')
     @if ($preview)
         <div class="inv-preview-banner" role="note">
             {{ __('builder.preview_banner') }} ·
@@ -82,6 +83,19 @@
             <a href="{{ $orderUrl }}" target="_blank" rel="noopener">{{ __('order.cta') }}</a>
         </div>
     @endif
+
+    {{-- Akshata: guests shower rice and petals on the couple (invitation.js draws the particles). --}}
+    <button type="button" class="inv-akshata-btn is-compact" data-akshata aria-label="{{ __('invitation.akshata.button') }}">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M6 24h36a18 14 0 0 1-36 0z" fill="currentColor" opacity=".9"/>
+            <path d="M10 24c2-5 8-8 14-8s12 3 14 8" fill="none" stroke="currentColor" stroke-width="2"/>
+            @foreach ([[17, 18], [22, 15], [27, 16], [32, 19], [20, 21], [26, 20], [14, 21], [30, 22]] as [$x, $y])
+                <ellipse cx="{{ $x }}" cy="{{ $y }}" rx="2.2" ry="1.2" fill="#fff4d6" transform="rotate({{ ($x * 7) % 60 - 30 }} {{ $x }} {{ $y }})"/>
+            @endforeach
+        </svg>
+        <span class="inv-akshata-label">{{ __('invitation.akshata.button') }}</span>
+    </button>
+    <p class="inv-akshata-toast" data-akshata-toast role="status" hidden>{{ __('invitation.akshata.thanks') }}</p>
 
     @if ($gallery->isNotEmpty())
         <dialog class="inv-lightbox" id="inv-lightbox" aria-label="{{ __('invitation.headings.gallery') }}">

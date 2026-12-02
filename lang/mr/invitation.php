@@ -63,4 +63,16 @@ return [
         'play' => 'संगीत सुरू करा',
         'pause' => 'संगीत थांबवा',
     ],
+    // Opening cover ("tap to open") and the akshata blessing shower.
+    'opener' => [
+        'shri' => '॥ श्री गणेशाय नमः ॥',
+        'dear' => 'प्रिय',
+        'invite' => 'आपणास सस्नेह निमंत्रण',
+        'open' => 'निमंत्रण उघडा',
+        'hint' => 'उघडण्यासाठी स्पर्श करा',
+    ],
+    'akshata' => [
+        'button' => 'अक्षता टाका',
+        'thanks' => 'आपले आशीर्वाद वधू-वरांपर्यंत पोहोचले! 🙏',
+    ],
 ];

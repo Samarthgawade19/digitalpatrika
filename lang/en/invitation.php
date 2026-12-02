@@ -61,4 +61,15 @@ return [
         'play' => 'Play music',
         'pause' => 'Pause music',
     ],
+    'opener' => [
+        'shri' => '॥ Shri Ganeshaya Namah ॥',
+        'dear' => 'Dear',
+        'invite' => 'you are warmly invited',
+        'open' => 'Open invitation',
+        'hint' => 'Tap to open',
+    ],
+    'akshata' => [
+        'button' => 'Shower blessings',
+        'thanks' => 'Your blessings reached the couple! 🙏',
+    ],
 ];

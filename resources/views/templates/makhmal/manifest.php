@@ -47,4 +47,7 @@ return [
 
     // Public template demo: background music from public/demo/music.
     'demo' => ['music' => 'santoor-utsav'],
+
+    // Opening cover: style + palette colour names (see InvitationRenderer::opener).
+    'opener' => ['style' => 'curtain', 'panel' => 'velvet', 'trim' => 'gold', 'ink' => 'ivory'],
 ];

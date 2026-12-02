@@ -1,13 +1,115 @@
 /**
  * Public invitation runtime (vanilla JS, no framework, a few KB).
- * Features: countdown, background video care, music toggle, scroll reveal,
- * gallery lightbox, scroll hint. Every feature degrades gracefully without JS.
+ * Features: opening cover (with ?to= guest name), akshata blessing shower, countdown,
+ * background video care, music toggle, scroll reveal, gallery lightbox, scroll hint.
+ * Every feature degrades gracefully without JS (the cover is only shown when JS runs).
  */
 const DEVANAGARI = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
 const toDevanagari = (n) => String(n).padStart(2, '0').replace(/\d/g, (d) => DEVANAGARI[d]);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 document.documentElement.classList.add('js'); // also set inline in <head> to avoid a flash
+
+/* ---------- Opening cover: doors / curtain / envelope, personalised with ?to=Guest ---------- */
+function initOpener() {
+    const opener = document.querySelector('[data-opener]');
+    if (!opener) return;
+    const root = document.documentElement;
+
+    // Guest name is untrusted input: textContent only, whitespace-collapsed, max 60 characters.
+    const guest = (new URLSearchParams(window.location.search).get('to') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (guest) {
+        opener.querySelector('[data-opener-guest-name]').textContent = guest;
+        opener.querySelector('[data-opener-guest]').hidden = false;
+    }
+
+    // Same visit, same page: don't make the guest open it again after a reload.
+    const key = `inv-opened:${window.location.pathname}`;
+    let seen = false;
+    try { seen = sessionStorage.getItem(key) === '1'; } catch { /* storage blocked */ }
+    if (seen && !guest) { opener.classList.add('is-gone'); return; }
+
+    root.classList.add('inv-locked');
+    const open = () => {
+        if (opener.classList.contains('is-opening')) return;
+        try { sessionStorage.setItem(key, '1'); } catch { /* storage blocked */ }
+        opener.classList.add('is-opening');
+
+        // Opening is a user gesture, so phones allow the music to start now.
+        const audio = document.getElementById('inv-music');
+        if (audio && audio.dataset.autoplay === '1' && audio.paused) audio.play().catch(() => {});
+
+        setTimeout(() => {
+            root.classList.remove('inv-locked');
+            root.classList.add('inv-entering');
+            window.dispatchEvent(new CustomEvent('inv:opened'));
+        }, reducedMotion ? 50 : 850);
+        setTimeout(() => opener.classList.add('is-gone'), reducedMotion ? 350 : 2700);
+        setTimeout(() => root.classList.remove('inv-entering'), 4500);
+    };
+
+    opener.querySelector('[data-opener-open]').addEventListener('click', open);
+    opener.addEventListener('click', (e) => { if (!e.target.closest('.inv-op-card')) open(); });
+    opener.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(); });
+    opener.querySelector('[data-opener-open]').focus({ preventScroll: true });
+}
+
+/* ---------- Akshata: guests shower rice grains and petals on the couple ---------- */
+function initAkshata() {
+    const btn = document.querySelector('[data-akshata]');
+    if (!btn) return;
+    const toast = document.querySelector('[data-akshata-toast]');
+    const grains = ['#fff4d6', '#fbe7b0', '#ffffff', '#f6d77a', '#e9b23a', '#d6283f'];
+    const petals = ['#e8344e', '#f06b8c', '#ff9f1c', '#d81b60', '#ffd23f', '#ff6f3c'];
+    const pick = (list) => list[Math.floor(Math.random() * list.length)];
+    const rand = (min, max) => min + Math.random() * (max - min);
+
+    const shower = (count) => {
+        if (reducedMotion) return;
+        const layer = document.createElement('div');
+        layer.className = 'inv-akshata-layer';
+        layer.setAttribute('aria-hidden', 'true');
+        for (let i = 0; i < count; i++) {
+            const p = document.createElement('span');
+            const petal = Math.random() < 0.35;
+            p.className = `inv-akshata-p ${petal ? 'petal' : 'grain'}`;
+            p.style.setProperty('--x', `${rand(-2, 100)}vw`);
+            p.style.setProperty('--dx', `${rand(-70, 70)}px`);
+            p.style.setProperty('--r', `${rand(-600, 600)}deg`);
+            p.style.setProperty('--d', `${rand(2.2, 4.2)}s`);
+            p.style.setProperty('--delay', `${rand(0, 0.9)}s`);
+            p.style.setProperty('--c', petal ? pick(petals) : pick(grains));
+            layer.appendChild(p);
+        }
+        document.body.appendChild(layer);
+        setTimeout(() => layer.remove(), 6000);
+    };
+
+    let toastTimer;
+    btn.addEventListener('click', () => {
+        shower(90);
+        if (navigator.vibrate) navigator.vibrate(25);
+        btn.classList.add('is-compact');
+        if (toast) {
+            toast.hidden = true;
+            void toast.offsetWidth; // restart the CSS animation
+            toast.hidden = false;
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.hidden = true; }, 3300);
+        }
+    });
+    // A welcome shower as the cover opens, and the button introduces itself for a few seconds
+    // (an icon the rest of the time, so it never covers the invitation).
+    let used = false;
+    btn.addEventListener('click', () => { used = true; }, { once: true });
+    const introduce = () => {
+        shower(45);
+        btn.classList.remove('is-compact');
+        setTimeout(() => btn.classList.add('is-compact'), 4500);
+    };
+    if (document.querySelector('[data-opener]:not(.is-gone)')) window.addEventListener('inv:opened', introduce, { once: true });
+    else setTimeout(() => { if (!used) { btn.classList.remove('is-compact'); setTimeout(() => btn.classList.add('is-compact'), 4500); } }, 1500);
+}
 
 /* ---------- Countdown (target is an absolute ISO-8601 time with offset, e.g. +05:30) ---------- */
 function initCountdowns() {
@@ -150,6 +252,8 @@ function initShareTracking() {
     });
 }
 
+initOpener();
+initAkshata();
 initCountdowns();
 initShareTracking();
 initBackgroundVideos();
