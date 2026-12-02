@@ -1,0 +1,388 @@
+/*
+ * पेशवाई (Maratha / Peshwa heritage) template.
+ * Hero: the Dilli Darwaza of Shaniwarwada (stone bastions, kangura battlements, bhagwa jaripatka flags,
+ * teak arch with brass studs, open spiked doors) with the couple seen through the arch.
+ * Page: carved teak grain (--page), fort-parapet section crowns, teak door-panel event cards with brass bosses,
+ * brass-stud countdown, Peshwa-daftar parchment letters with a ॥ श्री ॥ seal, shela cloth family cards.
+ * No letter-spacing anywhere (it breaks Devanagari conjuncts).
+ */
+@import './_shared.css';
+
+.tpl-peshwai {
+    --display: 'Laila', 'Tiro Devanagari Marathi', serif;
+    --serif: 'Tiro Devanagari Marathi', 'Laila', serif;
+    --sans: 'Mukta', 'Noto Sans Devanagari', sans-serif;
+    --brassg: linear-gradient(100deg, var(--brass-deep) 0%, var(--brass) 22%, var(--brass-light) 44%, var(--brass) 64%, var(--brass-deep) 86%, var(--brass) 100%);
+    --brass-text: linear-gradient(180deg, var(--brass-light) 0%, #fffaf0 30%, var(--brass-light) 52%, var(--brass) 78%, var(--brass-light) 100%);
+    --woodg: linear-gradient(180deg, color-mix(in srgb, var(--wood) 85%, #fff 15%), var(--wood) 40%, var(--wood-deep));
+    --grain: repeating-linear-gradient(91deg, rgba(0, 0, 0, .12) 0 1px, transparent 1px 7px, rgba(255, 255, 255, .04) 7px 8px, transparent 8px 19px, rgba(0, 0, 0, .08) 19px 21px, transparent 21px 33px);
+    --stud: radial-gradient(circle at 38% 34%, var(--brass-light) 0 18%, var(--brass) 40%, var(--brass-deep) 68%, transparent 72%);
+    --gate-arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 292' preserveAspectRatio='none'%3E%3Cpath d='M0 292V72C0 40 30 16 80 0 130 16 160 40 160 72V292Z'/%3E%3C/svg%3E");
+    --win-arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cpath d='M0 130V46C0 22 24 8 50 0 76 8 100 22 100 46V130Z'/%3E%3C/svg%3E");
+    --kangura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='18'%3E%3Cpath d='M2 18V11Q11-3 20 11V18Z'/%3E%3C/svg%3E");
+    --flag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='46'%3E%3Cpath d='M4 2h2.4v44H4z'/%3E%3Cpath d='M7 4L42 13 23 18 42 24 7 32Z'/%3E%3C/svg%3E");
+    --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='22'%3E%3Cpath d='M8 10h70M142 10h70M8 13h70M142 13h70' stroke='%23000' stroke-width='1.1'/%3E%3Ccircle cx='4' cy='11.5' r='3.5'/%3E%3Ccircle cx='216' cy='11.5' r='3.5'/%3E%3Ccircle cx='88' cy='11.5' r='4.5'/%3E%3Ccircle cx='132' cy='11.5' r='4.5'/%3E%3Cpath d='M110 0l11 11.5-11 11.5-11-11.5z'/%3E%3C/svg%3E");
+    background: var(--page-deep);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* ---------- Carved teak background ---------- */
+.pw-wood { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+        radial-gradient(ellipse 110% 70% at 50% 0%, color-mix(in srgb, var(--page-light) 45%, transparent), transparent 65%),
+        radial-gradient(ellipse 120% 60% at 50% 110%, var(--page-deep), transparent 70%),
+        var(--grain),
+        var(--page);
+}
+
+/* ---------- Shared art ---------- */
+.pw-f-stone { fill: var(--stone); }
+.pw-f-stone-deep { fill: var(--stone-deep); }
+.pw-f-shade { fill: #000; opacity: .16; }
+.pw-f-arch-shade { fill: #000; opacity: .12; }
+.pw-f-dark { fill: var(--wood-deep); }
+.pw-f-wood { fill: var(--wood); }
+.pw-f-brass { fill: var(--brass); }
+.pw-f-brass-light { fill: var(--brass-light); }
+.pw-f-brass-deep { fill: var(--brass-deep); }
+.pw-f-bhagwa { fill: var(--bhagwa); }
+.pw-f-iron { fill: #2a2a2e; }
+.pw-f-pagadi { fill: var(--bhagwa-deep); }
+.pw-f-pagadi-light { fill: var(--bhagwa); }
+.pw-f-pearl { fill: #fffaf0; }
+.pw-f-ruby { fill: #c0162e; }
+.pw-f-emerald { fill: #138a4e; }
+.pw-f-leaf { fill: #2f8a3a; }
+.pw-f-coconut { fill: #8a5a2b; }
+.pw-s-iron, .pw-s-joint, .pw-s-carve, .pw-s-wood, .pw-s-brass, .pw-s-stud, .pw-s-pagadi, .pw-s-coconut, .pw-s-bhagwa { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pw-s-iron { stroke: #2a2a2e; }
+.pw-s-joint { stroke: var(--stone-deep); opacity: .55; }
+.pw-s-carve { stroke: var(--stone-deep); }
+.pw-s-wood { stroke: var(--wood); stroke-linecap: butt; }
+.pw-s-brass { stroke: var(--brass); }
+.pw-s-stud { stroke: var(--brass-light); }
+.pw-s-pagadi { stroke: var(--bhagwa-deep); }
+.pw-s-coconut { stroke: #5a3a1a; }
+.pw-s-bhagwa { stroke: var(--bhagwa); }
+.pw-flag { transform-box: fill-box; transform-origin: 0 50%; animation: pw-flutter 2.8s ease-in-out infinite alternate; }
+.pw-flag-r { transform-origin: 100% 50%; animation-delay: -1.4s; }
+@keyframes pw-flutter { 0% { transform: skewY(-4deg) scaleX(.94); } 50% { transform: skewY(3deg) scaleX(1); } 100% { transform: skewY(-2deg) scaleX(.97); } }
+.pw-pagadi, .pw-nath, .pw-kalash { display: block; overflow: visible; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); }
+
+/* ---------- Hero: the gateway ---------- */
+.pw-hero {
+    min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column; text-align: center;
+    background:
+        linear-gradient(180deg, color-mix(in srgb, var(--bhagwa) 55%, var(--page-deep)) 0%, color-mix(in srgb, var(--bhagwa-deep) 40%, var(--page)) 28%, var(--page) 52%, var(--page-deep) 100%);
+}
+body:has(.inv-order-bar) .pw-hero { min-height: calc(100svh - 66px); }
+.pw-hero-sky {
+    position: absolute; inset: 0 0 auto; height: 50%; pointer-events: none;
+    background: radial-gradient(ellipse 50% 50% at 50% 34%, color-mix(in srgb, var(--brass-light) 70%, transparent) 0 8%, color-mix(in srgb, var(--bhagwa) 30%, transparent) 45%, transparent 100%);
+}
+.pw-hero-inner {
+    position: relative; z-index: 1; flex: 1; width: 100%; max-width: 760px; margin: 0 auto;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    padding: 14px 0 26px;
+}
+.pw-gate { position: relative; width: min(100%, 470px); aspect-ratio: 400 / 420; }
+.pw-gate-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .35)); }
+.pw-gate-view {
+    position: absolute; left: 30%; width: 40%; top: 30.48%; bottom: 0; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 30%, var(--page-light), var(--page) 55%, var(--page-deep));
+    -webkit-mask: var(--gate-arch) center / 100% 100% no-repeat; mask: var(--gate-arch) center / 100% 100% no-repeat;
+}
+.pw-gate-view .inv-hero-media { object-position: 50% 20%; }
+.pw-gate-view::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, transparent 72%, color-mix(in srgb, var(--page-deep) 70%, transparent));
+    box-shadow: inset 0 0 16px rgba(0, 0, 0, .55);
+}
+.pw-gate-monogram { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 16%; }
+.pw-mono-pagadi { width: 62%; margin-bottom: 6px; }
+.pw-mono-letters, .pw-initial, .pw-name, .tpl-peshwai .inv-heading, .pw-footer-names {
+    background: var(--brass-text); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.pw-mono-letters { font-family: var(--display); font-weight: 700; font-size: clamp(38px, 11vw, 60px); line-height: 1.25; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .55)); }
+.pw-mono-and { color: var(--brass); font-size: 16px; line-height: 1; }
+.pw-invocation {
+    position: absolute; left: 25%; right: 25%; top: 3.6%; z-index: 2;
+    font-family: var(--serif); font-size: clamp(13px, 3.7vw, 18px); line-height: 1.4; color: var(--ink);
+    text-shadow: 0 0 8px color-mix(in srgb, var(--brass-light) 80%, transparent);
+}
+
+.pw-hero-text { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; padding: 0 14px; }
+.pw-lintel {
+    align-self: stretch; height: 18px; margin: 0 -14px 14px;
+    background: radial-gradient(circle, var(--brass-light) 0 2px, var(--brass-deep) 2.6px 3.4px, transparent 4px) 6px 50% / 26px 18px repeat-x, var(--woodg);
+    box-shadow: 0 2px 0 var(--brass-deep), 0 -2px 0 var(--brass-deep), 0 8px 14px rgba(0, 0, 0, .45);
+}
+.pw-headline { font-family: var(--display); font-weight: 600; color: var(--bhagwa); font-size: 21px; text-shadow: 0 1px 0 rgba(0, 0, 0, .5); }
+.pw-names {
+    display: flex; flex-direction: column; align-items: center;
+    font-family: var(--display); font-weight: 700; line-height: 1.2;
+    font-size: clamp(44px, 12.6vw, 84px); margin: 0 0 2px;
+}
+.pw-name { padding: .06em .08em 0; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .55)); }
+.pw-and { font-family: var(--serif); color: var(--brass-light); font-size: .3em; line-height: 1.3; }
+.pw-tagline { font-family: var(--serif); font-size: clamp(16px, 4.4vw, 21px); color: var(--text); }
+.pw-hero-date { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; }
+.pw-hero-date p {
+    position: relative; display: flex; flex-direction: column; align-items: center; padding: 10px 22px 8px;
+    background: var(--grain), var(--woodg); border-radius: 4px;
+    box-shadow: inset 0 0 0 2px var(--brass), inset 0 0 0 5px var(--wood-deep), inset 0 0 0 6px var(--brass-deep), 0 10px 22px rgba(0, 0, 0, .45);
+    font-family: var(--display); font-size: 18px; font-weight: 700; color: var(--brass-light); line-height: 1.5;
+}
+.pw-hero-date p::before {
+    content: ''; position: absolute; inset: 3px; pointer-events: none;
+    background: var(--stud) 0 0 / 10px 10px no-repeat, var(--stud) 100% 0 / 10px 10px no-repeat, var(--stud) 0 100% / 10px 10px no-repeat, var(--stud) 100% 100% / 10px 10px no-repeat;
+}
+.pw-hero-time { font-family: var(--sans); font-weight: 500; font-size: 16px; color: var(--text); }
+.pw-kalash-date { width: 40px; flex: none; }
+
+@media (min-width: 1000px) {
+    .pw-hero { background: linear-gradient(180deg, color-mix(in srgb, var(--bhagwa) 55%, var(--page-deep)) 0%, color-mix(in srgb, var(--bhagwa-deep) 40%, var(--page)) 45%, var(--page) 82%, var(--page-deep) 100%); }
+    .pw-hero::after {
+        content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; z-index: 2;
+        background: radial-gradient(circle, var(--brass-light) 0 2px, var(--brass-deep) 2.6px 3.4px, transparent 4px) 6px 50% / 26px 18px repeat-x, var(--woodg);
+        box-shadow: 0 -2px 0 var(--brass-deep), 0 -8px 14px rgba(0, 0, 0, .35);
+    }
+    .pw-hero-inner { max-width: 1180px; flex-direction: row; align-items: center; justify-content: center; gap: 48px; padding: 40px 32px 18px; }
+    .pw-gate { width: 520px; flex: none; align-self: flex-end; }
+    .pw-hero-text { width: 480px; padding: 0; }
+    .pw-lintel { margin: 0 0 18px; }
+    .pw-names { font-size: 80px; }
+    .pw-headline { color: var(--brass-light); }
+}
+
+/* ---------- Generic sections ---------- */
+.tpl-peshwai .inv-section { position: relative; text-align: center; padding: 70px 20px 56px; }
+.tpl-peshwai .inv-section::before {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 22px;
+    background: linear-gradient(180deg, transparent 0 17px, var(--brass-deep) 17px 19px, transparent 19px), var(--brassg);
+    -webkit-mask: var(--kangura) center top / 22px 18px repeat-x, linear-gradient(#000, #000) 0 18px / 100% 4px no-repeat;
+    mask: var(--kangura) center top / 22px 18px repeat-x, linear-gradient(#000, #000) 0 18px / 100% 4px no-repeat;
+    opacity: .7;
+}
+.tpl-peshwai .inv-heading {
+    position: relative; font-family: var(--display); font-weight: 700;
+    font-size: clamp(30px, 8.4vw, 44px); line-height: 1.4; margin: 0 auto 30px; padding-top: 46px;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .45));
+}
+.tpl-peshwai .inv-heading::before {
+    content: ''; position: absolute; left: 50%; top: 0; width: 44px; height: 46px; margin-left: -12px;
+    background: linear-gradient(90deg, var(--brass-deep) 0 7px, var(--bhagwa) 7px);
+    -webkit-mask: var(--flag) center / contain no-repeat; mask: var(--flag) center / contain no-repeat;
+}
+.tpl-peshwai .inv-heading::after {
+    content: ''; display: block; width: 220px; max-width: 100%; height: 22px; margin: 6px auto 0;
+    background: var(--brassg); -webkit-mask: var(--orn) center / contain no-repeat; mask: var(--orn) center / contain no-repeat;
+}
+.tpl-peshwai .inv-btn, .pw-event-map {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; padding: 10px 26px; border-radius: 4px;
+    background: linear-gradient(180deg, var(--bhagwa), var(--bhagwa-deep)); color: #fff; text-decoration: none; font-weight: 600;
+    box-shadow: 0 0 0 2px var(--brass), 0 0 0 4px var(--wood-deep), 0 8px 18px rgba(0, 0, 0, .35);
+}
+
+/* ---------- Parchment letter (patra) with a seal ---------- */
+.pw-patra {
+    position: relative; max-width: 600px; margin: 34px auto 0; padding: 50px 24px 34px; color: var(--ink);
+    background:
+        radial-gradient(ellipse at 20% 15%, rgba(160, 110, 40, .14), transparent 45%),
+        radial-gradient(ellipse at 85% 90%, rgba(160, 110, 40, .16), transparent 40%),
+        radial-gradient(ellipse at 50% 50%, #fffdf6, var(--parchment) 75%);
+    box-shadow: inset 0 0 0 7px var(--parchment), inset 0 0 0 8px color-mix(in srgb, var(--bhagwa-deep) 65%, transparent), inset 0 0 0 11px var(--parchment), inset 0 0 0 12px color-mix(in srgb, var(--bhagwa-deep) 40%, transparent), inset 0 0 40px rgba(140, 90, 30, .25), 0 16px 34px rgba(0, 0, 0, .5);
+}
+.pw-patra::before, .pw-patra::after {
+    content: ''; position: absolute; left: -6px; right: -6px; height: 14px; border-radius: 7px;
+    background: var(--grain), var(--woodg); box-shadow: 0 0 0 1.5px var(--brass-deep), 0 4px 8px rgba(0, 0, 0, .4);
+}
+.pw-patra::before { top: -7px; }
+.pw-patra::after { bottom: -7px; }
+.pw-seal {
+    position: absolute; left: 50%; top: -30px; z-index: 1; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%;
+    display: grid; place-items: center; padding-top: 3px;
+    font-family: var(--serif); font-size: 15px; line-height: 1; color: var(--brass-light);
+    background: radial-gradient(circle at 35% 30%, var(--bhagwa), var(--bhagwa-deep) 70%);
+    box-shadow: 0 0 0 3px var(--brass), 0 0 0 5px var(--bhagwa-deep), 0 0 0 6px var(--brass-light), 0 6px 12px rgba(0, 0, 0, .4);
+}
+.pw-patra .inv-heading { padding-top: 0; filter: none; background: none; color: var(--bhagwa-deep); margin-bottom: 18px; }
+.pw-patra .inv-heading::before { display: none; }
+.pw-patra .inv-heading::after { background: var(--brass-deep); }
+.pw-shloka { text-wrap: pretty; font-family: var(--serif); font-size: 19px; line-height: 1.95; color: var(--bhagwa-deep); }
+.pw-intro-text { margin-top: 16px; font-family: var(--serif); font-size: clamp(17px, 4.6vw, 21px); line-height: 1.95; }
+.pw-muhurat-date { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 6.8vw, 34px); line-height: 1.5; color: var(--bhagwa-deep); }
+.pw-muhurat-time { font-size: 19px; font-weight: 600; margin-top: 2px; }
+.pw-muhurat-venue { margin-top: 8px; font-family: var(--serif); font-size: 18px; }
+.pw-message .inv-message { max-width: 620px; margin: 0 auto; font-family: var(--serif); font-size: clamp(17px, 4.6vw, 21px); line-height: 1.95; }
+.pw-message .inv-closing-label { margin-top: 24px; color: var(--bhagwa-deep); font-size: 15px; font-weight: 600; }
+.pw-message .inv-closing { font-family: var(--display); font-weight: 700; font-size: clamp(21px, 5.8vw, 28px); line-height: 1.45; }
+
+/* ---------- Couple ---------- */
+.pw-frame {
+    position: relative; margin: 0 auto; padding: 12px; background: var(--grain), var(--woodg);
+    box-shadow: inset 0 0 0 2px var(--brass), 0 0 0 2px var(--wood-deep), 0 16px 32px rgba(0, 0, 0, .5);
+}
+.pw-frame::after {
+    content: ''; position: absolute; inset: 1px; pointer-events: none;
+    background: var(--stud) 0 0 / 12px 12px no-repeat, var(--stud) 100% 0 / 12px 12px no-repeat, var(--stud) 0 100% / 12px 12px no-repeat, var(--stud) 100% 100% / 12px 12px no-repeat;
+}
+.pw-frame img { width: 100%; height: 100%; object-fit: cover; box-shadow: 0 0 0 2px var(--brass-deep); }
+.pw-couple-photo { max-width: 340px; margin-bottom: 40px; }
+.pw-couple-photo img { aspect-ratio: 4 / 5; }
+.pw-couple-grid { display: grid; gap: 14px; max-width: 980px; margin: 0 auto; }
+@media (min-width: 820px) { .pw-couple-grid { grid-template-columns: 1fr auto 1fr; align-items: start; gap: 24px; } }
+.pw-person-crest { width: 64px; height: 50px; margin: 0 auto -4px; position: relative; z-index: 1; }
+.pw-window { position: relative; width: 164px; aspect-ratio: 100 / 130; margin: 0 auto 16px; filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .5)); }
+.pw-window::before, .pw-window-inner { -webkit-mask: var(--win-arch) center / 100% 100% no-repeat; mask: var(--win-arch) center / 100% 100% no-repeat; }
+.pw-window::before { content: ''; position: absolute; inset: 0; background: var(--grain), var(--woodg); }
+.pw-window::after {
+    content: ''; position: absolute; inset: 6px; pointer-events: none; background: var(--brassg);
+    -webkit-mask: var(--win-arch) center / 100% 100% no-repeat; mask: var(--win-arch) center / 100% 100% no-repeat;
+}
+.pw-window-inner {
+    position: absolute; inset: 9px; z-index: 1; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 35%, var(--page-light), var(--page) 60%, var(--page-deep));
+}
+.pw-window-inner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.pw-initial { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 24px; font-family: var(--display); font-weight: 700; font-size: 70px; line-height: 1.2; }
+.pw-person-role {
+    display: inline-block; padding: 0 16px; border-radius: 3px; background: linear-gradient(180deg, var(--bhagwa), var(--bhagwa-deep)); color: #fff;
+    font-size: 15px; font-weight: 600; box-shadow: 0 0 0 1.5px var(--brass);
+}
+.pw-person-name { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 7vw, 34px); line-height: 1.4; color: var(--brass-light); margin-top: 8px; }
+.pw-person-about { max-width: 320px; margin: 2px auto 0; font-size: 16px; opacity: .92; }
+.pw-couple-and { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--brass-light); font-family: var(--serif); font-size: 20px; }
+.pw-kalash-xs { width: 40px; }
+@media (min-width: 820px) { .pw-couple-and { margin-top: 110px; } }
+
+/* ---------- Countdown: brass door studs on a teak beam ---------- */
+.tpl-peshwai .inv-countdown {
+    max-width: 520px; margin: 0 auto; padding: 22px 10px 18px;
+    background: var(--grain), var(--woodg); border-radius: 6px;
+    box-shadow: inset 0 0 0 2px var(--brass-deep), inset 0 0 0 6px var(--wood-deep), inset 0 0 0 7px var(--brass-deep), 0 14px 28px rgba(0, 0, 0, .45);
+}
+.tpl-peshwai .inv-countdown-grid { gap: 8px; flex-wrap: nowrap; }
+.tpl-peshwai .inv-countdown-unit { width: 76px; gap: 6px; }
+.tpl-peshwai .inv-countdown-num {
+    display: grid; place-items: center; width: 66px; height: 66px; border-radius: 50%; padding-top: 4px;
+    font-family: var(--display); font-weight: 700; font-size: 25px; line-height: 1; color: var(--ink);
+    background: radial-gradient(circle at 36% 30%, #fffaf0 0 6%, var(--brass-light) 18%, var(--brass) 48%, var(--brass-deep) 86%);
+    box-shadow: 0 0 0 3px var(--wood-deep), 0 0 0 4px var(--brass-deep), 0 6px 10px rgba(0, 0, 0, .55), inset 0 -4px 6px rgba(0, 0, 0, .25);
+}
+.tpl-peshwai .inv-countdown-label { font-size: 14px; font-weight: 600; color: var(--brass-light); }
+.tpl-peshwai .inv-countdown-done { font-family: var(--serif); font-size: 19px; color: var(--brass-light); }
+@media (min-width: 640px) {
+    .tpl-peshwai .inv-countdown-grid { gap: 26px; }
+    .tpl-peshwai .inv-countdown-unit { width: 92px; }
+    .tpl-peshwai .inv-countdown-num { width: 84px; height: 84px; font-size: 32px; }
+}
+
+/* ---------- Events: teak door panels ---------- */
+.pw-events { display: grid; gap: 22px; max-width: 1060px; margin: 0 auto; }
+@media (min-width: 760px) { .pw-events { grid-template-columns: repeat(2, 1fr); } }
+.pw-event {
+    position: relative; padding: 12px; border-radius: 4px; background: var(--grain), var(--woodg);
+    box-shadow: inset 0 0 0 1.5px var(--brass-deep), 0 14px 28px rgba(0, 0, 0, .5);
+}
+.pw-event::after {
+    content: ''; position: absolute; inset: 1px; pointer-events: none;
+    background: var(--stud) 0 0 / 11px 11px no-repeat, var(--stud) 100% 0 / 11px 11px no-repeat, var(--stud) 0 100% / 11px 11px no-repeat, var(--stud) 100% 100% / 11px 11px no-repeat,
+        var(--stud) 50% 0 / 11px 11px no-repeat, var(--stud) 50% 100% / 11px 11px no-repeat;
+}
+.pw-event-panel {
+    height: 100%; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 22px 16px 24px;
+    background: var(--grain), linear-gradient(180deg, var(--wood-deep), color-mix(in srgb, var(--wood) 70%, var(--wood-deep)));
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, .55), inset 0 0 0 1px color-mix(in srgb, var(--brass) 50%, transparent), 0 1px 0 rgba(255, 255, 255, .12);
+}
+.pw-event-icon {
+    display: grid; place-items: center; width: 70px; height: 70px; margin-bottom: 8px; border-radius: 50%; color: var(--ink);
+    background: radial-gradient(circle at 36% 30%, var(--brass-light), var(--brass) 50%, var(--brass-deep));
+    box-shadow: 0 0 0 3px var(--wood-deep), 0 0 0 5px var(--bhagwa), 0 6px 12px rgba(0, 0, 0, .5);
+}
+.pw-event-icon .inv-icon { width: 38px; height: 38px; }
+.pw-event-title { font-family: var(--display); font-weight: 700; font-size: 25px; line-height: 1.4; color: var(--bhagwa); }
+.pw-event-when { font-family: var(--display); font-weight: 600; font-size: 17px; color: var(--brass-light); }
+.pw-event-time { font-size: 16px; font-weight: 500; }
+.pw-event-venue { font-family: var(--serif); font-size: 16px; margin-top: 4px; }
+.pw-event-desc { font-size: 15px; opacity: .88; max-width: 320px; }
+.pw-event-map { margin-top: 12px; padding: 6px 18px; font-size: 15px; }
+
+/* ---------- Venue / map / video ---------- */
+.tpl-peshwai .inv-venue-name { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 6.4vw, 32px); line-height: 1.45; color: var(--brass-light); }
+.tpl-peshwai .inv-venue-address { max-width: 520px; margin: 4px auto 0; font-family: var(--serif); opacity: .92; }
+.tpl-peshwai .inv-s-map { padding-top: 56px; }
+.tpl-peshwai .inv-map, .tpl-peshwai .inv-video {
+    max-width: 900px; margin: 0 auto; border: 10px solid var(--wood);
+    box-shadow: inset 0 0 0 1px var(--brass), 0 0 0 2px var(--brass), 0 0 0 4px var(--wood-deep), 0 16px 32px rgba(0, 0, 0, .5);
+}
+
+/* ---------- Gallery: teak frames with brass corners ---------- */
+.tpl-peshwai .inv-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 1000px; margin: 0 auto; }
+.tpl-peshwai .inv-gallery-item {
+    position: relative; aspect-ratio: 3 / 4; padding: 7px; background: var(--grain), var(--woodg);
+    box-shadow: inset 0 0 0 1.5px var(--brass), 0 10px 20px rgba(0, 0, 0, .45);
+}
+.tpl-peshwai .inv-gallery-item::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: var(--stud) 0 0 / 9px 9px no-repeat, var(--stud) 100% 0 / 9px 9px no-repeat, var(--stud) 0 100% / 9px 9px no-repeat, var(--stud) 100% 100% / 9px 9px no-repeat;
+}
+.tpl-peshwai .inv-gallery-item:first-child { grid-column: span 2; aspect-ratio: 16 / 11; }
+.tpl-peshwai .inv-gallery-item:last-child:nth-child(even) { grid-column: span 2; aspect-ratio: 16 / 11; }
+@media (min-width: 768px) {
+    .tpl-peshwai .inv-gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+    .tpl-peshwai .inv-gallery .inv-gallery-item { width: calc(25% - 12px); aspect-ratio: 3 / 4; }
+}
+
+/* ---------- Family: shela cloths ---------- */
+.tpl-peshwai .inv-family { display: grid; gap: 24px; max-width: 900px; margin: 0 auto; }
+@media (min-width: 768px) { .tpl-peshwai .inv-family { grid-template-columns: 1fr 1fr; } }
+.tpl-peshwai .inv-family-side {
+    position: relative; padding: 34px 20px 36px;
+    background:
+        linear-gradient(180deg, transparent 0 8px, var(--brass) 8px 10px, transparent 10px 13px, var(--brass) 13px 18px, transparent 18px 21px, var(--brass) 21px 22px, transparent 22px) top / 100% 30px no-repeat,
+        linear-gradient(0deg, transparent 0 8px, var(--brass) 8px 10px, transparent 10px 13px, var(--brass) 13px 18px, transparent 18px 21px, var(--brass) 21px 22px, transparent 22px) bottom / 100% 30px no-repeat,
+        linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .07) 48%, transparent 62%),
+        var(--shela);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, .45);
+}
+.tpl-peshwai .inv-family-title {
+    display: inline-block; padding: 0 18px; border-radius: 3px; background: var(--parchment); color: var(--ink);
+    font-family: var(--display); font-weight: 700; font-size: 18px; margin-bottom: 12px; box-shadow: 0 0 0 2px var(--brass);
+}
+.tpl-peshwai .inv-family-list { list-style: none; padding: 0; margin: 0; }
+.tpl-peshwai .inv-family-list li + li { margin-top: 14px; }
+.tpl-peshwai .inv-family-relation { display: block; font-size: 14px; color: var(--brass-light); font-weight: 600; }
+.tpl-peshwai .inv-family-names { display: block; font-family: var(--display); font-weight: 600; font-size: 18px; color: #fff; }
+.tpl-peshwai .inv-family-note { font-size: 15px; opacity: .88; }
+
+/* ---------- Footer: the fort ---------- */
+.pw-footer {
+    position: relative; overflow: hidden; text-align: center; margin-top: 40px;
+    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bhagwa-deep) 35%, var(--page-deep)) 70%);
+}
+.pw-footer-inner { position: relative; z-index: 1; padding: 30px 20px 16px; }
+.pw-footer-pagadi { width: 84px; margin: 0 auto 10px; }
+.pw-footer-label { color: var(--brass); font-size: 15px; font-weight: 600; }
+.pw-footer-closing { font-family: var(--serif); font-size: 20px; color: var(--brass-light); margin-bottom: 16px; }
+.pw-footer-names { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 8.4vw, 42px); line-height: 1.45; }
+.pw-footer-names span { font-size: .5em; }
+.pw-footer-date { font-family: var(--display); font-weight: 600; font-size: 16px; opacity: .92; }
+.pw-footer-brand { margin-top: 10px; font-size: 14px; opacity: .8; }
+.pw-footer-brand a { color: var(--brass-light); text-decoration: none; font-weight: 600; }
+.pw-fort-footer { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; padding-bottom: env(safe-area-inset-bottom); }
+
+/* Music button: a brass boss */
+.tpl-peshwai .inv-music-btn { color: var(--ink); background: radial-gradient(circle at 36% 30%, var(--brass-light), var(--brass) 55%, var(--brass-deep)); box-shadow: 0 0 0 2px var(--wood-deep), 0 0 0 4px var(--bhagwa), 0 6px 16px rgba(0, 0, 0, .45); }
+
+@media (min-width: 900px) {
+    .tpl-peshwai .inv-section { padding-top: 92px; padding-bottom: 74px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pw-flag { animation: none; }
+}

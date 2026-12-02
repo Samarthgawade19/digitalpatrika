@@ -34,14 +34,15 @@ class InvitationCrudTest extends TestCase
             ->get(route('invitations.create'))
             ->assertOk()
             ->assertSee('पारंपरिक')
-            ->assertSee('आधुनिक')
+            ->assertSee('पेशवाई')
+            ->assertDontSee('आधुनिक') // hidden by the seeder
             ->assertDontSee('राजेशाही');
     }
 
     public function test_customer_can_create_invitation_with_selected_template(): void
     {
         $user = User::factory()->create();
-        $template = Template::where('key', 'adhunik')->first();
+        $template = Template::where('key', 'mangal')->first();
 
         $response = $this->actingAs($user)->post(route('invitations.store'), [
             'template_id' => $template->id,
@@ -68,7 +69,7 @@ class InvitationCrudTest extends TestCase
     public function test_new_invitation_gets_sections_in_template_order(): void
     {
         $user = User::factory()->create();
-        $template = Template::where('key', 'adhunik')->first();
+        $template = Template::where('key', 'kokan')->first();
 
         $this->actingAs($user)->post(route('invitations.store'), [
             'template_id' => $template->id, 'bride_name_mr' => 'नेहा', 'groom_name_mr' => 'अमित',
@@ -77,7 +78,7 @@ class InvitationCrudTest extends TestCase
         $sections = Invitation::first()->sections;
         $this->assertCount(count(SectionType::cases()), $sections);
         $this->assertSame(SectionType::Hero, $sections->first()->section_type);
-        $this->assertSame(SectionType::Message, $sections[1]->section_type, 'Adhunik puts the message second');
+        $this->assertSame(SectionType::Message, $sections[1]->section_type, 'Kokan puts the message second');
         $this->assertFalse($sections->firstWhere('section_type', SectionType::Rsvp)->enabled);
     }
 

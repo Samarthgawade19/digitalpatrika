@@ -32,6 +32,7 @@ class TemplateSeeder extends Seeder
             ],
             [
                 'key' => 'adhunik',
+                'is_active' => false, // hidden 2026-12-02: owner wants premium-looking designs only
                 'name' => 'Adhunik (Modern)',
                 'name_mr' => 'आधुनिक',
                 'description' => 'Modern, elegant ivory and blush design with a timeline of events.',
@@ -74,6 +75,7 @@ class TemplateSeeder extends Seeder
             ],
             [
                 'key' => 'kamal',
+                'is_active' => false, // hidden 2026-12-02: owner wants premium-looking designs only
                 'name' => 'Kamal (Lotus)',
                 'name_mr' => 'कमळ',
                 'description' => 'Soft pastel lotus-pond design in blush pink and mint.',
@@ -107,6 +109,7 @@ class TemplateSeeder extends Seeder
             ],
             [
                 'key' => 'phulora',
+                'is_active' => false, // hidden 2026-12-02: owner wants premium-looking designs only
                 'name' => 'Phulora (Floral)',
                 'name_mr' => 'फुलोरा',
                 'description' => 'Fresh white design with large botanical flowers and leaves.',
@@ -162,6 +165,7 @@ class TemplateSeeder extends Seeder
             ],
             [
                 'key' => 'shubhra',
+                'is_active' => false, // hidden 2026-12-02: owner wants premium-looking designs only
                 'name' => 'Shubhra (Minimal)',
                 'name_mr' => 'शुभ्र',
                 'description' => 'Clean, editorial minimal design with big typography and photos.',
@@ -170,6 +174,72 @@ class TemplateSeeder extends Seeder
                 'is_premium' => false,
                 'sort_order' => 13,
                 'sections' => [SectionType::Hero, SectionType::Couple, SectionType::Message, SectionType::WeddingDate, SectionType::Countdown, SectionType::Gallery, SectionType::Events, SectionType::Venue, SectionType::Map, SectionType::Family, SectionType::Music, SectionType::Footer],
+            ],
+            [
+                'key' => 'pichwai',
+                'name' => 'Pichwai (Art)',
+                'name_mr' => 'पिछवाई',
+                'description' => 'Nathdwara Pichwai painting style: lotus pond, cows, kadamba tree and peacock feathers in indigo, pink and gold.',
+                'description_mr' => 'पिछवाई चित्रशैली — कमळ-तळे, गायी, कदंब वृक्ष व मोरपीस; निळा, गुलाबी व सोनेरी रंग.',
+                'default_theme' => [],
+                'is_premium' => true,
+                'sort_order' => 14,
+                'sections' => [SectionType::Hero, SectionType::Introduction, SectionType::Couple, SectionType::WeddingDate, SectionType::Countdown, SectionType::Events, SectionType::Venue, SectionType::Map, SectionType::Gallery, SectionType::Family, SectionType::Message, SectionType::Music, SectionType::Footer],
+            ],
+            [
+                'key' => 'gajraj',
+                'name' => 'Gajraj (Royal Procession)',
+                'name_mr' => 'गजराज',
+                'description' => 'Grand royal procession with caparisoned elephants, ambari, umbrellas and festive red and gold.',
+                'description_mr' => 'शाही वरात — सजवलेले हत्ती, अंबारी, छत्र्या आणि लाल-सोनेरी थाट.',
+                'default_theme' => [],
+                'is_premium' => true,
+                'sort_order' => 15,
+                'sections' => [SectionType::Hero, SectionType::Couple, SectionType::Introduction, SectionType::Countdown, SectionType::Events, SectionType::Venue, SectionType::Map, SectionType::Gallery, SectionType::Family, SectionType::Message, SectionType::Music, SectionType::Footer],
+            ],
+            [
+                'key' => 'peshwai',
+                'name' => 'Peshwai (Maratha Heritage)',
+                'name_mr' => 'पेशवाई',
+                'description' => 'Maratha heritage: Shaniwarwada-style gateway, bhagwa, pheta and brass in saffron and deep green.',
+                'description_mr' => 'पेशवाई थाट — शनिवारवाड्यासारखे प्रवेशद्वार, भगवा, फेटे व पितळी सजावट.',
+                'default_theme' => [],
+                'is_premium' => true,
+                'sort_order' => 16,
+                'sections' => [SectionType::Hero, SectionType::Introduction, SectionType::Couple, SectionType::Family, SectionType::WeddingDate, SectionType::Countdown, SectionType::Events, SectionType::Venue, SectionType::Map, SectionType::Gallery, SectionType::Message, SectionType::Music, SectionType::Footer],
+            ],
+            [
+                'key' => 'mehendi',
+                'name' => 'Mehendi (Henna Lace)',
+                'name_mr' => 'मेंदी',
+                'description' => 'Intricate henna-lace linework in rich henna tones on cream.',
+                'description_mr' => 'मेंदीची नाजूक नक्षी — बारीक रेषांची सुबक व आलिशान रचना.',
+                'default_theme' => [],
+                'is_premium' => true,
+                'sort_order' => 17,
+                'sections' => [SectionType::Hero, SectionType::Couple, SectionType::Message, SectionType::WeddingDate, SectionType::Countdown, SectionType::Events, SectionType::Gallery, SectionType::Venue, SectionType::Map, SectionType::Family, SectionType::Music, SectionType::Footer],
+            ],
+            [
+                'key' => 'makhmal',
+                'name' => 'Makhmal (Velvet)',
+                'name_mr' => 'मखमल',
+                'description' => 'Luxurious wine velvet with pearl strings and gold-foil roses.',
+                'description_mr' => 'मखमली थाट — वाइन रंगाचे मखमल, मोत्यांच्या माळा व सोनेरी गुलाब.',
+                'default_theme' => [],
+                'is_premium' => true,
+                'sort_order' => 18,
+                'sections' => [SectionType::Hero, SectionType::Introduction, SectionType::Couple, SectionType::WeddingDate, SectionType::Countdown, SectionType::Events, SectionType::Gallery, SectionType::Venue, SectionType::Map, SectionType::Family, SectionType::Message, SectionType::Music, SectionType::Footer],
+            ],
+            [
+                'key' => 'sheeshmahal',
+                'name' => 'Sheesh Mahal (Mirror Palace)',
+                'name_mr' => 'शीशमहाल',
+                'description' => 'Mirror-mosaic palace with shimmering glass work, jharokhas and jewel tones.',
+                'description_mr' => 'शीशमहाल — आरशांची चमचमणारी नक्षी, झरोखे व रत्नांसारखे रंग.',
+                'default_theme' => [],
+                'is_premium' => true,
+                'sort_order' => 19,
+                'sections' => [SectionType::Hero, SectionType::Couple, SectionType::Introduction, SectionType::WeddingDate, SectionType::Countdown, SectionType::Events, SectionType::Venue, SectionType::Map, SectionType::Gallery, SectionType::Family, SectionType::Message, SectionType::Music, SectionType::Footer],
             ],
         ];
 

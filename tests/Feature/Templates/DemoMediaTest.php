@@ -85,7 +85,7 @@ class DemoMediaTest extends TestCase
         $this->importSample(['hero', 'couple', 'bride', 'groom', 'gallery-1', 'gallery-2', 'gallery-3']);
         config(['app.debug' => true]);
 
-        foreach (Template::all() as $template) {
+        foreach (Template::where('is_active', true)->get() as $template) {
             $this->get(route('pages.template-demo', $template))->assertOk()->assertSee('demo/photos/', false);
             $this->get(route('pages.template-demo', $template).'?nophotos=1')->assertOk()->assertDontSee('demo/photos/', false);
         }

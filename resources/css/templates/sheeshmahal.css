@@ -1,0 +1,388 @@
+/*
+ * शीशमहाल (Sheesh Mahal, mirror palace) template.
+ * A palace room of thikri mirror mosaic: jewel-tone walls (--wall) set with two families of mirror pieces
+ * that glint in turn while a reflection travels across them, cusped jharokha arches inlaid with mirror
+ * facets, hanging glass lanterns and twinkling reflections. Mirror colours come from --mirror*.
+ * No letter-spacing anywhere (it breaks Devanagari conjuncts).
+ */
+@import './_shared.css';
+
+.tpl-sheeshmahal {
+    --display: 'Laila', 'Tiro Devanagari Marathi', serif;
+    --serif: 'Tiro Devanagari Marathi', 'Noto Serif Devanagari', serif;
+    --sans: 'Mukta', 'Noto Sans Devanagari', sans-serif;
+    --mosaic-a: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2756%27 height=%2756%27%3E%3Cpath d=%27M28 23L31.2 18L28 12.5L24.8 18zM31.5 24.5L37.3 23.2L39 17L32.8 18.7zM33 28L38 31.2L43.5 28L38 24.8zM31.5 31.5L32.8 37.3L39 39L37.3 32.8zM28 33L24.8 38L28 43.5L31.2 38zM24.5 31.5L18.7 32.8L17 39L23.2 37.3zM23 28L18 24.8L12.5 28L18 31.2zM24.5 24.5L23.2 18.7L17 17L18.7 23.2zM31.2 28a3.2 3.2 0 1 1 -6.4 0a3.2 3.2 0 1 1 6.4 0zM5 0a5 5 0 1 1 -10 0a5 5 0 1 1 10 0zM61 0a5 5 0 1 1 -10 0a5 5 0 1 1 10 0zM5 56a5 5 0 1 1 -10 0a5 5 0 1 1 10 0zM61 56a5 5 0 1 1 -10 0a5 5 0 1 1 10 0zM29.2 8L29.3 5.8L35.3 7L34.5 9.1zM43 14.7L44.6 13.3L48 18.3L46 19.3zM48 29.2L50.2 29.3L49 35.3L46.9 34.5zM41.3 43L42.7 44.6L37.7 48L36.7 46zM26.8 48L26.7 50.2L20.7 49L21.5 46.9zM13 41.3L11.4 42.7L8 37.7L10 36.7zM8 26.8L5.8 26.7L7 20.7L9.1 21.5zM14.7 13L13.3 11.4L18.3 8L19.3 10z%27/%3E%3C/svg%3E");
+    --mosaic-b: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2756%27 height=%2756%27%3E%3Cpath d=%27M32.8 16.5L36.9 13.3L32.1 11.3zM39.5 23.2L44.7 23.9L42.7 19.1zM39.5 32.8L42.7 36.9L44.7 32.1zM32.8 39.5L32.1 44.7L36.9 42.7zM23.2 39.5L19.1 42.7L23.9 44.7zM16.5 32.8L11.3 32.1L13.3 36.9zM16.5 23.2L13.3 19.1L11.3 23.9zM23.2 16.5L23.9 11.3L19.1 13.3zM28 -4L31 0L28 4L25 0zM0 24L3 28L0 32L-3 28zM56 24L59 28L56 32L53 28zM28 52L31 56L28 60L25 56zM11.8 10a1.8 1.8 0 1 1 -3.6 0a1.8 1.8 0 1 1 3.6 0zM47.8 10a1.8 1.8 0 1 1 -3.6 0a1.8 1.8 0 1 1 3.6 0zM11.8 46a1.8 1.8 0 1 1 -3.6 0a1.8 1.8 0 1 1 3.6 0zM47.8 46a1.8 1.8 0 1 1 -3.6 0a1.8 1.8 0 1 1 3.6 0zM36.7 10L37.7 8L42.7 11.4L41.3 13zM46.9 21.5L49 20.7L50.2 26.7L48 26.8zM46 36.7L48 37.7L44.6 42.7L43 41.3zM34.5 46.9L35.3 49L29.3 50.2L29.2 48zM19.3 46L18.3 48L13.3 44.6L14.7 43zM9.1 34.5L7 35.3L5.8 29.3L8 29.2zM10 19.3L8 18.3L11.4 13.3L13 14.7zM21.5 9.1L20.7 7L26.7 5.8L26.8 8z%27/%3E%3C/svg%3E");
+    --arch-in: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 300 400%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M22 378L22 174A29.9 29.9 0 0 1 31.4 121.5A29.9 29.9 0 0 1 58.3 75.4A29.9 29.9 0 0 1 99.6 41.5A29.9 29.9 0 0 1 150 24A29.9 29.9 0 0 1 200.4 41.5A29.9 29.9 0 0 1 241.7 75.4A29.9 29.9 0 0 1 268.6 121.5A29.9 29.9 0 0 1 278 174L278 378Z%27/%3E%3C/svg%3E");
+    --niche: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%278 4 284 388%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M10 390L10 170A32.7 32.7 0 0 1 20.3 112.5A32.7 32.7 0 0 1 49.8 62.2A32.7 32.7 0 0 1 94.9 25.1A32.7 32.7 0 0 1 150 6A32.7 32.7 0 0 1 205.1 25.1A32.7 32.7 0 0 1 250.2 62.2A32.7 32.7 0 0 1 279.7 112.5A32.7 32.7 0 0 1 290 170L290 390Z%27/%3E%3C/svg%3E");
+    --gem-row: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2716%27 height=%2714%27%3E%3Cpath d=%27M8 2l5 5-5 5-5-5z%27/%3E%3Ccircle cx=%270%27 cy=%277%27 r=%271.3%27/%3E%3Ccircle cx=%2716%27 cy=%277%27 r=%271.3%27/%3E%3C/svg%3E");
+    --crown: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%276 9 228 61%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M8 70L8 58A11 11 0 0 1 16.5 40.4A16 16 0 0 1 40.8 25.5A21.1 21.1 0 0 1 77.1 15.5A24.1 24.1 0 0 1 120 12A24.1 24.1 0 0 1 162.9 15.5A21.1 21.1 0 0 1 199.2 25.5A16 16 0 0 1 223.5 40.4A11 11 0 0 1 232 58L232 70Z%27/%3E%3C/svg%3E");
+    --mirror-text: linear-gradient(100deg, var(--mirror) 0%, var(--mirror-light) 14%, #fff 22%, var(--mirror) 34%, var(--mirror-dark) 46%, var(--mirror) 58%, var(--mirror-light) 70%, #fff 76%, var(--mirror) 88%, var(--mirror-light) 100%);
+    --facets: conic-gradient(from 45deg, var(--mirror-light) 25%, var(--mirror-dark) 0 50%, var(--mirror) 0 75%, color-mix(in srgb, var(--glass-light) 45%, #fff) 0);
+    --gem: conic-gradient(from 20deg, var(--mirror-light), var(--mirror-dark) 12%, var(--mirror) 24%, #fff 31%, var(--mirror-dark) 44%, var(--mirror-light) 56%, var(--mirror) 68%, var(--mirror-dark) 82%, var(--mirror-light));
+    background: var(--wall-deep);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.75;
+}
+
+/* ---------- SVG paint servers ---------- */
+.shm-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.shm-st-dark { stop-color: var(--mirror-dark); }
+.shm-st-light { stop-color: var(--mirror-light); }
+.shm-st-mirror { stop-color: var(--mirror); }
+.shm-st-white { stop-color: #fff; }
+.shm-st-glass { stop-color: var(--glass); }
+.shm-st-glass-light { stop-color: var(--glass-light); }
+.shm-st-wall-deep { stop-color: var(--wall-deep); }
+.shm-st-glow { stop-color: var(--glass-light); stop-opacity: .55; }
+.shm-st-glow-0 { stop-color: var(--glass); stop-opacity: 0; }
+.shm-fa-gap { fill: var(--wall-deep); }
+.shm-fa-1 { fill: var(--mirror-light); }
+.shm-fa-2 { fill: var(--mirror); }
+.shm-fa-3 { fill: var(--mirror-dark); }
+.shm-fa-4 { fill: color-mix(in srgb, var(--mirror) 60%, #fff); }
+.shm-fa-g { fill: var(--glass); }
+.shm-fa-g2 { fill: var(--glass-light); }
+
+/* ---------- The mirror-mosaic wall ---------- */
+.shm-wall {
+    position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+    background:
+        radial-gradient(ellipse 80% 55% at 50% 30%, color-mix(in srgb, var(--glass) 30%, var(--wall)), transparent 75%),
+        radial-gradient(ellipse 130% 100% at 50% 50%, var(--wall) 20%, var(--wall-deep) 100%);
+}
+.shm-mosaic { position: absolute; inset: 0; overflow: hidden; }
+.shm-mosaic-a {
+    background: var(--facets) 0 0 / 9px 9px; opacity: .36;
+    -webkit-mask: var(--mosaic-a) center top / 56px 56px; mask: var(--mosaic-a) center top / 56px 56px;
+}
+.shm-mosaic-b {
+    background: conic-gradient(from 45deg, var(--glass-light) 25%, var(--mirror-dark) 0 50%, var(--glass) 0 75%, var(--mirror-light) 0) 0 0 / 7px 7px;
+    opacity: .26; animation: shm-glint-b 4.5s ease-in-out infinite alternate;
+    -webkit-mask: var(--mosaic-b) center top / 56px 56px; mask: var(--mosaic-b) center top / 56px 56px;
+}
+/* A reflection travelling across the mirror pieces */
+.shm-mosaic i {
+    position: absolute; top: -20%; bottom: -20%; left: -60%; width: 60%;
+    background: linear-gradient(100deg, transparent 0 30%, rgba(255, 255, 255, .85) 48%, rgba(255, 255, 255, .9) 52%, transparent 70%);
+    animation: shm-sweep 9s linear infinite; will-change: transform;
+}
+.shm-mosaic-b i { animation-delay: -4.5s; animation-duration: 11s; }
+@keyframes shm-sweep { from { transform: translateX(0) skewX(-12deg); } to { transform: translateX(380%) skewX(-12deg); } }
+@keyframes shm-glint-b { from { opacity: .16; } to { opacity: .4; } }
+
+/* ---------- Shared art ---------- */
+.shm-arch-band { fill: url(#shm-facets); }
+.shm-arch-inlay { fill: none; stroke: var(--glass-light); stroke-width: 3.2; stroke-dasharray: 5 3; opacity: .9; }
+.shm-arch-line { fill: none; stroke: var(--gold); stroke-width: 1.6; }
+.shm-arch-gem { fill: url(#shm-mirror); stroke: var(--gold); stroke-width: 1.2; }
+.shm-arch-roundel { fill: url(#shm-mirror); stroke: var(--gold); stroke-width: 1.2; }
+
+.shm-arch { position: relative; width: 240px; aspect-ratio: 3 / 4; margin: 0 auto; }
+.shm-arch-window {
+    position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
+    background:
+        radial-gradient(ellipse 70% 50% at 50% 38%, color-mix(in srgb, var(--glass) 55%, transparent), transparent 75%),
+        linear-gradient(180deg, var(--wall), var(--wall-deep));
+    -webkit-mask: var(--arch-in) 0 0 / 100% 100% no-repeat; mask: var(--arch-in) 0 0 / 100% 100% no-repeat;
+}
+.shm-arch-window img:not(.inv-hero-media) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shm-arch--photo .shm-arch-window::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 26px rgba(0, 0, 0, .5); }
+.shm-arch:not(.shm-arch--photo) .shm-arch-window::before {
+    content: ''; position: absolute; inset: 0; background: var(--facets) 0 0 / 12px 12px; opacity: .14;
+    -webkit-mask: var(--mosaic-a) center / 56px 56px; mask: var(--mosaic-a) center / 56px 56px;
+}
+.shm-arch-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .55)); }
+.shm-monogram { position: relative; display: flex; flex-direction: column; align-items: center; line-height: 1.1; margin-top: 18%; font-family: var(--display); font-weight: 700; }
+.shm-monogram-l {
+    font-size: 64px; background: var(--mirror-text); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .6));
+}
+.shm-monogram-sep { font-size: 20px; color: var(--mirror-light); line-height: 1.4; }
+
+.shm-crown { display: block; width: 200px; margin: 0 auto; overflow: visible; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .45)); }
+
+/* Lanterns */
+.shm-lanterns { position: absolute; inset: 0 0 auto; height: 0; z-index: 2; pointer-events: none; }
+.shm-lantern {
+    position: absolute; top: 0; width: 54px; overflow: visible;
+    transform-origin: 50% 0; animation: shm-swing 5s ease-in-out infinite alternate; animation-delay: var(--d);
+}
+.shm-lantern-1 { left: 4%; }
+.shm-lantern-2 { left: 17%; width: 44px; }
+.shm-lantern-3 { right: 17%; width: 44px; }
+.shm-lantern-4 { right: 4%; }
+@keyframes shm-swing { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.shm-lantern-glow { fill: url(#shm-glow); animation: shm-flicker 2.6s ease-in-out infinite alternate; }
+@keyframes shm-flicker { from { opacity: .7; } to { opacity: 1; } }
+.shm-lantern-chain { stroke: var(--mirror-dark); stroke-width: 1.6; stroke-dasharray: 3 2; }
+.shm-lantern-metal { fill: url(#shm-mirror); }
+.shm-lantern-side { fill: url(#shm-facets-glass); stroke: var(--mirror); stroke-width: .8; }
+.shm-lantern-face { fill: url(#shm-glass); opacity: .95; }
+.shm-lantern-flame { fill: #fff6cf; filter: drop-shadow(0 0 4px #ffd36b); }
+.shm-lantern-frame { fill: none; stroke: var(--mirror-light); stroke-width: 1; }
+.shm-lantern-drop { fill: url(#shm-glass); stroke: var(--mirror); stroke-width: .8; }
+
+/* Reflections */
+.shm-sparkles { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.shm-sparkles i {
+    position: absolute; width: var(--s); height: var(--s); margin: calc(var(--s) / -2);
+    background: radial-gradient(circle, #fff 0 20%, var(--mirror-light) 42%, transparent 74%);
+    clip-path: polygon(50% 0, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0 50%, 44% 44%);
+    filter: drop-shadow(0 0 4px #fff); opacity: .2;
+    animation: shm-twinkle 3.2s ease-in-out infinite; animation-delay: var(--d);
+}
+@keyframes shm-twinkle { 0%, 100% { opacity: .1; transform: scale(.4) rotate(0); } 50% { opacity: 1; transform: scale(1.2) rotate(45deg); } }
+
+/* ---------- Hero ---------- */
+.shm-hero {
+    min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center;
+    text-align: center; padding: 0 16px 26px;
+}
+body:has(.inv-order-bar) .shm-hero { min-height: calc(100svh - 66px); }
+.shm-hero::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 75% 38% at 50% 78%, color-mix(in srgb, var(--wall-deep) 80%, transparent), transparent 80%);
+}
+.shm-hero-inner {
+    position: relative; z-index: 3; flex: 1; width: 100%; max-width: 640px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 18px;
+}
+.shm-hero-text { display: flex; flex-direction: column; align-items: center; }
+.shm-invocation { font-family: var(--serif); color: var(--mirror-light); font-size: 16px; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); margin: 10px 0 30px; }
+.shm-arch-hero { width: min(62vw, 250px); }
+.shm-headline { font-family: var(--serif); color: var(--mirror-light); font-size: 19px; margin-top: 16px; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
+.shm-names {
+    display: flex; flex-direction: column; align-items: center;
+    font-family: var(--display); font-weight: 700; line-height: 1.2; font-size: clamp(42px, 12.4vw, 88px); margin: 0;
+}
+.shm-name, .tpl-sheeshmahal .inv-heading, .shm-footer-names, .shm-person-name, .shm-event-title {
+    background: var(--mirror-text); background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.shm-name { padding: 0 .1em; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .6)); animation: shm-shimmer 6s linear infinite; }
+@keyframes shm-shimmer { to { background-position: -220% 0; } }
+.shm-and { font-family: var(--serif); font-weight: 400; color: var(--gold); font-size: .34em; line-height: 1.4; }
+.shm-tagline { font-family: var(--serif); font-size: clamp(16px, 4.4vw, 22px); color: var(--text); text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
+.shm-hero-date {
+    position: relative; margin-top: 18px; padding: 10px 28px 9px; display: flex; flex-direction: column; align-items: center;
+    font-family: var(--display); font-weight: 600; font-size: 18px; line-height: 1.5; color: var(--mirror-light);
+    border: 6px solid transparent; border-radius: 4px;
+    background:
+        linear-gradient(180deg, var(--wall), var(--wall-deep)) padding-box,
+        linear-gradient(90deg, var(--wall-deep) 1px, transparent 1px) 0 0 / 8px 8px border-box, linear-gradient(var(--wall-deep) 1px, transparent 1px) 0 0 / 8px 8px border-box, var(--facets) 0 0 / 8px 8px border-box;
+    box-shadow: 0 0 0 1px var(--gold), inset 0 0 0 1px var(--gold), 0 10px 24px rgba(0, 0, 0, .5);
+}
+.shm-hero-time { font-weight: 500; font-size: 15px; color: var(--text); }
+
+/* ---------- Generic sections: panels framed with mirror tiles ---------- */
+.shm-page { padding-bottom: 6px; }
+.tpl-sheeshmahal .inv-section {
+    position: relative; text-align: center; max-width: 760px; margin: 64px auto 30px; padding: 54px 18px 44px;
+    width: calc(100% - 24px); border: 7px solid transparent; border-radius: 6px;
+    background:
+        radial-gradient(ellipse 80% 40% at 50% 0%, color-mix(in srgb, var(--glass) 26%, transparent), transparent 70%) padding-box,
+        linear-gradient(180deg, color-mix(in srgb, var(--wall-deep) 86%, var(--wall)), var(--wall-deep)) padding-box,
+        linear-gradient(90deg, var(--wall-deep) 1px, transparent 1px) 0 0 / 7px 7px border-box, linear-gradient(var(--wall-deep) 1px, transparent 1px) 0 0 / 7px 7px border-box, var(--facets) 0 0 / 7px 7px border-box;
+    box-shadow: 0 0 0 1px var(--gold), inset 0 0 0 1px var(--gold), inset 0 0 0 6px var(--wall-deep), inset 0 0 0 7px color-mix(in srgb, var(--mirror) 45%, transparent), 0 18px 40px rgba(0, 0, 0, .5);
+}
+/* Cusped crown on top of every panel: a mirror dome with a glowing glass window */
+.tpl-sheeshmahal .inv-section::before, .tpl-sheeshmahal .inv-section::after {
+    content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+    -webkit-mask: var(--crown) center / 100% 100% no-repeat; mask: var(--crown) center / 100% 100% no-repeat;
+}
+.tpl-sheeshmahal .inv-section::before { top: -40px; width: 160px; height: 40px; background: var(--gem); }
+.tpl-sheeshmahal .inv-section::after { top: -31px; width: 140px; height: 31px; background: radial-gradient(ellipse 60% 90% at 50% 100%, var(--glass-light), var(--glass) 45%, var(--wall-deep)); }
+.tpl-sheeshmahal .inv-heading {
+    position: relative; font-family: var(--display); font-weight: 700; font-size: clamp(30px, 8.4vw, 44px); line-height: 1.4;
+    margin: 0 auto 28px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .55));
+}
+.tpl-sheeshmahal .inv-heading::after {
+    content: ''; display: block; width: 176px; height: 14px; margin: 8px auto 0; background: var(--mirror-text);
+    -webkit-mask: var(--gem-row) center / 16px 14px repeat-x; mask: var(--gem-row) center / 16px 14px repeat-x;
+}
+.tpl-sheeshmahal .inv-btn, .shm-event-map {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; padding: 10px 26px; border-radius: 999px;
+    background: var(--gem); color: var(--ink); text-decoration: none; font-weight: 600;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 0 0 2px var(--wall-deep), 0 0 0 3px var(--gold), 0 8px 18px rgba(0, 0, 0, .4);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .5);
+}
+
+/* ---------- Introduction ---------- */
+.shm-crown-sm { width: 150px; margin: -6px auto 14px; }
+.tpl-sheeshmahal .shm-intro::before, .tpl-sheeshmahal .shm-intro::after { display: none; }
+.tpl-sheeshmahal .shm-intro { margin-top: 30px; }
+.shm-shloka { text-wrap: pretty; font-family: var(--serif); color: var(--mirror-light); font-size: 19px; line-height: 1.9; max-width: 600px; margin: 0 auto; }
+.shm-intro-text { max-width: 620px; margin: 20px auto 0; font-family: var(--serif); font-size: clamp(17px, 4.6vw, 21px); line-height: 1.9; }
+
+/* ---------- Couple ---------- */
+.shm-arch-couple { width: min(76vw, 300px); margin-bottom: 34px; }
+.shm-couple-grid { display: grid; gap: 10px; max-width: 900px; margin: 0 auto; }
+@media (min-width: 720px) { .shm-couple-grid { grid-template-columns: 1fr auto 1fr; align-items: start; gap: 18px; } }
+.shm-arch-person { width: 170px; margin-bottom: 16px; }
+.shm-arch-person .shm-monogram-l { font-size: 58px; }
+.shm-person-role {
+    display: inline-block; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    background: var(--gem); color: var(--ink); box-shadow: 0 0 0 1px var(--gold);
+}
+.shm-person-name { font-family: var(--display); font-weight: 700; font-size: clamp(25px, 7vw, 32px); line-height: 1.4; margin-top: 8px; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .5)); }
+.shm-person-about { max-width: 320px; margin: 4px auto 0; font-size: 16px; opacity: .92; }
+.shm-couple-and { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--gold); font-family: var(--serif); font-size: 20px; margin: 6px 0 14px; }
+.shm-couple-and::before, .shm-couple-and::after { content: ''; width: 64px; height: 12px; background: var(--mirror-text); -webkit-mask: var(--gem-row) center / 16px 12px repeat-x; mask: var(--gem-row) center / 16px 12px repeat-x; }
+@media (min-width: 720px) { .shm-couple-and { flex-direction: column; margin-top: 110px; } }
+
+/* ---------- Muhurat: a mirror-inlaid arch with coloured glass ---------- */
+.tpl-sheeshmahal .shm-muhurat { background: none; border: 0; box-shadow: none; padding: 20px 0; margin-top: 50px; }
+.tpl-sheeshmahal .shm-muhurat::before, .tpl-sheeshmahal .shm-muhurat::after { display: none; }
+.shm-muhurat-arch { position: relative; width: min(90vw, 360px); aspect-ratio: 3 / 4; margin: 0 auto; }
+.shm-muhurat-glass {
+    position: absolute; inset: 0;
+    background:
+        radial-gradient(ellipse 60% 40% at 50% 30%, color-mix(in srgb, var(--glass-light) 45%, transparent), transparent 75%),
+        linear-gradient(180deg, var(--glass), var(--wall-deep) 85%);
+    -webkit-mask: var(--arch-in) 0 0 / 100% 100% no-repeat; mask: var(--arch-in) 0 0 / 100% 100% no-repeat;
+}
+.shm-muhurat-glass::after {
+    content: ''; position: absolute; inset: 0; background: var(--facets) 0 0 / 10px 10px; opacity: .22;
+    -webkit-mask: var(--mosaic-b) center / 56px 56px; mask: var(--mosaic-b) center / 56px 56px;
+}
+.shm-muhurat-body { position: absolute; inset: 26% 12% 8%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.shm-muhurat .inv-heading { margin-bottom: 14px; font-size: clamp(28px, 7.6vw, 38px); }
+.shm-muhurat-date { font-family: var(--display); font-weight: 700; font-size: clamp(22px, 6.2vw, 29px); line-height: 1.45; color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, .6); }
+.shm-muhurat-time { font-family: var(--display); font-weight: 600; font-size: 18px; color: var(--gold); margin-top: 4px; }
+.shm-muhurat-venue { margin-top: 8px; font-family: var(--serif); font-size: 17px; line-height: 1.5; }
+
+/* ---------- Countdown: faceted mirror hexagons ---------- */
+.tpl-sheeshmahal .inv-countdown-grid { gap: 8px; flex-wrap: nowrap; }
+.tpl-sheeshmahal .inv-countdown-unit {
+    position: relative; flex: none; width: 70px; height: 78px; color: var(--ink); z-index: 0;
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .45));
+}
+.tpl-sheeshmahal .inv-countdown-unit::before, .tpl-sheeshmahal .inv-countdown-unit::after {
+    content: ''; position: absolute; z-index: -1; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.tpl-sheeshmahal .inv-countdown-unit::before { inset: 0; background: var(--gold); }
+.tpl-sheeshmahal .inv-countdown-unit::after { inset: 2px; background: var(--gem); }
+.tpl-sheeshmahal .inv-countdown-num { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.1; padding-top: 6px; text-shadow: 0 1px 0 rgba(255, 255, 255, .7); }
+.tpl-sheeshmahal .inv-countdown-label { font-size: 12px; font-weight: 600; line-height: 1.2; text-shadow: 0 1px 0 rgba(255, 255, 255, .6); }
+@media (min-width: 640px) {
+    .tpl-sheeshmahal .inv-countdown-grid { gap: 24px; }
+    .tpl-sheeshmahal .inv-countdown-unit { width: 96px; height: 108px; }
+    .tpl-sheeshmahal .inv-countdown-num { font-size: 32px; }
+    .tpl-sheeshmahal .inv-countdown-label { font-size: 14px; }
+}
+.tpl-sheeshmahal .inv-countdown-done { font-family: var(--serif); font-size: 20px; color: var(--mirror-light); }
+
+/* ---------- Events: panels with a mirror niche ---------- */
+.shm-events { display: grid; gap: 26px; max-width: 1000px; margin: 0 auto; }
+@media (min-width: 700px) { .shm-events { grid-template-columns: repeat(2, 1fr); } }
+.tpl-sheeshmahal .shm-events-section { max-width: 1040px; }
+.shm-event {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 26px 18px 28px; border-radius: 4px;
+    background:
+        radial-gradient(ellipse 80% 45% at 50% 0%, color-mix(in srgb, var(--glass) 35%, transparent), transparent 75%),
+        linear-gradient(180deg, var(--wall), var(--wall-deep));
+    box-shadow: 0 0 0 1px var(--gold), 0 0 0 4px var(--wall-deep), 0 0 0 5px color-mix(in srgb, var(--mirror) 60%, transparent), 0 14px 28px rgba(0, 0, 0, .45);
+}
+.shm-arch-event { width: 90px; margin-bottom: 14px; }
+.shm-arch-event .shm-arch-window { place-items: end center; padding-bottom: 22%; background: radial-gradient(ellipse 70% 60% at 50% 70%, var(--glass), var(--wall-deep)); }
+.shm-arch-event .shm-arch-art { filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .5)); }
+.shm-event-icon { position: relative; color: var(--mirror-light); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--glass-light) 60%, transparent)); }
+.shm-event-icon .inv-icon { width: 38px; height: 38px; display: block; }
+.shm-event-title { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1.4; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .5)); }
+.shm-event-when { font-family: var(--display); font-weight: 600; font-size: 17px; color: var(--gold); }
+.shm-event-time { font-size: 16px; opacity: .92; }
+.shm-event-venue { font-family: var(--serif); font-size: 17px; margin-top: 4px; }
+.shm-event-desc { font-size: 15px; opacity: .88; max-width: 320px; }
+.shm-event-map { margin-top: 14px; padding: 7px 20px; font-size: 15px; }
+
+/* ---------- Venue / map / family / gallery / video / message ---------- */
+.tpl-sheeshmahal .inv-venue-name { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 6.4vw, 31px); line-height: 1.4; color: var(--mirror-light); }
+.tpl-sheeshmahal .inv-venue-address { max-width: 520px; margin: 6px auto 0; opacity: .92; }
+.tpl-sheeshmahal .inv-s-map { padding-top: 30px; }
+.tpl-sheeshmahal .inv-s-map::before, .tpl-sheeshmahal .inv-s-map::after { display: none; }
+.tpl-sheeshmahal .inv-map, .tpl-sheeshmahal .inv-video {
+    max-width: 900px; margin: 0 auto; border: 6px solid transparent; border-radius: 4px;
+    background: linear-gradient(90deg, var(--wall-deep) 1px, transparent 1px) 0 0 / 7px 7px border-box, linear-gradient(var(--wall-deep) 1px, transparent 1px) 0 0 / 7px 7px border-box, var(--facets) 0 0 / 7px 7px border-box;
+    box-shadow: 0 0 0 1px var(--gold), 0 14px 30px rgba(0, 0, 0, .45);
+}
+.tpl-sheeshmahal .inv-family { display: grid; gap: 22px; max-width: 860px; margin: 0 auto; }
+@media (min-width: 720px) { .tpl-sheeshmahal .inv-family { grid-template-columns: 1fr 1fr; } }
+.tpl-sheeshmahal .inv-family-side {
+    padding: 24px 18px 22px; border-radius: 4px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--wall) 70%, transparent), transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 70%, transparent), inset 0 0 0 5px color-mix(in srgb, var(--wall-deep) 70%, transparent), inset 0 0 0 6px color-mix(in srgb, var(--mirror) 35%, transparent);
+}
+.tpl-sheeshmahal .inv-family-title {
+    display: inline-block; padding: 0 18px; border-radius: 999px; margin-bottom: 14px; font-weight: 600; font-size: 18px;
+    background: var(--gem); color: var(--ink); box-shadow: 0 0 0 1px var(--gold);
+}
+.tpl-sheeshmahal .inv-family-list { list-style: none; padding: 0; margin: 0; }
+.tpl-sheeshmahal .inv-family-list li + li { margin-top: 14px; }
+.tpl-sheeshmahal .inv-family-relation { display: block; font-size: 14px; color: var(--gold); font-weight: 600; }
+.tpl-sheeshmahal .inv-family-names { display: block; font-family: var(--serif); font-size: 19px; }
+.tpl-sheeshmahal .inv-family-note { font-size: 15px; opacity: .85; }
+
+.tpl-sheeshmahal .inv-s-gallery { max-width: 1040px; }
+.tpl-sheeshmahal .inv-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 980px; margin: 0 auto; }
+.tpl-sheeshmahal .inv-gallery-item {
+    aspect-ratio: 3 / 4; border: 5px solid transparent; border-radius: 3px;
+    background: linear-gradient(90deg, var(--wall-deep) 1px, transparent 1px) 0 0 / 6px 6px border-box, linear-gradient(var(--wall-deep) 1px, transparent 1px) 0 0 / 6px 6px border-box, var(--facets) 0 0 / 6px 6px border-box;
+    box-shadow: 0 0 0 1px var(--gold), 0 10px 20px rgba(0, 0, 0, .45);
+}
+.tpl-sheeshmahal .inv-gallery-item:first-child { grid-column: span 2; aspect-ratio: 16 / 11; }
+.tpl-sheeshmahal .inv-gallery-item:first-child:nth-last-child(even) ~ .inv-gallery-item:last-child { grid-column: span 2; aspect-ratio: 16 / 11; }
+@media (min-width: 768px) {
+    .tpl-sheeshmahal .inv-gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+    .tpl-sheeshmahal .inv-gallery .inv-gallery-item { width: calc(25% - 12px); aspect-ratio: 3 / 4 !important; }
+}
+
+.tpl-sheeshmahal .inv-message { max-width: 620px; margin: 0 auto; font-family: var(--serif); font-size: clamp(18px, 4.8vw, 21px); line-height: 1.9; }
+.tpl-sheeshmahal .inv-closing-label { margin-top: 26px; color: var(--gold); font-size: 15px; }
+.tpl-sheeshmahal .inv-closing { font-family: var(--display); font-weight: 700; font-size: clamp(22px, 6vw, 29px); line-height: 1.45; color: var(--mirror-light); }
+
+/* ---------- Footer ---------- */
+.shm-footer {
+    position: relative; overflow: hidden; text-align: center; margin-top: 50px; padding-top: 70px;
+    background:
+        radial-gradient(ellipse 70% 50% at 50% 30%, color-mix(in srgb, var(--glass) 30%, transparent), transparent 75%),
+        linear-gradient(180deg, color-mix(in srgb, var(--wall-deep) 70%, transparent), var(--wall-deep) 60%);
+}
+.shm-footer::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 8px; background: linear-gradient(90deg, var(--wall-deep) 1px, transparent 1px) 0 0 / 8px 8px, linear-gradient(var(--wall-deep) 1px, transparent 1px) 0 0 / 8px 8px, var(--facets) 0 0 / 8px 8px;
+    box-shadow: 0 1px 0 var(--gold), 0 -1px 0 var(--gold);
+}
+.shm-footer-inner { position: relative; z-index: 2; padding: 0 22px calc(76px + env(safe-area-inset-bottom)); }
+body.tpl-sheeshmahal:has(.inv-order-bar) { padding-bottom: 0; }
+body:has(.inv-order-bar) .shm-footer-inner { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+.shm-crown-footer { width: 220px; margin: 0 auto 14px; }
+.shm-footer-label { color: var(--gold); font-size: 15px; }
+.shm-footer-closing { font-family: var(--serif); font-size: 21px; color: var(--mirror-light); margin-bottom: 16px; }
+.shm-footer-names { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 8.4vw, 44px); line-height: 1.4; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .55)); }
+.shm-footer-names span { font-size: .5em; }
+.shm-footer-date { font-family: var(--display); font-weight: 600; font-size: 16px; opacity: .9; }
+.shm-footer-brand { margin-top: 12px; font-size: 14px; opacity: .75; }
+.shm-footer-brand a { color: var(--mirror-light); text-decoration: none; font-weight: 600; }
+
+.tpl-sheeshmahal .inv-music-btn { background: var(--gem); color: var(--ink); box-shadow: 0 0 0 2px var(--wall-deep), 0 0 0 3px var(--gold), 0 6px 16px rgba(0, 0, 0, .45); }
+
+@media (min-width: 900px) {
+    .tpl-sheeshmahal .inv-section { padding: 66px 40px 56px; margin-top: 90px; }
+    .shm-hero-inner {
+        max-width: 1040px; display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; column-gap: 48px; padding: 150px 40px 40px;
+    }
+    .shm-invocation { grid-column: 1 / -1; margin: 0 0 30px; font-size: 18px; }
+    .shm-arch-hero { width: 320px; }
+    .shm-names { font-size: clamp(60px, 6.6vw, 86px); }
+    .shm-lantern { width: 76px; }
+    .shm-lantern-2 { left: 18%; width: 64px; }
+    .shm-lantern-3 { right: 18%; width: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shm-mosaic i, .shm-mosaic-b, .shm-lantern, .shm-lantern-glow, .shm-name, .shm-sparkles i { animation: none; }
+    .shm-mosaic i { display: none; }
+    .shm-sparkles i { opacity: .7; }
+}

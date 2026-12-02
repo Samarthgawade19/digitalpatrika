@@ -1,0 +1,2 @@
+{{-- One piece of Pichwai art from parts/defs. Expects $art (symbol id without "pw-"), optional $class, $flip. --}}
+<svg class="pw-art pw-art-{{ $art }} {{ $class ?? '' }}" viewBox="{{ ['lotus' => '0 0 120 100', 'bud' => '0 0 30 80', 'cow' => '0 0 126 92', 'feather' => '0 0 40 150', 'kadamba' => '0 0 200 200', 'pad' => '0 0 60 28'][$art] }}" aria-hidden="true" focusable="false"><use href="#pw-{{ $art }}"/></svg>
